@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your first mod | Ballistic Modding Wiki</title>
+  <meta name="description" content="Create and enable a simple UE4SS Lua mod.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="first-mod" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Your first mod</h1><p class="lead">Create a mod folder, write one Lua file, and check that it runs.</p>
+<h2 id="create-the-folder">Create the folder</h2><p>Inside your loader’s <code>Mods</code> folder, create <code>MyFirstMod</code>. Add a <code>Scripts</code> folder and an empty file named <code>enabled.txt</code>.</p>
+<pre data-title="Mod folder" data-language="text"><code>ue4ss/Mods/
+└── MyFirstMod/
+    ├── enabled.txt
+    └── Scripts/
+        └── main.lua</code></pre>
+<p>Enable file extensions in Windows Explorer so the script isn’t accidentally saved as <code>main.lua.txt</code>.</p>
+<h2 id="write-the-script">Write the script</h2><p>Open <code>main.lua</code> in a text editor and add:</p>
+<pre data-title="Scripts/main.lua" data-language="lua"><code>local function log(message)
+    print("[MyFirstMod] " .. message .. "\n")
+end
+
+log("Loaded successfully.")</code></pre>
+<p>Use a distinct prefix in every log message. It makes your output easy to find when several mods are enabled.</p>
+<h2 id="run-the-mod">Run the mod</h2><ol><li>Save the file.</li><li>Fully close and restart the game.</li><li>Open <code>ue4ss/UE4SS.log</code>.</li><li>Search for <code>[MyFirstMod] Loaded successfully.</code></li></ol><p>If the message appears, your script is loading. If it doesn’t, check the folder names and the log’s Lua errors.</p>
+<h2 id="add-a-keybind">Add a keybind</h2><p>This example logs a message when you press F9. Choose a key that does not conflict with another mod.</p>
+<pre data-title="Add to main.lua" data-language="lua"><code>RegisterKeyBind(Key.F9, function()
+    print("[MyFirstMod] F9 pressed.\n")
+end</code></pre>
+<aside class="callout"><div class="callout-title">Keep engine work on the game thread</div><p>A log message is a small first test. If your keybind changes Unreal objects, schedule that work with <code>ExecuteInGameThread</code>. See <a href="objects.html">Finding game objects</a>.</p></aside>
+<h2 id="disable-or-share">Disable or share the mod</h2><p>With the game closed, remove the mod’s <code>enabled.txt</code> to disable it. For a small Lua-only release, package your mod folder, scripts and enable marker with clear installation instructions. Don’t bundle the game, saves, logs or your entire UE4SS installation.</p>
+<h2 id="first-mod-lab">Walkthrough: prove each stage separately</h2><h3 id="lab-check-file-extensions">1. Check the real filenames</h3><p>In Explorer, enable file-name extensions. Create main.lua as a text file and check the final extension after saving. A file named main.lua.txt can look correct when extensions are hidden, but it is not the expected entry script.</p><p>The enable marker belongs next to Scripts, not inside it. The Scripts directory belongs inside your mod folder. Verify those three relationships before changing Lua code.</p>
+<h3 id="lab-understand-startup">2. Understand when the file runs</h3><p>Top-level Lua statements execute when the loader starts the mod. A function definition creates a function; it does not execute its body until called. RegisterKeyBind stores a callback that will run later. Put the startup message outside that callback so you can distinguish “file loaded” from “key pressed”.</p>
+<h3 id="lab-add-an-operation-counter">3. Add a counter to the key callback</h3>
+<pre data-title="Replace the earlier F9 example; do not register both" data-language="lua"><code>local presses = 0
+RegisterKeyBind(Key.F9, function()
+    presses = presses + 1
+    print(string.format(&quot;[MyFirstMod] Press count: %d\n&quot;, presses))
+end)</code></pre>
+<p>Restart and press once, then again. Expect counts one and two. If each press prints two messages, check for duplicate registrations or a second enabled copy of the mod before blaming input timing. The counter is in-memory; restarting resets it.</p>
+<h3 id="lab-move-to-the-game-thread">4. Introduce a game-thread boundary</h3>
+<pre data-title="Another replacement callback, not an extra F9 registration" data-language="lua"><code>RegisterKeyBind(Key.F9, function()
+    ExecuteInGameThread(function()
+        print(&quot;[MyFirstMod] Game-thread callback reached.\n&quot;)
+    end)
+end)</code></pre>
+<p>This still only logs. It teaches where future engine calls belong without introducing object lookup at the same time. Execution is scheduled, so don’t assume the result exists synchronously on the line after ExecuteInGameThread returns.</p>
+<h3 id="lab-test-disable">5. Test disabling</h3><p>Close the game, remove the enable marker and launch again. Your startup prefix and key response should be absent. If they remain, find the running copy by its startup version/path and check for another installed folder. Do not delete arbitrary files while the process is active.</p>
+<h2 id="first-mod-next-steps">What to build next</h2><p>Read <a href="lua-basics.html">Lua basics</a> if the syntax is unfamiliar. Use <a href="project-structure.html">Organising a mod</a> to add a configuration module. Then follow <a href="workshop-inspector.html">Build a weapon inspector</a> for a complete read-only feature instead of a context-dependent fragment.</p><p>Your completion check for this page is small and concrete: one startup line, one increment per chosen input, no callback when disabled, and a log from the current process. Nothing here proves that a weapon or widget is ready yet.</p>
+      </article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p>JavaScript adds navigation and search. <a href="introduction.html">Introduction</a> &middot; <a href="installation.html">Installing UE4SS</a> &middot; <a href="first-mod.html">Your first mod</a> &middot; <a href="lua-basics.html">Lua basics for modding</a> &middot; <a href="project-structure.html">Organising a mod</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="hooks.html">Working with hooks</a> &middot; <a href="objects.html">Finding game objects</a> &middot; <a href="runtime.html">Timers &amp; cleanup</a> &middot; <a href="data-tables.html">Reading data tables</a> &middot; <a href="debugging.html">Debugging</a> &middot; <a href="performance.html">Performance &amp; profiling</a> &middot; <a href="settings-files.html">Settings &amp; local files</a> &middot; <a href="mod-conflicts.html">Finding conflicts between mods</a> &middot; <a href="reflection.html">Reflection, classes &amp; instances</a> &middot; <a href="unreal-types.html">Names, text &amp; soft references</a> &middot; <a href="containers.html">Arrays, sets &amp; maps</a> &middot; <a href="transforms.html">Vectors, rotations &amp; spaces</a> &middot; <a href="player-world.html">Worlds, players &amp; controllers</a> &middot; <a href="object-dumps.html">Reading object dumps</a> &middot; <a href="workshop-inspector.html">Build a weapon inspector</a> &middot; <a href="testing.html">Test a mod step by step</a> &middot; <a href="target-inspector.html">Build a target inspector</a> &middot; <a href="range-lab.html">Plan a runtime range</a> &middot; <a href="weapons.html">Weapon assemblies</a> &middot; <a href="attachments.html">Attachments &amp; rails</a> &middot; <a href="weapon-stats.html">Weapon stats</a> &middot; <a href="ballistics.html">Shots &amp; ballistics</a> &middot; <a href="ammunition.html">Cartridges &amp; projectiles</a> &middot; <a href="reloads.html">Magazines &amp; reloading</a> &middot; <a href="aim-recoil.html">Aiming, cameras &amp; recoil</a> &middot; <a href="weapon-serialization.html">Weapon templates &amp; round trips</a> &middot; <a href="weapon-failures.html">Diagnosing weapon failures</a> &middot; <a href="firing-cycle.html">Following the firing cycle</a> &middot; <a href="fire-modes.html">Triggers, safeties &amp; fire modes</a> &middot; <a href="barrel-heat.html">Barrel heat &amp; cooling</a> &middot; <a href="sight-zeroing.html">Sight alignment &amp; zeroing</a> &middot; <a href="scopes-optics.html">Scopes, reticles &amp; lens captures</a> &middot; <a href="laser-dots.html">Laser dots &amp; material parameters</a> &middot; <a href="wind-atmosphere.html">Wind &amp; atmospheric conditions</a> &middot; <a href="penetration-ricochet.html">Energy, surfaces &amp; impact behaviour</a> &middot; <a href="sound-diagnostics.html">Tracing gunshot &amp; impact sounds</a> &middot; <a href="targets.html">Finding &amp; tracking targets</a> &middot; <a href="scoring.html">Hits &amp; scoring</a> &middot; <a href="ranges.html">Range menus &amp; travel</a> &middot; <a href="workshop-ui.html">Workshop UI</a> &middot; <a href="progression.html">Ownership &amp; unlocks</a> &middot; <a href="saves.html">Reading &amp; backing up saves</a> &middot; <a href="target-bonuses.html">Target bonuses &amp; challenges</a> &middot; <a href="objectives.html">Weapon objectives &amp; hit sequences</a> &middot; <a href="quests-dialogue.html">Quests, dialogue &amp; rewards</a> &middot; <a href="shop-categories.html">Shop listings &amp; purchase state</a> &middot; <a href="save-schema.html">Save fields &amp; runtime mirrors</a> &middot; <a href="spotter-tools.html">Spotter cameras &amp; range probes</a> &middot; <a href="manipulation-actions.html">Dragging, sliding &amp; rotating parts</a> &middot; <a href="input-focus.html">Input, focus &amp; cursors</a> &middot; <a href="umg-layout.html">UMG panels &amp; layout</a> &middot; <a href="hud-nameplates.html">HUDs, markers &amp; nameplates</a> &middot; <a href="camera-modes.html">Player cameras &amp; view limits</a> &middot; <a href="asset-loading.html">Asset paths &amp; loading</a> &middot; <a href="spawning.html">Spawning &amp; actor ownership</a> &middot; <a href="meshes-materials.html">Meshes, materials &amp; textures</a> &middot; <a href="lighting.html">Lighting &amp; exposure diagnosis</a> &middot; <a href="physics.html">Collision &amp; physics</a> &middot; <a href="audio.html">Weapon audio &amp; spatial sound</a> &middot; <a href="effects.html">Muzzle flashes, tracers &amp; impacts</a> &middot; <a href="render-settings.html">Graphics settings &amp; visual diagnosis</a> &middot; <a href="multiplayer.html">Multiplayer architecture</a> &middot; <a href="steam.html">Steam sessions &amp; invites</a> &middot; <a href="network-protocol.html">Messages &amp; reliable events</a> &middot; <a href="interpolation.html">Movement interpolation</a> &middot; <a href="clock-sync.html">Clocks, latency &amp; round timing</a> &middot; <a href="chat.html">Chat, names &amp; text validation</a> &middot; <a href="paths.html">Game paths &amp; classes</a> &middot; <a href="custom-content.html">Custom content</a> &middot; <a href="packaging.html">Packaging a Lua mod</a> &middot; <a href="compatibility.html">Checking game updates</a> &middot; <a href="coverage.html">Coverage &amp; testing notes</a> &middot; <a href="tools.html">Tools &amp; resources</a> &middot; <a href="hook-reference.html">Game hook reference</a> &middot; <a href="glossary.html">Modding glossary</a> &middot; <a href="faq.html">Troubleshooting FAQ</a> &middot; <a href="schema-updates.html">Tracking schema changes</a> &middot; <a href="api-overview.html">Game API index</a> &middot; <a href="api-native-weapons.html">Native weapon API</a> &middot; <a href="api-native-world.html">Native world &amp; player API</a> &middot; <a href="api-weapon-classes.html">Weapon Blueprint API</a> &middot; <a href="api-attachment-classes.html">Attachment Blueprint API</a> &middot; <a href="api-ammunition-classes.html">Ammunition Blueprint API</a> &middot; <a href="api-target-classes.html">Target Blueprint API</a> &middot; <a href="api-game-classes.html">Game instance &amp; save API</a> &middot; <a href="api-player-classes.html">Player &amp; camera Blueprint API</a> &middot; <a href="api-manipulation-classes.html">Manipulation Blueprint API</a> &middot; <a href="api-spotter-classes.html">Spotter Blueprint API</a> &middot; <a href="api-bunker-classes.html">Bunker interaction API</a> &middot; <a href="api-quest-classes.html">Quest Blueprint API</a> &middot; <a href="api-workshop-ui.html">Workshop widget API</a> &middot; <a href="api-menu-ui.html">Menu &amp; prompt widget API</a> &middot; <a href="api-hud-ui.html">HUD &amp; ammo widget API</a> &middot; <a href="api-common-ui.html">Common controls &amp; instruments API</a> &middot; <a href="api-debug-ui.html">Debug widget API</a> &middot; <a href="api-other-classes.html">Components, libraries &amp; other API</a> &middot; <a href="api-structs.html">Game struct field reference</a> &middot; <a href="api-enums.html">Game enum value reference</a></p></noscript>
+</body>
+</html>

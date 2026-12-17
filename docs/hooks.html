@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working with hooks | Ballistic Modding Wiki</title>
+  <meta name="description" content="Find loaded functions and register a hook without repeated installation.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="hooks" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Working with hooks</h1><p class="lead">A hook runs your code when the game calls an Unreal function.</p>
+<h2 id="find-a-function">Find a function</h2><p>Use the UE4SS object viewer or an object dump to locate the exact reflected function path. Copy class and function names exactly as shown in the current dump. A Blueprint function often has a path like this:</p>
+<pre data-title="Observed workshop function" data-language="text"><code>/Game/UI/HUD/Workshop/BunkerHUDItems/Attach_POI.Attach_POI_C:GetCompatibleMountsRecursive</code></pre>
+<p>This path was observed in the demo’s attachment UI. It may not be loaded until workshop assets are present.</p>
+<h2 id="wait-for-the-function">Wait for the function</h2><p>Don’t assume a Blueprint is available when <code>main.lua</code> first runs. Check for it on the game thread, and register your hook once.</p>
+<pre data-title="Read-only workshop hook" data-language="lua"><code>local path = "/Game/UI/HUD/Workshop/BunkerHUDItems/Attach_POI.Attach_POI_C:GetCompatibleMountsRecursive"
+local installed = false
+
+LoopAsync(2000, function()
+    if installed then return end
+
+    ExecuteInGameThread(function()
+        if installed then return end
+        local fn = StaticFindObject(path)
+        if not fn or not fn:IsValid() then return end
+
+        RegisterHook(path, function(context)
+            local object = context:get()
+            if not object or not object:IsValid() then return end
+            print("[MyFirstMod] Workshop lookup called.\n")
+        end)
+
+        installed = true
+        print("[MyFirstMod] Hook installed.\n")
+    end)
+end</code></pre>
+<h2 id="read-parameters">Read parameters carefully</h2><p>Hook arguments can be UE4SS parameter wrappers. Use the access pattern documented for the parameter’s type, and inspect the signature before reading or changing it. Callback phase and return-parameter behaviour can differ between native and Blueprint functions.</p><p>The sample above only reads the context and logs a call. It does not alter mount compatibility or attachments.</p>
+<h2 id="avoid-common-mistakes">Avoid common mistakes</h2><ul><li>Don’t install the same hook on every timer tick.</li><li>Don’t call the hooked function from its own callback unless you have a deliberate recursion guard.</li><li>Don’t assume a path from an older game build is still correct.</li><li>Don’t use a Lua error handler as protection against native memory crashes.</li></ul><p>Check the <a href="https://docs.ue4ss.com/dev/">UE4SS API documentation</a> for your loader version before writing to parameters or relying on pre/post callbacks.</p>
+<h2 id="hook-investigation-lab">Walkthrough: investigate one hook</h2><h3 id="hook-step-find-the-owner">1. Find the owner and full signature</h3><p>Search the object dump for the function name, then read the owning class and parameter properties around it. Keep native paths beginning with /Script separate from Blueprint paths beginning with /Game. A similarly named function on a derived class can be a different integration point.</p><p>Record parameter order and types. A bool, object, struct, out array and return value require different handling. Don’t infer the whole signature from one callback that happened not to crash.</p>
+<h3 id="hook-step-wait-for-memory">2. Wait for the function to exist</h3><p>A cooked Blueprint can be present in the archive but absent from the current object registry. Trigger the normal menu or range that loads it, then retry StaticFindObject at a low frequency. Register once after the lookup is valid. Do not run LoadAsset repeatedly from a background callback just to force progress.</p>
+<p>RegisterHook targets reflected UFunctions. The current API reference does not support delegate functions through that registration path; a widget delegate name is not automatically a hookable action.</p><h3 id="hook-step-choose-the-phase">3. Choose the correct callback phase</h3><p>The current <a href="https://docs.ue4ss.com/dev/lua-api/global-functions/registerhook.html">RegisterHook reference</a> distinguishes native and Blueprint paths: the second argument is a pre callback for /Script functions and an after callback for other paths; an optional third argument supplies a native post callback. Match the docs to your installed loader rather than naming every second-argument callback a “pre hook”.</p><p>Start with a callback that logs and returns nothing. A hook return value can change a function’s result; accidentally returning a helper’s value can therefore change gameplay.</p>
+<h3 id="hook-step-unwrap-once">4. Read context before parameters</h3>
+<pre data-title="Callback fragment; it does not install a hook by itself" data-language="lua"><code>local function onCalled(context)
+    local actor = context:get()
+    if not actor or not actor:IsValid() then return end
+    print(&quot;[MyMod] Called on &quot; .. actor:GetFullName() .. &quot;\n&quot;)
+end</code></pre>
+<p>Confirm this runs on the expected instance. Only then add one parameter at a time. Copy numeric values or component coordinates into ordinary Lua tables if they need to outlive the callback; don’t assume a parameter wrapper remains a safe reference after the call finishes.</p>
+<h3 id="hook-step-keep-identifiers">5. Keep the hook identifiers</h3>
+<pre data-title="Context: path and onCalled were already validated" data-language="lua"><code>local preId, postId = RegisterHook(path, onCalled)
+
+local function removeMyHook()
+    if preId == nil then return end
+    UnregisterHook(path, preId, postId)
+    preId, postId = nil, nil
+end</code></pre>
+<p>Keep both returned IDs with the path. This is your hook’s identity; don’t try to unregister another feature’s callback by guessing its IDs. For a reload/reinitialisation path, remove the old registration before installing the replacement where supported.</p>
+<h2 id="hook-recursion-and-reentrancy">Recursion and reentrancy</h2><p>A hooked function can call related functions that eventually reach the same hook again. Calling it yourself from its callback can create direct recursion. Use a deliberate guard around the mutating operation, release it on Lua failure, and avoid treating every nested call as a separate user action.</p><p>For UI hooks, a function may run during both construction and refresh. Adding a button each time without checking its existing parent creates duplicates. The fix belongs in your construction lifecycle, not in an arbitrary delay.</p>
+<h2 id="hook-ui-return-parameters">When a UI return parameter is missing</h2><p>In the recorded attachment popup test, the Blueprint post callback did not supply the return parameter expected by the first tab implementation. Reading the widget’s stored AttachmentsList property supplied the needed list instead. That is a specific observed workaround, not a universal rule that return parameters never work.</p><p>Dump the signature, log what the callback actually supplies and verify the resulting visible list. A registered hook with zero useful callbacks is not a completed feature.</p>
+      </article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p>JavaScript adds navigation and search. <a href="introduction.html">Introduction</a> &middot; <a href="installation.html">Installing UE4SS</a> &middot; <a href="first-mod.html">Your first mod</a> &middot; <a href="lua-basics.html">Lua basics for modding</a> &middot; <a href="project-structure.html">Organising a mod</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="hooks.html">Working with hooks</a> &middot; <a href="objects.html">Finding game objects</a> &middot; <a href="runtime.html">Timers &amp; cleanup</a> &middot; <a href="data-tables.html">Reading data tables</a> &middot; <a href="debugging.html">Debugging</a> &middot; <a href="performance.html">Performance &amp; profiling</a> &middot; <a href="settings-files.html">Settings &amp; local files</a> &middot; <a href="mod-conflicts.html">Finding conflicts between mods</a> &middot; <a href="reflection.html">Reflection, classes &amp; instances</a> &middot; <a href="unreal-types.html">Names, text &amp; soft references</a> &middot; <a href="containers.html">Arrays, sets &amp; maps</a> &middot; <a href="transforms.html">Vectors, rotations &amp; spaces</a> &middot; <a href="player-world.html">Worlds, players &amp; controllers</a> &middot; <a href="object-dumps.html">Reading object dumps</a> &middot; <a href="workshop-inspector.html">Build a weapon inspector</a> &middot; <a href="testing.html">Test a mod step by step</a> &middot; <a href="target-inspector.html">Build a target inspector</a> &middot; <a href="range-lab.html">Plan a runtime range</a> &middot; <a href="weapons.html">Weapon assemblies</a> &middot; <a href="attachments.html">Attachments &amp; rails</a> &middot; <a href="weapon-stats.html">Weapon stats</a> &middot; <a href="ballistics.html">Shots &amp; ballistics</a> &middot; <a href="ammunition.html">Cartridges &amp; projectiles</a> &middot; <a href="reloads.html">Magazines &amp; reloading</a> &middot; <a href="aim-recoil.html">Aiming, cameras &amp; recoil</a> &middot; <a href="weapon-serialization.html">Weapon templates &amp; round trips</a> &middot; <a href="weapon-failures.html">Diagnosing weapon failures</a> &middot; <a href="firing-cycle.html">Following the firing cycle</a> &middot; <a href="fire-modes.html">Triggers, safeties &amp; fire modes</a> &middot; <a href="barrel-heat.html">Barrel heat &amp; cooling</a> &middot; <a href="sight-zeroing.html">Sight alignment &amp; zeroing</a> &middot; <a href="scopes-optics.html">Scopes, reticles &amp; lens captures</a> &middot; <a href="laser-dots.html">Laser dots &amp; material parameters</a> &middot; <a href="wind-atmosphere.html">Wind &amp; atmospheric conditions</a> &middot; <a href="penetration-ricochet.html">Energy, surfaces &amp; impact behaviour</a> &middot; <a href="sound-diagnostics.html">Tracing gunshot &amp; impact sounds</a> &middot; <a href="targets.html">Finding &amp; tracking targets</a> &middot; <a href="scoring.html">Hits &amp; scoring</a> &middot; <a href="ranges.html">Range menus &amp; travel</a> &middot; <a href="workshop-ui.html">Workshop UI</a> &middot; <a href="progression.html">Ownership &amp; unlocks</a> &middot; <a href="saves.html">Reading &amp; backing up saves</a> &middot; <a href="target-bonuses.html">Target bonuses &amp; challenges</a> &middot; <a href="objectives.html">Weapon objectives &amp; hit sequences</a> &middot; <a href="quests-dialogue.html">Quests, dialogue &amp; rewards</a> &middot; <a href="shop-categories.html">Shop listings &amp; purchase state</a> &middot; <a href="save-schema.html">Save fields &amp; runtime mirrors</a> &middot; <a href="spotter-tools.html">Spotter cameras &amp; range probes</a> &middot; <a href="manipulation-actions.html">Dragging, sliding &amp; rotating parts</a> &middot; <a href="input-focus.html">Input, focus &amp; cursors</a> &middot; <a href="umg-layout.html">UMG panels &amp; layout</a> &middot; <a href="hud-nameplates.html">HUDs, markers &amp; nameplates</a> &middot; <a href="camera-modes.html">Player cameras &amp; view limits</a> &middot; <a href="asset-loading.html">Asset paths &amp; loading</a> &middot; <a href="spawning.html">Spawning &amp; actor ownership</a> &middot; <a href="meshes-materials.html">Meshes, materials &amp; textures</a> &middot; <a href="lighting.html">Lighting &amp; exposure diagnosis</a> &middot; <a href="physics.html">Collision &amp; physics</a> &middot; <a href="audio.html">Weapon audio &amp; spatial sound</a> &middot; <a href="effects.html">Muzzle flashes, tracers &amp; impacts</a> &middot; <a href="render-settings.html">Graphics settings &amp; visual diagnosis</a> &middot; <a href="multiplayer.html">Multiplayer architecture</a> &middot; <a href="steam.html">Steam sessions &amp; invites</a> &middot; <a href="network-protocol.html">Messages &amp; reliable events</a> &middot; <a href="interpolation.html">Movement interpolation</a> &middot; <a href="clock-sync.html">Clocks, latency &amp; round timing</a> &middot; <a href="chat.html">Chat, names &amp; text validation</a> &middot; <a href="paths.html">Game paths &amp; classes</a> &middot; <a href="custom-content.html">Custom content</a> &middot; <a href="packaging.html">Packaging a Lua mod</a> &middot; <a href="compatibility.html">Checking game updates</a> &middot; <a href="coverage.html">Coverage &amp; testing notes</a> &middot; <a href="tools.html">Tools &amp; resources</a> &middot; <a href="hook-reference.html">Game hook reference</a> &middot; <a href="glossary.html">Modding glossary</a> &middot; <a href="faq.html">Troubleshooting FAQ</a> &middot; <a href="schema-updates.html">Tracking schema changes</a> &middot; <a href="api-overview.html">Game API index</a> &middot; <a href="api-native-weapons.html">Native weapon API</a> &middot; <a href="api-native-world.html">Native world &amp; player API</a> &middot; <a href="api-weapon-classes.html">Weapon Blueprint API</a> &middot; <a href="api-attachment-classes.html">Attachment Blueprint API</a> &middot; <a href="api-ammunition-classes.html">Ammunition Blueprint API</a> &middot; <a href="api-target-classes.html">Target Blueprint API</a> &middot; <a href="api-game-classes.html">Game instance &amp; save API</a> &middot; <a href="api-player-classes.html">Player &amp; camera Blueprint API</a> &middot; <a href="api-manipulation-classes.html">Manipulation Blueprint API</a> &middot; <a href="api-spotter-classes.html">Spotter Blueprint API</a> &middot; <a href="api-bunker-classes.html">Bunker interaction API</a> &middot; <a href="api-quest-classes.html">Quest Blueprint API</a> &middot; <a href="api-workshop-ui.html">Workshop widget API</a> &middot; <a href="api-menu-ui.html">Menu &amp; prompt widget API</a> &middot; <a href="api-hud-ui.html">HUD &amp; ammo widget API</a> &middot; <a href="api-common-ui.html">Common controls &amp; instruments API</a> &middot; <a href="api-debug-ui.html">Debug widget API</a> &middot; <a href="api-other-classes.html">Components, libraries &amp; other API</a> &middot; <a href="api-structs.html">Game struct field reference</a> &middot; <a href="api-enums.html">Game enum value reference</a></p></noscript>
+</body>
+</html>

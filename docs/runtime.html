@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timers &amp; cleanup | Ballistic Modding Wiki</title>
+  <meta name="description" content="Keep delayed work tied to the right world and avoid overlapping callbacks.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="runtime" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Timers &amp; cleanup</h1><p class="lead">Make a small mod behave properly after menu changes, travel and repeated clicks.</p>
+<h2 id="pick-a-timing-source">Pick a timing source</h2><p>Use a slow discovery loop to wait for assets, a game-thread callback for engine work, and a game clock for elapsed-time calculations. They solve different problems.</p>
+<div class="table-scroll"><table><thead><tr><th>Task</th><th>Approach</th></tr></thead><tbody><tr><td>Wait for a widget class</td><td>A bounded or low-frequency discovery loop.</td></tr><tr><td>Read or change Unreal objects</td><td>Run the operation on the game thread.</td></tr><tr><td>Animate an overlay</td><td>Use elapsed time; don’t tie speed to callback count.</td></tr><tr><td>Expire a notification</td><td>Compare timestamps rather than assuming an exact timer interval.</td></tr></tbody></table></div>
+<h2 id="avoid-overlapping-work">Avoid overlapping work</h2><p>A background loop can queue a new callback before the previous one has run. Keep one pending callback and clear the flag even after a Lua error:</p>
+<pre data-title="One pending game-thread callback" data-language="lua"><code>local queued = false
+
+LoopAsync(1000, function()
+    if queued then return end
+    queued = true
+
+    ExecuteInGameThread(function()
+        local ok, err = pcall(function()
+            -- Read or update the current world's objects here.
+        end)
+        queued = false
+        if not ok then print(&quot;[MyMod] &quot; .. tostring(err) .. &quot;\n&quot;) end
+    end)
+end</code></pre>
+<h2 id="cancel-stale-actions">Cancel stale actions</h2><p>For a queued attachment operation, capture the weapon identity and an operation number when the user clicks. Before every delayed step, check that the same editor is open, the weapon is unchanged and the operation number still matches. Stop when any check fails.</p><p>Setting a Lua boolean doesn’t cancel a callback already in the queue. The callback needs to check that boolean before doing engine work.</p>
+<h2 id="world-owned-state">Separate world state from settings</h2><p>Keep preferences such as overlay size separate from actor references. On world change, clear actor/widget caches, pending shot IDs and world-specific timers. Rebuild them from the new world. An object name alone can be reused after travel; a world identity plus object identity is a better cache key.</p>
+<h2 id="clean-up-what-you-create">Clean up what you create</h2><p>Track only the actors and widgets your mod creates. Remove its widgets from their parents and destroy its actors while they are still valid in that world. Don’t run a global actor sweep and delete everything with a similar class name.</p><p>If you temporarily change an existing actor’s visibility, collision or physics, remember its original values and restore those values when your feature closes.</p>
+<h2 id="runtime-job-walkthrough">Walkthrough: make a cancellable job</h2><p>Use this pattern for work spread over multiple callbacks, such as clearing an attachment list one point at a time. The example below is pure Lua state; it does not remove attachments.</p>
+<pre data-title="Operation identity and cancellation state" data-language="lua"><code>local generation = 0
+local current = nil
+
+local function begin(contextId)
+    generation = generation + 1
+    current = {id = generation, context = contextId, cancelled = false}
+    return current
+end
+
+local function stillCurrent(job, contextId)
+    return current == job and not job.cancelled
+        and job.id == generation and job.context == contextId
+end
+
+local function cancel()
+    generation = generation + 1
+    if current then current.cancelled = true end
+    current = nil
+end</code></pre>
+<h3 id="runtime-step-start">1. Capture the context when starting</h3><p>Use the current world and weapon/menu identity to construct contextId. If an action is already pending, reject a second click or cancel the old action explicitly. Do not queue several identical destructive jobs because the button still looks enabled.</p>
+<h3 id="runtime-step-schedule">2. Validate inside the delayed callback</h3><p>A check made before scheduling only proves the context was valid at scheduling time. Check stillCurrent inside the callback, then reacquire the editor and weapon. If the user left the menu or switched guns, stop before touching an attachment.</p><p>ExecuteWithDelay schedules asynchronous work in the local API used here. The engine operation should still be dispatched onto the game thread. The nominal delay is not a promise that the callback runs at an exact instant.</p>
+<h3 id="runtime-step-one-operation">3. Perform one bounded operation</h3><p>Process one point or a small fixed batch. If that changes the menu’s point list, return and reacquire on the next step. Mark a target done only when the intended action is accepted; otherwise keep a bounded retry policy and a visible failure result.</p>
+<h3 id="runtime-step-finish">4. Finish every path</h3><p>Success, cancellation and Lua failure should all release the pending state and update the UI. A “Clearing…” button that never re-enables after an error is a lifecycle bug even if the underlying removal succeeded.</p><p>If the feature owns a hook, widget or actor, give that object a specific teardown path. Merely dropping the Lua variable does not guarantee that an engine delegate or panel stops referencing it.</p>
+<h2 id="runtime-time-units">Clock and unit checklist</h2><p>Write milliseconds or seconds in the variable name when it helps. ExecuteWithDelay’s integer delay and GetRealTimeSeconds do not use the same unit. Use a single clock for an elapsed-time calculation; don’t subtract an os.time wall-clock value from a world-relative game clock.</p><p>When a world clock restarts, reset any next-update deadline and interpolation history using it. A negative time delta can otherwise keep an update gated for an unexpectedly long time.</p>
+<h2 id="runtime-acceptance">Acceptance test</h2><ol><li>Start the job and confirm only one pending operation exists.</li><li>Click again and confirm your documented duplicate-click behaviour.</li><li>Change context before the next step and confirm no further action occurs.</li><li>Force a Lua failure in a disposable test callback and confirm the busy state clears.</li><li>Travel and confirm the old job cannot act on the new world.</li></ol>
+<h2 id="tested-scope">What was checked</h2><p>Queued-work guards and per-world cleanup are used in the local UI, target and attachment fixtures. This guide is a lifecycle pattern, not a universal timer-cancellation API. The examples describe the local Windows demo setup. See <a href="compatibility.html">Checking game updates</a> before using them on another build.</p>
+      </article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p>JavaScript adds navigation and search. <a href="introduction.html">Introduction</a> &middot; <a href="installation.html">Installing UE4SS</a> &middot; <a href="first-mod.html">Your first mod</a> &middot; <a href="lua-basics.html">Lua basics for modding</a> &middot; <a href="project-structure.html">Organising a mod</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="hooks.html">Working with hooks</a> &middot; <a href="objects.html">Finding game objects</a> &middot; <a href="runtime.html">Timers &amp; cleanup</a> &middot; <a href="data-tables.html">Reading data tables</a> &middot; <a href="debugging.html">Debugging</a> &middot; <a href="performance.html">Performance &amp; profiling</a> &middot; <a href="settings-files.html">Settings &amp; local files</a> &middot; <a href="mod-conflicts.html">Finding conflicts between mods</a> &middot; <a href="reflection.html">Reflection, classes &amp; instances</a> &middot; <a href="unreal-types.html">Names, text &amp; soft references</a> &middot; <a href="containers.html">Arrays, sets &amp; maps</a> &middot; <a href="transforms.html">Vectors, rotations &amp; spaces</a> &middot; <a href="player-world.html">Worlds, players &amp; controllers</a> &middot; <a href="object-dumps.html">Reading object dumps</a> &middot; <a href="workshop-inspector.html">Build a weapon inspector</a> &middot; <a href="testing.html">Test a mod step by step</a> &middot; <a href="target-inspector.html">Build a target inspector</a> &middot; <a href="range-lab.html">Plan a runtime range</a> &middot; <a href="weapons.html">Weapon assemblies</a> &middot; <a href="attachments.html">Attachments &amp; rails</a> &middot; <a href="weapon-stats.html">Weapon stats</a> &middot; <a href="ballistics.html">Shots &amp; ballistics</a> &middot; <a href="ammunition.html">Cartridges &amp; projectiles</a> &middot; <a href="reloads.html">Magazines &amp; reloading</a> &middot; <a href="aim-recoil.html">Aiming, cameras &amp; recoil</a> &middot; <a href="weapon-serialization.html">Weapon templates &amp; round trips</a> &middot; <a href="weapon-failures.html">Diagnosing weapon failures</a> &middot; <a href="firing-cycle.html">Following the firing cycle</a> &middot; <a href="fire-modes.html">Triggers, safeties &amp; fire modes</a> &middot; <a href="barrel-heat.html">Barrel heat &amp; cooling</a> &middot; <a href="sight-zeroing.html">Sight alignment &amp; zeroing</a> &middot; <a href="scopes-optics.html">Scopes, reticles &amp; lens captures</a> &middot; <a href="laser-dots.html">Laser dots &amp; material parameters</a> &middot; <a href="wind-atmosphere.html">Wind &amp; atmospheric conditions</a> &middot; <a href="penetration-ricochet.html">Energy, surfaces &amp; impact behaviour</a> &middot; <a href="sound-diagnostics.html">Tracing gunshot &amp; impact sounds</a> &middot; <a href="targets.html">Finding &amp; tracking targets</a> &middot; <a href="scoring.html">Hits &amp; scoring</a> &middot; <a href="ranges.html">Range menus &amp; travel</a> &middot; <a href="workshop-ui.html">Workshop UI</a> &middot; <a href="progression.html">Ownership &amp; unlocks</a> &middot; <a href="saves.html">Reading &amp; backing up saves</a> &middot; <a href="target-bonuses.html">Target bonuses &amp; challenges</a> &middot; <a href="objectives.html">Weapon objectives &amp; hit sequences</a> &middot; <a href="quests-dialogue.html">Quests, dialogue &amp; rewards</a> &middot; <a href="shop-categories.html">Shop listings &amp; purchase state</a> &middot; <a href="save-schema.html">Save fields &amp; runtime mirrors</a> &middot; <a href="spotter-tools.html">Spotter cameras &amp; range probes</a> &middot; <a href="manipulation-actions.html">Dragging, sliding &amp; rotating parts</a> &middot; <a href="input-focus.html">Input, focus &amp; cursors</a> &middot; <a href="umg-layout.html">UMG panels &amp; layout</a> &middot; <a href="hud-nameplates.html">HUDs, markers &amp; nameplates</a> &middot; <a href="camera-modes.html">Player cameras &amp; view limits</a> &middot; <a href="asset-loading.html">Asset paths &amp; loading</a> &middot; <a href="spawning.html">Spawning &amp; actor ownership</a> &middot; <a href="meshes-materials.html">Meshes, materials &amp; textures</a> &middot; <a href="lighting.html">Lighting &amp; exposure diagnosis</a> &middot; <a href="physics.html">Collision &amp; physics</a> &middot; <a href="audio.html">Weapon audio &amp; spatial sound</a> &middot; <a href="effects.html">Muzzle flashes, tracers &amp; impacts</a> &middot; <a href="render-settings.html">Graphics settings &amp; visual diagnosis</a> &middot; <a href="multiplayer.html">Multiplayer architecture</a> &middot; <a href="steam.html">Steam sessions &amp; invites</a> &middot; <a href="network-protocol.html">Messages &amp; reliable events</a> &middot; <a href="interpolation.html">Movement interpolation</a> &middot; <a href="clock-sync.html">Clocks, latency &amp; round timing</a> &middot; <a href="chat.html">Chat, names &amp; text validation</a> &middot; <a href="paths.html">Game paths &amp; classes</a> &middot; <a href="custom-content.html">Custom content</a> &middot; <a href="packaging.html">Packaging a Lua mod</a> &middot; <a href="compatibility.html">Checking game updates</a> &middot; <a href="coverage.html">Coverage &amp; testing notes</a> &middot; <a href="tools.html">Tools &amp; resources</a> &middot; <a href="hook-reference.html">Game hook reference</a> &middot; <a href="glossary.html">Modding glossary</a> &middot; <a href="faq.html">Troubleshooting FAQ</a> &middot; <a href="schema-updates.html">Tracking schema changes</a> &middot; <a href="api-overview.html">Game API index</a> &middot; <a href="api-native-weapons.html">Native weapon API</a> &middot; <a href="api-native-world.html">Native world &amp; player API</a> &middot; <a href="api-weapon-classes.html">Weapon Blueprint API</a> &middot; <a href="api-attachment-classes.html">Attachment Blueprint API</a> &middot; <a href="api-ammunition-classes.html">Ammunition Blueprint API</a> &middot; <a href="api-target-classes.html">Target Blueprint API</a> &middot; <a href="api-game-classes.html">Game instance &amp; save API</a> &middot; <a href="api-player-classes.html">Player &amp; camera Blueprint API</a> &middot; <a href="api-manipulation-classes.html">Manipulation Blueprint API</a> &middot; <a href="api-spotter-classes.html">Spotter Blueprint API</a> &middot; <a href="api-bunker-classes.html">Bunker interaction API</a> &middot; <a href="api-quest-classes.html">Quest Blueprint API</a> &middot; <a href="api-workshop-ui.html">Workshop widget API</a> &middot; <a href="api-menu-ui.html">Menu &amp; prompt widget API</a> &middot; <a href="api-hud-ui.html">HUD &amp; ammo widget API</a> &middot; <a href="api-common-ui.html">Common controls &amp; instruments API</a> &middot; <a href="api-debug-ui.html">Debug widget API</a> &middot; <a href="api-other-classes.html">Components, libraries &amp; other API</a> &middot; <a href="api-structs.html">Game struct field reference</a> &middot; <a href="api-enums.html">Game enum value reference</a></p></noscript>
+</body>
+</html>
