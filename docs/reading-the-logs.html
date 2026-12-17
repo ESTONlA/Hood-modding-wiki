@@ -32,6 +32,22 @@
 <p>For an illustrative path such as <code>res://mods/my_first_mod/main.gd:12</code>, read line 12 of <code>main.gd</code> in the active copy. If the stack mentions a game script you patched, inspect the original anchor and the inserted code together. A line number in a patched script may be displaced from the base file.</p>
 <h2 id="report">Keep a small reproduction</h2>
 <p>For a report, keep the exact version, mod ID, first error, and smallest sequence that triggers it. A console flood after the first parse failure often comes from later code calling the function that never loaded.</p>
+<!-- practical-notes:start -->
+<h2 id="make-a-marker">Add a marker that answers one question</h2>
+<p>Place one log line at the beginning of <code>_mod_init</code> to prove that entry execution started. Place a second line after the registration you want to test, including its returned value if one exists. If both appear but a button does nothing, add a third marker inside the button callback. This is cheaper than printing every frame, and the order tells you which stage never ran.</p>
+<pre data-language="gdscript"><code>func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.log_info("Entering mod setup", mod["id"])
+    var item = hood.items.get_item(&amp;"soda_can")
+    hood.log_info("Soda base found: %s" % str(item != null), mod["id"])</code></pre>
+<p>This fragment queries the built-in soda and does not create an item. If the first line appears but the second is absent, look between those statements for the first runtime error. If both appear, discovery and the lookup happened. That still leaves a separate question about whether a particular vendor sells the item.</p>
+<h2 id="recognize-illustrative-output">Compare illustrative output with your real log</h2>
+<pre data-language="text"><code>[Mods] [my_mod] Entering mod setup
+[Mods] [my_mod] Soda base found: true
+
+What this proves: the entry ran and the queried ID resolved.
+What to test next: the menu, inventory, or interaction that uses it.</code></pre>
+<p>If an error references <code>res://mods/my_mod/main.gd</code>, check the mounted copy through the loader's source line before editing your working folder. For a useful report, include the build, selected mod version, first relevant error, and smallest sequence that reproduces it. Remove any private paths or identifiers users do not need to see.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

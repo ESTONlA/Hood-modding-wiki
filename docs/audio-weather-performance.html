@@ -36,6 +36,14 @@
 <p>Record game build, mod set, save, camera position, graphics preset, current weather, and player separation. Compare multiple runs of the same action and note both typical frame time and spikes. A cue that only starts behind a closed door should be tested separately from an outdoor render hitch.</p>
 <p>See <a href="weather-profiling.html">the weather profiling plan</a> for transition tests and host/client comparisons.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="work-through-a-rain-report">Worked case: the frame rate drops near a wet street</h2>
+<p>Pick one stationary camera position and record frame time in clear weather. Repeat in rain using the same view. If the results disagree, test transition versus steady rain, then face away from the busiest part of the street with everything else unchanged. That gives you a clue whether the cost follows weather presentation, the scene in view, or something still running in the background.</p>
+<h2 id="measure-a-presentation-change">Check a smaller presentation change</h2>
+<p>For a printer floater, compare the same number of printers running for the same interval. Record both update smoothness and the final amount printed. If disabling a visual effect also changes earnings, your edit touched gameplay instead of just presentation. For weather sounds, repeat outdoors, indoors, and inside a vehicle if those conditions use different muffling or fades.</p>
+<h2 id="compare-a-remote-peer">Check host load independently of the weather</h2>
+<p>For a co-op report, compare a solo host, a nearby client, and a distant client while staying in clear weather. Then repeat the most affected scenario with rain. If the cost follows distance in both weather states, investigate world simulation, traffic, or network activity before reworking precipitation. Record each row separately in a <a href="mod-templates.html#playtest-record">playtest record</a>.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

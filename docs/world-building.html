@@ -36,6 +36,14 @@
 <p>For a prop intended to sit on a roof, record the roof and prop transforms in the original map. Move the prop with that roof if the assembly moves. For ground props, compare support height and clearance at multiple points around the footprint. A center ray can appear supported while a corner clips into a wall.</p>
 <p>The <a href="pedestrian-and-road-tests.html">road and attachment checklist</a> applies the same method to garages, curbs, fences, and route changes. Test after deferred collision rebuilds rather than checking immediately after writing a transform.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="worked-block-placement">Worked example: move the orange test block without guessing</h2>
+<p>Use the <a href="mod-examples.html#example_world_block">world block example</a> to print the player's position in a test world. Pick a clear spot, record the printed coordinates, and note what surface you are standing on. Set the block transform using those horizontal coordinates and account for its <strong>center</strong> in height. A box that is 0.4 units tall extends 0.2 above and below its center.</p>
+<p>Reload the test world and inspect it from both sides. A block that looks correct from one view can still cover a doorway or intersect a curb. Drive a nearby car or walk an NPC route if those paths pass within the affected area. Then reload the same world twice and check that exactly one block is placed each time.</p>
+<h2 id="debug-geometry-versus-state">Separate geometry problems from spawn problems</h2>
+<ul><li><strong>No object or collision:</strong> Check whether registration ran and whether the scene loads at all. Read the mod's source path and any load errors.</li><li><strong>Collision but no visible object:</strong> Inspect the mesh, material, and scale of the scene you instantiate.</li><li><strong>Visible object with no expected collision:</strong> Check the collision shape, body, and layer. A mesh alone does not establish a solid obstacle.</li><li><strong>One object becomes several after reload:</strong> Check whether a world callback registers a new persistent factory every time. Register lasting factories from the entry and keep per-world setup scoped to that world.</li></ul>
+<p>If placing near existing scenery, measure relative to the intended support and compare the base map. The <a href="pedestrian-and-road-tests.html">road and prop checklist</a> explains how to preserve the offsets that make a city detail look right.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

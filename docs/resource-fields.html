@@ -189,6 +189,15 @@
 <!-- schema:end -->
 <h2 id="after-copying">After copying a field name</h2>
 <ul><li>Pick an existing base and verify its current value.</li><li>Set only that field in a local test mod.</li><li>Check the loader log for unknown field warnings and then verify the visible result in-game.</li><li>Test the relevant inventory, world, and save behavior before shipping.</li></ul>
+<!-- practical-notes:start -->
+<h2 id="use-a-field-row">Read a field row in context</h2>
+<p>Find the field under the correct script and note its declared type. If the table lists a scalar default, that is the value declared on the script. It does not mean every item or vehicle resource uses the default. The native item or scene can override it, so compare the actual base item or vehicle in-game before you decide how much to change.</p>
+<h2 id="worked-override">Example: select a field for an inherited item</h2>
+<p>Suppose you want a custom drink to stack differently. Look under <code>ItemData</code> for <code>max_stack</code>, confirm it takes an integer, and supply that key in the dictionary for <code>hood.items.derive</code>. Then register the item with a unique ID and test creating, merging, and dropping stacks. The definition can exist even if a separate inventory interaction exposes a boundary issue.</p>
+<h2 id="why-some-defaults-are-empty">What the export table includes</h2>
+<p>The tables list exported declarations from the installed pack. A blank marker in the scalar default column can mean the default is an expression, resource, enum reference, or another non-scalar value that the generator does not display. Annotation arguments can describe editor ranges or choices. To reason about runtime clamping, inspect the gameplay logic that consumes the field and verify the actual result in a test save.</p>
+<p>Use the <a href="game-catalogs.html">stock game catalogs</a> for the base values the runtime registered, and the <a href="api-contracts.html">API behavior reference</a> for what registration methods return.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

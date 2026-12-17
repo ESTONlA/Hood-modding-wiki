@@ -1,0 +1,11 @@
+{
+  "id": "wiki_client_starter",
+  "name": "Wiki Client Starter",
+  "version": "1.0.0",
+  "author": "Your name",
+  "description": "A local-only HOOD mod starter.",
+  "kind": "client",
+  "entry": "main.gd",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

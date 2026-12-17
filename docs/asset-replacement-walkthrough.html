@@ -38,6 +38,17 @@ hood.items.derive(&amp;&quot;soda_can&quot;, &amp;&quot;my_mod_cola&quot;, {
 }, mod[&quot;id&quot;])</code></pre>
 <h2 id="diagnose">Diagnose the wrong appearance</h2>
 <p>If the stock icon persists, check the exact overlay path, restart, and temporarily disable other replacements. If an icon is missing only from a new item, check the loaded PNG and inventory resource separately. A texture is not a world mesh. Test the held and dropped representations when the mod adds models.</p>
+<!-- practical-notes:start -->
+<h2 id="worked-icon-test">Run one repeatable icon comparison</h2>
+<p>Keep a soda can in a test save and open the inventory with mods off. Take a screenshot or note what the stock icon looks like. Create a visibly distinct PNG you own so the result is easy to recognize. Put it at the exact replacement path and enable only this mod. Restart, open the same inventory, and compare the same soda stack.</p>
+<h2 id="check-folder-layout">Compare the two expected layouts</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Goal</th><th scope="col">File inside the mod</th><th scope="col">What uses it</th></tr></thead><tbody>
+<tr><td>Replace the soda icon</td><td><code>replace/assets/UI/Item_Icons/soda_can.png</code></td><td>The stock game's request for the original logical path</td></tr>
+<tr><td>Give a new cola its own icon</td><td><code>icons/cola.png</code></td><td>The mod's item registration after loading the texture</td></tr>
+</tbody></table></div>
+<p>If the new cola icon works but the stock icon is unchanged, check which layout you intended. If the overlay works in inventory but the held soda does not look different, that is expected for an icon-only change. The held model is a separate resource.</p>
+<p>For a conflict check, test your overlay alone, then alongside the other replacement. Restart between runs and confirm whose copy mounted. Read <a href="pck-path-reference.html#worked-one-path">the path lookup example</a> if the packed entry has an <code>.import</code> suffix.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

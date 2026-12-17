@@ -44,6 +44,14 @@
 <h2 id="trace-a-result">Use a result in your mod</h2>
 <ol><li>Copy the ID from the relevant stock catalog.</li><li>For items, recipes, and vehicles, open <strong>View path</strong> to inspect the logical resource or its remap in the PCK browser.</li><li>Open the matching <a href="source-atlas.html">source atlas</a> section to find the registry or action that consumes the definition.</li><li>Compare prices, slots, stack size, or tier with the original game before applying an override.</li></ol>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="read-a-stock-row">Worked lookup: soda and crafting inputs</h2>
+<p>Choose <strong>Items</strong> and search <code>soda_can</code>. Compare the ID, base economy fields, and stack size. Use <strong>View path</strong> to jump from the live catalog row to its packed resource. A field in an item definition does not by itself prove a vendor lists that item or uses that exact transaction price.</p>
+<p>Switch to <strong>Recipes</strong>. Search for an item by ID to find it in an ingredient list or as an output. Read each row's station, tier, output quantity, and merged ingredient counts before registering an alternative. An ingredient's exact ID matters even if two items look similar in the UI.</p>
+<h2 id="catalog-versus-gameplay">Check what the catalog does not decide</h2>
+<ul><li>A dealer row identifies a vehicle offered by the dealer and links to its scene. Handling and traffic behavior come from other scripts and scene properties.</li><li>A job's base field is a template value. The final reward can be calculated from the actual job run.</li><li>A quest row counts declared objectives. Prerequisites and runtime conditions govern which objectives are visible or completed.</li></ul>
+<p>When writing a bug report, note whether a value came from the stock catalog or from a particular gameplay session. This snapshot was exported with mods disabled, so it remains a comparison point for the original game rather than an inventory of what your current modded session has registered.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

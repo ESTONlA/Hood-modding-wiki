@@ -32,6 +32,17 @@
 <p>Give a retriable transaction a request ID scoped to the sender and session. A repeat with the same ID should receive the recorded result rather than running the purchase twice. Keep the host's recent results bounded. Clear world-specific state when the session changes, and persist data explicitly if the feature must outlive the session.</p>
 <h2 id="check">Prove the message path</h2>
 <p>Start with the <a href="mod-examples.html#example_host_ping">host ping project</a> before adding gameplay changes. Test solo, a remote client, two rapid requests, insufficient funds, a late join, and reconnecting from a save. Use the <a href="coop-testing.html">co-op test matrix</a> and <a href="api-overview.html#api-net">net API declarations</a>.</p>
+<!-- practical-notes:start -->
+<h2 id="worked-request-contract">Worked request contract: start one batch</h2>
+<p>Write down the request, response, and shared state before calling the API. For a batch queue, the request might include a business ID, an amount, and a request ID. The host resolves the sending player and looks up the current business ownership, cash, and queue capacity. It returns an accepted or refused result. The shared value shows the resulting queue, so every observer reads the latest state instead of trying to infer it from button presses.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Case</th><th scope="col">Host check</th><th scope="col">Expected result</th></tr></thead><tbody>
+<tr><td>First valid request</td><td>Sender and business match, amount is valid, and space exists</td><td>One accepted entry appears in the shared queue.</td></tr>
+<tr><td>Same request again</td><td>Already handled for this sender and session</td><td>Return the recorded result without a second debit or entry.</td></tr>
+<tr><td>Request above the limit</td><td>Amount exceeds the host's current rule</td><td>Refuse it or apply a documented cap, then report the exact outcome.</td></tr>
+<tr><td>Player joins late</td><td>The queue already exists</td><td>They see the current queue without replaying prior requests.</td></tr>
+</tbody></table></div>
+<p>Keep the snapshot small and include stable IDs for follow-up actions such as collecting a finished batch. A stale UI should never be enough proof that a player can collect it. Look up the current batch state again on the host.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

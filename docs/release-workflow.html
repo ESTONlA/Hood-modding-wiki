@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prepare and verify a mod release | HOOD Modding Wiki</title>
+  <meta name="description" content="Build a release folder you can test exactly the way another player will install it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="release-workflow" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Prepare and verify a mod release</h1>
+<p class="lead">Start with a working mod in your editor and end with one clean package, one verified install, and notes that tell players exactly what they are getting.</p>
+<aside class="callout"><div class="callout-title">Before publishing</div><p>Have the mod folder, a copied test save, and its current Workshop item ID if this is an update. This walkthrough separates local packaging from the decision to upload.</p></aside>
+<h2 id="before-staging">Freeze the release inputs</h2>
+<ol><li>Write down the HOOD build from the loader log and whether the mod changes gameplay. Record the dependencies and which existing saves or co-op configurations you tested.</li>
+<li>Set the new release version in <code>mod.json</code>. Keep the existing <code>id</code> so other mods, saves, and players can still refer to it. When updating a published Workshop page, keep its <code>workshop_id</code> and confirm that it points to your item.</li>
+<li>Read <code>entry</code>, <code>patches</code>, and asset paths in the manifest and scripts. Every runtime file they reference should exist in the clean folder, or come from a declared dependency or the base game.</li>
+<li>Search for <code>TODO</code>, <code>TESTING</code>, debug hotkeys, and temporary reward values. Check the actual code before removing a deliberately shipped debug option.</li></ol>
+<h2 id="stage">Build a staging folder</h2>
+<pre data-language="text"><code>release/
+  your_mod/
+    mod.json
+    main.gd
+    patches.json
+    assets/
+    preview.png</code></pre>
+<p>This is an example, so include only the files your mod uses. Preserve runtime paths and letter case. Keep repository metadata, backups, logs, Python or batch tooling, and editable models such as <code>.blend</code> files outside the staged folder. If shipping a Workshop image, keep a root <code>preview.png</code> at or below 1 MiB.</p>
+<p>For a direct download, archive the staged <code>your_mod</code> folder. Opening the ZIP should show one mod folder containing <code>mod.json</code> and the rest of the runtime files. A player should be able to extract that folder into <code>HOOD/mods</code> without rebuilding the file layout.</p>
+<h2 id="verify-the-package">Test what you will ship</h2>
+<ol><li>Move the old development copy outside the loader's scans. Extract the archive into a different folder and install only the extracted copy.</li><li>Open MODS, enable it, and approve the release files if requested. Read the mount path and version in <code>mods_log.txt</code>. For patched mods, check both application and script validation after restart.</li><li>Try the player-facing feature and one failure path. For a purchase, try with enough money and then with too little. If you added items or state, save and reload a test copy.</li><li>For gameplay co-op changes, have the host and a client run the same archived build. Check the action on both peers, then reconnect or join late and compare state.</li></ol>
+<p>If your working folder passes and the release copy fails, compare their file lists. A missing asset, a dependency left enabled during development, an old patch file, or a duplicate ID can explain the difference.</p>
+<h2 id="write-notes">Write copy that players can use</h2>
+<p>Write one change per line. Start with what players can do or what now works. Include the tested HOOD build, required mods, whether everyone in co-op needs the release, and any change to existing saves.</p>
+<pre data-language="text"><code>v1.1.0
+- Added a Cola phone app that lists the new drink and its price.
+- Fixed the recipe disappearing after loading an existing save.
+
+Tested on HOOD 0.14.38 in solo. Co-op is still unverified.
+Requires My First Mod for the Cola item.</code></pre>
+<p>The text above is a sample format, not a released change. Replace those details with results from your own test record. Use the <a href="mod-templates.html#workshop-release">Workshop release template</a> for the full listing.</p>
+<h2 id="workshop">Check the destination before updating</h2>
+<p>With Steam running, select the staged mod in HOOD's Mods menu. Confirm the existing Workshop item for an update. Check the preview, full description, visibility, and changelog in the publish dialog. After publishing, test the subscribed copy in a separate run. A local duplicate can take priority and make you think you tested the Workshop download when you actually tested your local folder.</p>
+<h2 id="handoff">Keep the release evidence</h2>
+<p>Save the published ZIP or staging folder, the version, and a <a href="mod-templates.html#playtest-record">playtest record</a> together. If a new build breaks, this gives you a known working set of files and enough instructions to reproduce the last passing test.</p>
+<h2 id="audit-the-manifest">Walk through a manifest before shipping</h2>
+<p>Compare the manifest from your last release with the one in the staged folder. Suppose the current Workshop page corresponds to version <code>1.0.0</code> and you are shipping <code>1.1.0</code>. Change the version, check the description and tested minimum game version, and retain the existing mod ID and Workshop ID. Updating a filename in the source repo is not enough if the staged manifest still points at the old name.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Release question</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>Is this the same ID players and dependent mods use to identify the project?</td></tr>
+<tr><td><code>version</code></td><td>Does the staged copy show the intended new release version in MODS?</td></tr>
+<tr><td><code>entry</code> and <code>patches</code></td><td>Can a fresh install find the specified entry and any separate patch JSON?</td></tr>
+<tr><td><code>kind</code> and <code>dependencies</code></td><td>Do your install notes match what players need to enable on each machine?</td></tr>
+<tr><td><code>workshop_id</code></td><td>For an update, does this point to the existing Workshop listing?</td></tr>
+</tbody></table></div>
+<p>When you document co-op requirements, check the loader's actual classification. A mod that patches shared gameplay can be counted as gameplay even if someone copied a client-only manifest from an unrelated example. Open MODS with the staged copy before writing the compatibility line.</p>
+<h2 id="record-release-test">Worked release test: an item and recipe update</h2>
+<p>Imagine the release adds a drink and a recipe. A passing install means the archive contains both registrations and their assets, the entry starts, the item appears by the intended ID, and the recipe accepts the intended ingredients at the expected station. Test the output count with exactly enough materials and room in the inventory. Then test with a missing ingredient and confirm that the recipe refuses to craft.</p>
+<p>For the save check, keep one fresh test and one copy of a save that already contains items from the previous release. Load the older copy and check that it still opens, the old item IDs still resolve, and the new recipe has the intended availability. If your update migrates settings, keep an original backup and verify that opening it twice doesn't apply the migration twice.</p>
+<p>After the package passes, compare it with the version you are about to upload. If you have multiple ZIPs with similar names, record the checksum of the exact one you tested. This PowerShell command prints a SHA-256 hash without changing the archive.</p>
+<pre data-language="powershell"><code>Get-FileHash -LiteralPath '.\your_mod-1.1.0.zip' -Algorithm SHA256</code></pre>
+<p>Keep that hash next to the test results. A different hash means the archive contents differ, so recheck which one you intend to release.</p>
+<h2 id="post-publish-test">Verify the subscribed copy after publishing</h2>
+<ol><li>Move the local test and staged copies out of any folder scanned by the loader. Remove test flags that block Workshop discovery.</li><li>Wait until Steam has actually installed the subscribed update, then launch HOOD and check MODS and the latest mount source. Record the version and confirm it is the Workshop copy.</li><li>Repeat one short smoke test from the release record. Confirm the new feature appears and behaves as described.</li><li>If the subscribed copy fails but the ZIP passed, first check whether the listing is serving the intended version. Compare the files from the subscription with the staging folder before handing players a workaround.</li></ol>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

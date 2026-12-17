@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnose two mods patching the same script | HOOD Modding Wiki</title>
+  <meta name="description" content="Use a controlled test order to find whether a patch, its anchor, or a mod combination breaks the script.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="patch-conflict-lab" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Diagnose two mods patching the same script</h1>
+<p class="lead">Learn why two patches can work on their own and fail together. Walk through a small example, then use a four-run test to find the conflict in your actual mods.</p>
+<aside class="callout"><div class="callout-title">Before the lab</div><p>Use a copied test save and keep a backup of both mods. You need the exact game build from <code>mods_log.txt</code>, both manifests or patch files, and the original source text for the target script. The <a href="sirwise-tutorial.html#read-game-source">local source guide</a> shows how to read that text.</p></aside>
+<h2 id="worked-example">Work through an exact-match collision</h2>
+<p>Imagine the original script contains the line below. This is a toy constant for the exercise. It does not exist in HOOD. The anchor is the existing text the patch searches for.</p>
+<pre data-language="gdscript"><code>const DEMO_LIMIT := 10</code></pre>
+<pre data-language="json"><code>{
+  "desc": "Mod A raises the limit to 20",
+  "find": "const DEMO_LIMIT := 10",
+  "replace": "const DEMO_LIMIT := 20"
+}</code></pre>
+<pre data-language="json"><code>{
+  "desc": "Mod B raises the limit to 30",
+  "find": "const DEMO_LIMIT := 10",
+  "replace": "const DEMO_LIMIT := 30"
+}</code></pre>
+<p>Mod A finds <code>10</code> and changes it to <code>20</code>. Mod B works alone because it also starts from <code>10</code>. With A first, B searches text that already contains <code>20</code>, so it has no match. The script can still compile and run with A's value. With B first, the problem reverses. A parser error and a missing match are different results.</p>
+<p>For a real patch, set its <code>script</code> field to the existing game script you intend to change. To see the loader apply a harmless patch to a real HOOD script, start with the <a href="mod-examples.html#example_script_patch">append project</a>.</p>
+<h2 id="matrix">Run four startup comparisons</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Run</th><th scope="col">Toy result</th><th scope="col">What to record for your own mods</th></tr></thead><tbody>
+<tr><td>Base game</td><td>10</td><td>Original behavior, exact build, and the relevant source line.</td></tr>
+<tr><td>A only</td><td>20</td><td>Patch description, script path, application status, and gameplay result.</td></tr>
+<tr><td>B only</td><td>30</td><td>The same four checks. Fix a failure here before blaming the combination.</td></tr>
+<tr><td>A then B</td><td>20, plus B's missing match</td><td>Actual load order, the first failure, and whether the rest of the script runs.</td></tr>
+</tbody></table></div>
+<p>Close and relaunch the game after changing the enabled set or load order. Read the loader log for startup and patch application. Read <code>logs/godot.log</code> for the first GDScript error. Use the same test action in each run, because “applied” only describes the text operation.</p>
+<h2 id="choose-an-anchor">Check the exact patch operation</h2>
+<ul><li><code>find</code> replaces the first match unless <code>all</code> is true.</li><li><code>regex</code> replaces all matches by default in this build. Set <code>"all": false</code> when you mean one match.</li><li><code>func</code> with <code>prepend</code> finds the function signature and indents the supplied lines inside the body.</li><li><code>append</code> can conflict if both mods introduce the same declaration name.</li></ul>
+<p>In JSON, write <code>\n</code> for a newline, <code>\t</code> for a tab, and <code>\"</code> for a quote inside a string. Validate the JSON before debugging the GDScript. If you copy an entire function, copy its exact source from the current build. A small, unique span is easier to compare and less likely to overlap another mod.</p>
+<h2 id="diagnose">Match the fix to the symptom</h2>
+<ul><li><strong>Missing match with a mod running alone:</strong> Confirm the target path and game version, then compare the exact anchor against the original source. Check indentation, literal spelling, and JSON escapes.</li><li><strong>Missing match only with both mods:</strong> Compare the anchor with the text after the earlier patch. If both intentionally set the same value, decide which behavior the compatibility change should produce. An order change can select a winner, but retest it explicitly.</li><li><strong>Both applied and the script fails:</strong> Check the first parser error. For example, two appended helpers with the same name can both pass the patch step and still create a duplicate declaration. Give mod-owned helpers distinct names.</li><li><strong>Both applied and the script runs, but gameplay is wrong:</strong> Follow the caller. A patch might affect a label while the purchase or validation still runs elsewhere, or two disjoint edits can interact at runtime.</li></ul>
+<p>A durable fix uses separate anchors for independent edits or a native API when that API covers the feature. After fixing it, rerun the four cases. Save the exact combination and expected behavior in a <a href="mod-templates.html#bug-report">reproducible report</a>.</p>
+<p>Read <a href="pck-reference.html?q=scripts%2Fcore%2Fmod_patcher.gd">the patcher</a> for the implementation and <a href="patch-cookbook.html">the patch cookbook</a> for choosing a smaller operation.</p>
+<h2 id="write-the-evidence">Keep one record per startup</h2>
+<p>Copy this block into a scratch file for each run. Record the order the loader actually used. The order in which you remember clicking switches is easy to mix up. Keep the patch descriptions next to their source paths, since a single mod may patch several files.</p>
+<pre data-language="text"><code>Game build:
+Save and starting state:
+Enabled mod IDs and versions:
+Patch order for the target script:
+Target source path:
+Patch descriptions:
+Applied or failed:
+First compile/runtime error:
+Action taken in the test save:
+Displayed result:
+Actual result:</code></pre>
+<p>For example, the record might say “A applied, B text missing, vendor opens, displayed amount 20.” That is enough to distinguish a competing edit from a startup crash. If the log only gives a shortened fragment of the missing match, use the patch description to look up the full <code>find</code> string in the mod.</p>
+<h2 id="separate-conflicts">Different conflicts need different fixes</h2>
+<h3 id="same-value">Both mods want to control the same number</h3>
+<p>Go back to the toy limit. If one author wants 20 and the other wants 30, changing B's anchor to match both numbers only means B can take over more often. It does not answer which limit the combined setup should use. Decide on a combined behavior first. If you publish a compatibility patch or document supported load order, tell players the resulting value and which versions you checked.</p>
+<h3 id="different-effects">Both mods want unrelated behavior in the same function</h3>
+<p>One patch might add feedback and the other might change a guard. If both replace the entire function, the second is looking for a block that no longer exists. Read the two edits separately and identify the smallest part each needs. A unique expression match can coexist with a function prepend when they edit separate behavior. Recheck that the prepend does not return early and skip the other mod's code.</p>
+<h3 id="same-name">Both patches add a helper with the same name</h3>
+<p>Two append operations can both succeed because neither searches for an anchor. If each appends <code>func show_notice()</code> to the same script, the combined script has a name collision. Give your helper a mod-specific name and update the code that calls it. Restart and confirm that the target script compiles after both patches run.</p>
+<h2 id="test-the-resolution">Prove the repair works</h2>
+<ol><li>Rerun the single-mod cases so you can see which existing behavior your change preserves.</li><li>Rerun the supported combined setup. Check both the patch status and the in-game behavior that caused the report.</li><li>If you claim order independence, reverse the load order and run the same check. If only one order works, write the required order down.</li><li>Once the ordinary case works, repeat a failure case such as insufficient money or canceling the interaction. Changes near a guard can work on success and still break the early exit.</li></ol>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

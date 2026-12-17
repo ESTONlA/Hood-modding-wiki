@@ -42,6 +42,15 @@
 <h2 id="starting-over">Reset a test cleanly</h2>
 <p>Use a dedicated save slot and check the loader log at each restart. If a previous run crashed, <code>--no-mods</code> gives you a baseline launch. Remove the flag when testing the enabled mod again. See <a href="reading-the-logs.html">how to read the two game logs</a>.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="choose-install-location">Choose where this copy should live</h2>
+<p>Use the installation's <code>mods</code> folder for a local mod you want HOOD to discover next launch. If Steam installed the game to another drive, use the actual folder next to <code>HOOD.exe</code>. The first two directories in the discovery order are the game's <code>mods</code> folder and <code>user://mods</code>. On Windows, <code>user://</code> normally points to <code>%APPDATA%\Godot\app_userdata\HOOD</code>. Workshop is a separate source managed by Steam.</p>
+<h3 id="unpack-a-local-zip">Install a loose mod from an archive</h3>
+<ol><li>Open the downloaded archive and locate <code>mod.json</code>. Inspect the files before approving code in the game.</li><li>Extract the containing mod folder, including its assets and subdirectories. Keep those internal paths together.</li><li>Check your resulting folder from File Explorer. You should be able to open <code>HOOD/mods/example_mod/mod.json</code> without navigating through the name of the download or through a second <code>mods</code> directory.</li><li>Launch HOOD, find the mod under MODS, and read the status or approval message. Enable it and restart if the menu says it needs one.</li></ol>
+<h3 id="verify-a-subscription">Verify a Workshop copy</h3>
+<p>Wait for Steam to finish installing the subscription. In MODS check the mod's ID and version. If you previously used a local version with the same ID, move that folder outside the directories the loader scans, then restart. Both copies may appear by the same name, so verify the source in <code>mods_log.txt</code> rather than judging by the display label.</p>
+<p>For a local edit that appears unchanged after launch, use the mount-path and changed-message exercise in <a href="isolated-test-workspace.html">the test workspace walkthrough</a>.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

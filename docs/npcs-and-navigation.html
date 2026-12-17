@@ -36,6 +36,12 @@
 <p>Compare a target slightly off the curb with one well inside the walkway. If movement fails only near the edge, inspect support, path validation, and nav bake. If the NPC stays still with reachable targets, check role state, task assignment, and the condition required to resume movement.</p>
 <p>See <a href="npc-interactions.html">NPC interaction and vendor checks</a> for dialogue exit, return posts, and session reload.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="worked-blocked-route">Worked comparison: a vendor stops walking after a map edit</h2>
+<p>Record the vendor's ordinary post and a target it can reach in the base game. Compare that same post and target in the modded map. If the actor spawns inside the original building position, check the relationship between the post and the moved assembly. If the actor appears in the right place but cannot reach a point across the street, check the route and walkable surface before changing the vendor's job logic.</p>
+<ol><li>Move the goal a little farther into the sidewalk to rule out a target exactly on an edge.</li><li>Check collision around the post, doorways, and the edited curb after the native map has finished rebuilding.</li><li>Repeat with an empty street and then with a parked car or another NPC in the route.</li><li>Open and cancel a vendor interaction on host and client. Check that the actor returns to its expected task or post.</li></ol>
+<p>Use the <a href="npc-interactions.html">interaction guide</a> if the actor can reach the target but stays stuck after a conversation. Use <a href="pedestrian-and-road-tests.html">the road edit checklist</a> if the problem appears only at new seams or crossings. The two failures can look alike to a player but point to different systems.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

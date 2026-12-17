@@ -28,7 +28,16 @@
 <h2 id="workshop">Publish to Steam Workshop</h2>
 <p>Use HOOD&rsquo;s Mods menu with Steam running. Select the local mod and use its Workshop publishing controls. Prepare the title, description, preview, and visibility. After publication, keep the assigned <code>workshop_id</code> in your local manifest for updates to that item. Verify the installed subscription separately from your development copy.</p>
 <h2 id="release-check">Release check</h2>
+<p>Use the <a href="release-workflow.html">release walkthrough</a> to test the packaged copy and the <a href="mod-templates.html#workshop-release">Workshop template</a> for your listing.</p>
 <p>Keep the mod ID stable. Update its version when shipping a new release, and describe which game build you tested and whether the mod affects co-op. Verify the copy players download rather than only testing the working folder.</p>
+<!-- practical-notes:start -->
+<h2 id="release-vs-development">Make a folder players can install</h2>
+<p>The packaging job begins with a fresh staging directory. Copy the manifest, entry scripts, code referenced from those scripts, and runtime assets into it. Preserve all relative paths, including a <code>replace/</code> tree or a named patch JSON file. Keep source art, backups, logs, and test tools elsewhere so that players receive only what HOOD needs.</p>
+<p>Open the final archive before uploading. A clean extraction should leave one mod folder with <code>mod.json</code> at its root. If you have to move the entry file after extracting it, the archive does not match your install instructions. Test the extracted copy with the development copy outside any scanned mod directory.</p>
+<h2 id="release-evidence">Keep the test results with the package</h2>
+<p>Record the tested HOOD build and your mod version next to the file you plan to release. Check startup in the native loader, one primary feature, and an appropriate refusal case. If the mod adds saved content, load a copy of an existing save. For gameplay co-op changes, test the same release on matching peers before claiming support.</p>
+<p>If you see your old mod after subscribing, compare the mounted source with the staged copy. An existing local copy of the same ID can win the scan. Use <a href="release-workflow.html">the release walkthrough</a> for the detailed staging and subscription procedure, and <a href="mod-templates.html#workshop-release">the Workshop listing template</a> when writing the post.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

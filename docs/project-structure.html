@@ -36,6 +36,28 @@
 </tbody></table></div>
 <h2 id="paths">Resource paths</h2>
 <p>The mod&rsquo;s files mount below <code>res://mods/&lt;id&gt;/</code>. A script can preload a sibling file using a relative path. For example, an entry next to <code>config.gd</code> can use <code>preload("config.gd")</code>. A resource at <code>replace/scripts/example.gd</code> targets the game path <code>res://scripts/example.gd</code>; use the exact game path and test the override with a restart.</p>
+<!-- practical-notes:start -->
+<h2 id="example-directory-tree">Put each file where the loader expects it</h2>
+<pre data-language="text"><code>my_city_mod/
+  mod.json
+  main.gd
+  scripts/
+    world_setup.gd
+  assets/
+    signs/
+      poster.png
+  patches.json
+  replace/
+    assets/
+      UI/
+        Item_Icons/
+          soda_can.png</code></pre>
+<p>This tree shows several optional features together. <code>main.gd</code> can preload <code>scripts/world_setup.gd</code> from its own directory, and a call that loads <code>assets/signs/poster.png</code> should use the mod directory as its base. The PNG under <code>replace/</code> instead targets a stock game path. Keeping your asset and replacement groups distinct makes it easier to tell which behavior you intend.</p>
+<h2 id="manifest-to-file">Follow the manifest into the installed copy</h2>
+<p>If the manifest names <code>"entry": "scripts/start.gd"</code>, open that exact file relative to the installed mod root. A file with the same name somewhere in your source repository does not help if it was omitted from the exported folder. The same check applies to a separate <code>patches.json</code> named by the manifest.</p>
+<p>The registered mod ID, the visible name, and the folder on disk have different jobs. The ID is used for discovery, dependencies, and the mounted resource path. The label is for players. The folder determines where the files actually come from. To publish an update, keep the same ID and update the version. To create a separate example, give it its own ID so it cannot shadow the published mod.</p>
+<p>See <a href="manifest-reference.html">the manifest field reference</a> for formats and <a href="release-workflow.html">the packaging workflow</a> for staging.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

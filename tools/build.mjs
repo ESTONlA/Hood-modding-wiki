@@ -2,6 +2,7 @@ import {readFile,writeFile,readdir,mkdir,cp,stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
+import {readReleases,renderHistory} from './release-notes.mjs';
 const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const context={window:{}};
 runInNewContext(await readFile(path.join(root,'assets/js/navigation.js'),'utf8'),context);
@@ -24,6 +25,13 @@ for (const [group, subdivisions] of Object.entries(context.window.WIKI_SUBGROUPS
  }
 }
 const pages=await readdir(path.join(root,'docs'));
+const changelogFile=path.join(root,'docs/changelog.html');
+const previousChangelog=await readFile(changelogFile,'utf8');
+const releaseMarker=/<!-- releases:start -->[\s\S]*?<!-- releases:end -->/;
+if (!releaseMarker.test(previousChangelog)) throw Error('Missing changelog release markers');
+const releases=await readReleases();
+const changelog=previousChangelog.replace(releaseMarker,()=>`<!-- releases:start -->\n${renderHistory(releases)}\n<!-- releases:end -->`);
+if (changelog!==previousChangelog) await writeFile(changelogFile,changelog);
 const entries=[];
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&rsquo;/g,"'").replace(/&middot;/g,' ').replace(/&rarr;/g,' ').replace(/&amp;/g,'&');
 const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -69,7 +77,17 @@ const renderedSchema=previousSchema.replace(schemaMarker,()=>`<!-- schema:start 
 if (renderedSchema!==previousSchema) await writeFile(schemaFile,renderedSchema);
 for(const name of pages.filter(f=>f.endsWith('.html'))){
  const filename=path.join(root,'docs',name);
- const html=await readFile(filename,'utf8');
+ const originalHtml=await readFile(filename,'utf8');
+ let html=originalHtml;
+ for (const match of originalHtml.matchAll(/<pre\b[^>]*\bdata-template="([^"]+)"[^>]*><code>[\s\S]*?<\/code><\/pre>/g)) {
+  const template=match[1];
+  if (!/^(?:[a-z0-9-]+\/)?[a-z0-9.-]+\.(?:gd|json|md)$/.test(template) || template.includes('..')) {
+   throw Error(`Invalid template path in ${name}: ${template}`);
+  }
+  const source=(await readFile(path.join(root,'assets/templates',template),'utf8')).trimEnd();
+  html=html.replace(match[0],()=>match[0].replace(/<code>[\s\S]*?<\/code>/,()=>`<code>${escape(source)}</code>`));
+ }
+ if (html!==originalHtml) await writeFile(filename,html);
  const id=html.match(/data-page="([^"]+)"/)?.[1];
  const title=decode(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]||'');
  const body=html.match(/<article>([\s\S]*?)<\/article>/)?.[1];

@@ -49,6 +49,20 @@ func _mod_init(hood, mod: Dictionary) -&gt; void:
 <h2 id="first-mod-next">Take the next step</h2>
 <p>When the message works, use the <a href="first-session.html">first test session checklist</a> and add <a href="sirwise-tutorial.html#first-mod">SirWise's cola item</a>. If you only see the manifest but no startup message, follow <a href="reading-the-logs.html#order">the log sequence</a> before changing the sample.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="empty-folder-to-launch">Build the folder from scratch</h2>
+<p>Find the installation with Steam's <strong>Browse local files</strong> command. In Windows File Explorer turn on <strong>File name extensions</strong>, then create the native mod folder and the two files. If you use Notepad's Save As dialog, choose <strong>All files</strong> and type <code>mod.json</code> exactly. Do the same for <code>main.gd</code>. Save as UTF-8. Both files need to be one level below the mod folder name, with <code>mod.json</code> beside <code>main.gd</code>.</p>
+<pre data-language="text"><code>HOOD/
+  mods/
+    hello_hood/
+      mod.json
+      main.gd</code></pre>
+<h3 id="why-two-files">What each file is doing</h3>
+<p>The manifest tells the loader which folder belongs to the ID <code>hello_hood</code> and which file to start. The script extends <code>Node</code> so the loader can add it to the game tree. <code>_mod_init</code> receives the native API and the mod record. The example uses <code>mod["id"]</code> so its log line is tagged with the ID the loader actually used.</p>
+<h3 id="what-to-do-if-missing">Find the first missing step</h3>
+<p>If MODS lists the name but says nothing about your code starting, first check whether it is enabled. If it is on, see whether the loader could open <code>main.gd</code> and whether Godot reported a parse error in the first few lines. A message in the loader log is the entire result of this sample. Pressing F3 or loading a save is unnecessary until you try a feature that depends on a player or world.</p>
+<p>Change only the message once and restart. When the edited text appears, keep that working copy and use <a href="sirwise-tutorial.html#first-mod">the cola example</a> for your first change that actually shows up in the world.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

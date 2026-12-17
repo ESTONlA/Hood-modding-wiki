@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share host-owned state with co-op clients | HOOD Modding Wiki</title>
+  <meta name="description" content="Use a small counter to learn how state reaches the host, connected clients, and late joiners.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="shared-state-walkthrough" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Share host-owned state with co-op clients</h1>
+<p class="lead">Press one key on the host and watch the same counter arrive on another player's machine. This lab shows how to share the current value without giving clients permission to change it.</p>
+<aside class="callout"><div class="callout-title">What you need</div><p>You can do the first check solo. For the late-join check, use a second player with the same game build and the same gameplay mod IDs and versions. The example uses a number in memory and writes to the mod log.</p></aside>
+<h2 id="setup">Install the gameplay starter</h2>
+<ol><li>Download the <a href="mod-templates.html#shared-counter">shared counter template</a>. Save its <code>mod.json</code> and <code>main.gd</code> in one folder under <code>HOOD/mods/</code>.</li><li>Keep the original <code>wiki_shared_counter</code> ID and version for the exercise. Make sure both players installed the same copy. Enable it from MODS and review any prompt.</li><li>Check <code>mods_log.txt</code> for <code>Shared counter loaded.</code>. Load a dedicated test world. Close the phone and menus before testing F8.</li></ol>
+<h2 id="read-the-flow">Read the update path</h2>
+<ol><li><strong>Listen once.</strong> In <code>_mod_init</code>, the entry calls <code>on_shared(_mod_id, callback)</code>. The callback receives a key and value. It prints only updates to <code>demo_count</code> that contain a whole number.</li>
+<li><strong>Handle the input.</strong> <code>_unhandled_input</code> reacts to an F8 press during normal gameplay. It ignores held-key repeats and checks gameplay focus before calling <code>publish_next()</code>.</li>
+<li><strong>Let the host write.</strong> The method checks <code>is_host()</code> first. It reads the current value under the mod ID and key, adds one, and publishes it using <code>share</code>. It returns false when the call cannot publish.</li>
+<li><strong>Render the received value.</strong> The same listener prints the value on the host and connected peers. A late joiner gets a snapshot when its world is ready. It needs the current counter, even if it missed the earlier changes.</li></ol>
+<pre data-language="gdscript"><code># The write path in the starter
+if not _hood.net.is_host():
+    return false
+var current: int = _hood.net.shared(_mod_id, COUNTER_KEY, 0)
+return _hood.net.share(_mod_id, COUNTER_KEY, current + 1)</code></pre>
+<p>The final <code>0</code> in <code>shared</code> is the fallback before a value exists. The first write is 1. This starter publishes the value only after an authorized key press.</p>
+<h2 id="try-it">Test each peer role</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Step</th><th scope="col">Expected log result</th></tr></thead><tbody>
+<tr><td>In a fresh launch, host presses F8 twice</td><td>Host logs <code>Shared counter: 1</code> and then <code>Shared counter: 2</code>.</td></tr>
+<tr><td>Client joins after the second press</td><td>Once the client's world is ready, its log shows the current value <code>2</code>. It need not show <code>1</code>.</td></tr>
+<tr><td>Connected client presses F8</td><td>No increment on the client or host. The last accepted value remains <code>2</code>.</td></tr>
+<tr><td>Host presses F8 again with client present</td><td>Both logs show <code>Shared counter: 3</code>.</td></tr>
+<tr><td>Client reconnects while the same host session stays up</td><td>The client receives the latest value <code>3</code> after its world loads again.</td></tr>
+</tbody></table></div>
+<h3 id="debug-the-connection">What to check when logs disagree</h3>
+<p>If the host logs startup but F8 does nothing, check input focus and other hotkey mods first. If the host increments but a client never sees it, check the client's startup log, ID and version, and whether it has finished loading the world. Compare the logs from the same run. If every update is logged twice, make sure the listener is registered once from the entry and not every time a menu or world opens.</p>
+<h2 id="when-to-use">Use state for values, messages for actions</h2>
+<p>For a shared queue, publish a small snapshot such as the active batch ID and the number waiting. If a client presses Start, send an action request to the host. The host should check the sender, capacity, and current state before changing the queue, then publish the new snapshot. The starter shows the last step. Use <a href="network-design.html">the host-owned feature guide</a> to build the request and validation steps.</p>
+<p>Put durable information in host-owned save data and publish it again when the game needs it. A shared value gives connected and joining clients a current view during play. It does not write their save files.</p>
+<h2 id="read-both-logs">Compare the two machines</h2>
+<p>Have each player open their own <code>mods_log.txt</code>. Search for <code>wiki_shared_counter</code> and compare the latest run. One person's log cannot show whether the other machine received the snapshot. Use the same sequence of presses for everyone and call out each one so you can match observations without needing synchronized timestamps.</p>
+<p>For example, consider this exercise sequence. These are abbreviated expected messages, so the real log may include prefixes and additional lines.</p>
+<pre data-language="text"><code>Host starts a world, presses F8 twice:
+  Shared counter: 1
+  Shared counter: 2
+
+Client joins and finishes loading:
+  Shared counter loaded.
+  Shared counter: 2
+
+Client presses F8:
+  No new counter line on either machine.
+
+Host presses F8 once:
+  Shared counter: 3    (host)
+  Shared counter: 3    (client)</code></pre>
+<p>The fact that the client first sees 2 is the point of this exercise. It received where the counter is now. It does not have to replay the two key presses. If a client receives changes after entering but never sees the value that existed before joining, write that down as a snapshot problem separately from ordinary update delivery.</p>
+<h2 id="build-a-read-only-view">Show the value in your own interface</h2>
+<p>Once the logs match, add a read-only label to a phone or HUD panel before adding buttons that perform actions. When the panel opens, read <code>shared(mod_id, "demo_count", 0)</code> and display the result. The initial read matters because the most recent network update might have arrived before the panel was opened. Update the same label when <code>on_shared</code> receives the matching key. Register the network listener once in the mod entry, then check whether the panel still exists before writing into it.</p>
+<ol><li>Open the panel after the host has published 2. Verify it immediately shows 2.</li><li>Leave the panel open and have the host publish 3. Verify that the existing label changes.</li><li>Close the panel, publish 4, then reopen. The panel should show 4 from its initial read.</li><li>Repeat the open and close several times. One host update should produce one UI refresh, even after several opens.</li></ol>
+<h2 id="adapt-a-real-feature">Work through a queue example before adding writes</h2>
+<p>A waiting-job counter can use the same pattern. Suppose the host's queue has two waiting jobs and one active job. Publish a snapshot that describes the current state, such as a waiting count of two and an active job ID. A client opening the panel reads that snapshot. A late joiner gets the same information even though they never saw the jobs being queued.</p>
+<p>Now imagine a client wants to add a job. Its button should send a request describing the intended action. The host resolves the sender, checks that the action is allowed and the queue has room, performs the change once, and publishes a new snapshot. Test a full queue and a repeated request. Both clients should continue to see the last accepted state when a request is refused.</p>
+<p>For a demo like this counter, restarting the game gives you a new in-memory test. For a real queue, save the accepted jobs on the host. On reload, restore those jobs first and publish the resulting snapshot. This is how you avoid treating “the client can see it” as evidence that the game saved it.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

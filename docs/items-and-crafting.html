@@ -40,6 +40,14 @@
 <ol><li>Confirm the input and output definitions are present in the item database.</li><li>Confirm the recipe ID, station, tier, and merged ingredient counts.</li><li>Try crafting with insufficient materials, the exact quantity, and a nearly full output inventory.</li><li>Save and reload, verify the item ID resolves, and check that changing the display name does not change the stored ID.</li></ol>
 <p>See <a href="resource-fields.html#item_data">ItemData</a>, <a href="resource-fields.html#recipe_data">RecipeData</a>, and <a href="item-reward-walkthrough.html">item rewards and inventory capacity</a>.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="worked-item-chain">Worked example: follow the cola from the item ID to a crafted stack</h2>
+<p>Keep the original <code>soda_can</code> as the base and register <code>my_first_mod_cola</code> as the variant. Check the registry and the inventory use action first. Then add the recipe that uses <code>water_bottle</code> and <code>snack_candy_bar</code> and produces two cans. If those two projects are installed as separate mods, keep the cola mod enabled when testing the recipe.</p>
+<ol><li>Find the output item in the registry or debug tool. If it is absent, fix the item registration before trying the workbench.</li><li>Check the recipe's station and unlock tier. If the item exists but the row is absent, compare where you are crafting with the station configured for the recipe.</li><li>Gather the exact two ingredients. Record their initial quantities and the cola count. After crafting, confirm both inputs decreased by the configured amounts and the output increased by the promised amount.</li><li>Repeat with a missing ingredient and then with restricted inventory space. Record whether the operation refused, partially fit, or left output somewhere else according to the station's behavior.</li></ol>
+<h2 id="change-a-published-item">Change a published item without losing its identity</h2>
+<p>If all you change is the name or icon, keep the item ID stable and try loading a test save containing it. If you have to retire an ID, design how the old save should handle it before shipping the change. Dialogue, vendors, objective requirements, and recipes may refer to that ID even if the original inventory item was added by another script.</p>
+<p>The <a href="game-catalogs.html?table=recipes">base recipe catalog</a> is useful for comparing station and tier values. Use <a href="resource-fields.html#item_data">the exported fields</a> to check that an item override targets an actual declared property.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

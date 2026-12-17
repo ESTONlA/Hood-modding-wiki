@@ -37,6 +37,14 @@
 <p>The quest service replaces an existing quest with the same ID. Prefix your new quest and objective IDs, and update prerequisites to use those same IDs. The job API uses a different template registry. A quest objective condition cannot create a new job path by itself.</p>
 <p>For conditions and progress callbacks, use the <a href="quest-condition-contracts.html">quest objective reference</a>. Test item and bank thresholds at the boundary, and verify completed flags on reload.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="walkthrough-two-step-quest">Worked example: two objectives with a dependency</h2>
+<p>The Cola Phone App example also registers a quest. The first objective checks for three colas. The second uses a bank threshold and is gated by <code>show_if</code> referencing the first objective ID. Test the visibility condition and the completion condition separately. A later objective can have a valid <code>when</code> rule but remain hidden because its prerequisite name doesn?t match the registered ID.</p>
+<ol><li>Load a fresh test save with the cola item and quest enabled. Look for the first objective without holding the items.</li><li>Hold two colas and confirm the first objective does not complete. Then reach three and check the transition to the next objective.</li><li>Test the bank threshold from below and at the required amount. Then reload and confirm what the completed objective state did.</li><li>In co-op, perform the action as a client and compare the host's quest state with what the client tracker displays.</li></ol>
+<h2 id="job-template-change-check">Verify a job template edit separately</h2>
+<p>Change the title and a base value on one existing template, then confirm the changed job is actually the one offered. The label can identify the template, while the real payout can depend on built-in job logic. Record the advertised value and the accepted result after completion. For a missed or canceled delivery, verify whether the job resets, remains in progress, or exits according to the existing behavior.</p>
+<p>See <a href="quest-condition-contracts.html">the objective reference</a> for predicate inputs and progress callbacks, and the <a href="game-catalogs.html?table=jobs">job catalog</a> for built-in IDs.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

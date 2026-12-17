@@ -37,6 +37,14 @@
 <h2 id="refresh-controls">Refresh without duplicating controls</h2>
 <p>Keep the current view and authoritative state separate. Build the page in its callback, then update existing controls on shared-state changes. Verify that opening and closing the app five times does not add five copies of the same network or player signal handler. A disappearing world or phone window should invalidate any cached view reference.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="phone-app-one-button">Worked example: one local button before a shared action</h2>
+<p>Use the <a href="mod-examples.html#example_cola_phone">Cola Phone App</a> to establish the basic path. Confirm the app appears in the phone grid, opens from its icon, shows its title, and returns to the previous screen. Click its local feedback button and verify the toast appears once. This checks registration, focus, and the build callback before networking is involved.</p>
+<ol><li>Open and close the app several times. Click the button once after the last open. Extra toasts are a clue that a callback was connected repeatedly.</li><li>Open chat or another menu and try your mod's hotkey. It should only act in the state for which it was designed.</li><li>Return to title and load another world. Open the app there and check that it uses the current player or session rather than a node cached from the previous load.</li></ol>
+<h2 id="ui-pending-versus-done">For a host action, distinguish pending from confirmed</h2>
+<p>If you turn a button into a purchase or queue control, treat the click as a request. Show a short pending state if you need it, then use the accepted result to update the displayed balance, quantity, or queue. Handle refusal and cancellation cleanly. If the panel closes before the reply, the host may still finish the action, so reopening the app should read the current state.</p>
+<p>Read <a href="network-design.html">host-owned feature design</a> before wiring the button to a shared action. The <a href="shared-state-walkthrough.html#build-a-read-only-view">read-only shared counter view</a> is a smaller exercise to try first.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

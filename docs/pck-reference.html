@@ -43,6 +43,17 @@
 <p>The index includes exactly one result per pack directory entry. File size and remap information come from the local pack. It publishes metadata only. For deeper inspection, use the local source-reading instructions in <a href="sirwise-tutorial.html#read-game-source">SirWise's tutorial</a>.</p>
 <p>Pack SHA-256 <code id="pack-digest"></code></p>
 <noscript><p>Enable JavaScript for the file browser or download the generated catalog linked above.</p></noscript>
+<!-- practical-notes:start -->
+<h2 id="search-recipes">Try these searches</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Search</th><th scope="col">What to open</th><th scope="col">Why it matters</th></tr></thead><tbody>
+<tr><td><code>soda_can</code></td><td>Item resource or icon sidecar</td><td>Shows where the resource is packed, while the runtime item catalog gives the actual ID and values.</td></tr>
+<tr><td><code>scripts/modding/api derive</code></td><td>Item or vehicle API declaration</td><td>Combines part of a path with a symbol name. Expand a result to see its declaration and line number.</td></tr>
+<tr><td><code>brookhatten_world.tscn</code></td><td>World scene or its export remap</td><td>Separates the logical scene path used by mods from the packed output it points to.</td></tr>
+</tbody></table></div>
+<p>You can narrow a broad search with folder and file-type filters. If a resource seems missing under <code>.tscn</code> or <code>.png</code>, remove the file-type filter and check for a <code>.remap</code> or <code>.import</code> entry. Those suffixes reflect how the pack stores the resource.</p>
+<h2 id="when-to-open-a-different-reference">Switch references when the question changes</h2>
+<p>The file browser answers what exists in this pack and where its readable declarations are found. For questions like how much an item stacks, which station a recipe uses, or which cars are sold, use <a href="game-catalogs.html">the game catalogs</a>. For which script actually moves bank money or selects traffic routes, use <a href="source-atlas.html">the source atlas</a> and read that script locally.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

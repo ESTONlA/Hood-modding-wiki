@@ -29,6 +29,15 @@
 <p>Use <code>hood.net.is_host()</code> before changing shared state. Clients can request an action using <code>send_to_host</code>. Validate the request on the host, apply the change once, then replicate the result. The API exposes <code>on</code> for messages and <code>share</code>/<code>on_shared</code> for shared values.</p>
 <h2 id="test">Test a session</h2>
 <p>Test hosting, joining, a late join, and reconnecting. Verify that purchases and rewards happen once, that both players see the same shared result, and that expected state survives a save and reload. Test both a matching setup and a deliberate version mismatch.</p>
+<!-- practical-notes:start -->
+<h2 id="classify-a-feature">Decide whether everyone needs the mod</h2>
+<p>A local status panel or cosmetic replacement can often be client-only. A new item, a changed purchase, a world object other players interact with, or a new saved rule normally needs a matching gameplay setup. Check how the loader classifies the mod. Script patches, code replacements, or network code can make a mod count as gameplay even when its manifest was copied from a client-only starter.</p>
+<h2 id="step-through-a-request">Follow a co-op purchase</h2>
+<ol><li>The client chooses an item in the UI and sends the requested item and quantity to the host through the mod API.</li><li>The host resolves who sent the request, checks reach and other permissions, and computes the price from the current host state.</li><li>The host verifies money and inventory capacity, then applies the accepted change once.</li><li>The host sends the outcome back. The client updates the UI from that result or the latest shared state.</li></ol>
+<p>Give the requester a readable refusal when the item is out of stock or they cannot afford it. A delivered message does not prove that the request succeeded. Compare cash and item count on both machines when diagnosing a discrepancy.</p>
+<h2 id="session-mismatch">When the peer cannot join</h2>
+<p>Compare the exact gameplay IDs and versions in both clients' loader logs. If a Workshop version is shadowed by a local development folder, the player may see the same display name but join with a different version. Confirm whether each mod is enabled, which copy mounted, and whether both peers restarted after changes. Once matching works, test shared behavior with the <a href="coop-testing.html">co-op matrix</a> and <a href="shared-state-walkthrough.html">shared counter walkthrough</a>.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

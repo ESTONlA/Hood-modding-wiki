@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up an isolated test workspace | HOOD Modding Wiki</title>
+  <meta name="description" content="Keep prototypes, release copies, and test saves separate so you can reproduce what players see.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="isolated-test-workspace" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Set up an isolated test workspace</h1>
+<p class="lead">Copy a starter into a dedicated test folder, prove HOOD loaded that exact copy, and run a test you can repeat after every edit.</p>
+<aside class="callout"><div class="callout-title">What you need</div><p>HOOD on Windows, a text editor, and the <a href="mod-templates.html#client-starter">client starter</a>. By the end you should be able to change one log message and identify the new copy in the log. You'll also have a backup of the save you used for testing.</p></aside>
+<h2 id="three-folders">Give each copy one job</h2>
+<p>Create a folder somewhere you can write to, such as <code>D:\HoodWork</code>. Put the starter's <code>mod.json</code> and <code>main.gd</code> together in the source folder. The source copy is the one you edit. The copy under <code>test-mods</code> is the one you launch.</p>
+<pre data-language="text"><code>D:\HoodWork\
+  source\
+    wiki_client_starter\
+      mod.json
+      main.gd
+  test-mods\
+    wiki_client_starter\
+      mod.json
+      main.gd
+  release\
+  save-backups\</code></pre>
+<p>Leave <code>release</code> empty until you are packaging a build. Keep the source, release, and backups outside any folder the mod loader scans. Use the actual directory where <code>HOOD.exe</code> lives if you prefer the standard <code>HOOD/mods</code> method. Use only one of the two test install locations for a given manifest ID.</p>
+<h2 id="launch">Launch with the test folder</h2>
+<ol>
+  <li>Close HOOD. Copy the source folder into <code>test-mods</code> so its <code>mod.json</code> is immediately inside <code>wiki_client_starter</code>.</li>
+  <li>In Steam, open HOOD's <strong>Properties</strong> and set <strong>Launch Options</strong> to the line below. Replace the path with your real folder. Quote it if it contains spaces.</li>
+  <li>Launch HOOD, open <strong>MODS</strong>, select <strong>Wiki Client Starter</strong>, approve the code, and enable the mod. Restart if prompted.</li>
+</ol>
+<pre data-language="text"><code>--mods-dir="D:/HoodWork/test-mods" --no-workshop</code></pre>
+<p><code>--mods-dir</code> adds a source. The game folder and <code>user://mods</code> still get checked first. <code>--no-workshop</code> skips subscribed copies for this launch. To record a base-game run, use <code>--no-mods</code>, then remove that flag again before testing your own code.</p>
+<h2 id="choose-the-mount">Verify which copy HOOD mounted</h2>
+<p>Open <code>%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt</code> and search for <code>wiki_client_starter</code>. Confirm the version, that the mount source points to the test copy, and that <code>Client starter loaded.</code> appears. A mod showing up in MODS proves discovery. The message proves its entry ran.</p>
+<p>Now change the message in the source file to <code>Client starter loaded. Test B.</code>. Close HOOD, copy the changed file into the test folder, relaunch, and approve the changed copy if asked. Check the newest lines for <code>Test B</code>. If you still see the old message, check that you copied the file and that another folder with the same manifest ID did not take precedence.</p>
+<h3 id="mount-troubleshooting">If a check fails</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to try</th></tr></thead><tbody>
+<tr><td>The mod is missing from MODS</td><td>Open the test folder directly. Check that the file is <code>mod.json</code>, not <code>mod.json.txt</code>, and that the launch option points to the folder containing the mod folder.</td></tr>
+<tr><td>The other copy wins</td><td>Use the ID and mount path from the log to find it. Move the old copy somewhere outside the scanned folders, then restart.</td></tr>
+<tr><td>The mod is listed but there is no startup message</td><td>Check enabled status and code approval first. Look for the first GDScript error in <code>logs\godot.log</code> if it mounted but failed to start.</td></tr>
+</tbody></table></div>
+<h2 id="repeatable-save">Run the same scenario twice</h2>
+<ol><li>Make a dedicated test slot in the game. With HOOD closed, copy <code>%APPDATA%\Godot\app_userdata\HOOD\saves</code> to <code>save-backups</code>. Use dated backup folders if you run this more than once.</li>
+<li>Choose one action. For a shop mod, record the shop, the item, your starting balance, and what the price and balance should be after buying one.</li>
+<li>Compare the original game and your mod from equivalent starting conditions. Keep the same location, inventory, and session role. Repeat from a safe test copy if the action changes your save.</li>
+<li>Write down the outcome and first relevant line from the log. Keep the <a href="mod-templates.html#playtest-record">playtest record</a> with your source.</li></ol>
+<p>When you finish, remove the test launch options in Steam. Keep your backups outside the game folder, and test your release copy separately with the <a href="release-workflow.html">release walkthrough</a>.</p>
+<h2 id="filter-the-log">Find the right lines in a busy log</h2>
+<p>Open PowerShell and run the commands below. They read the two logs and display lines that match the starter's ID or message. They work from any folder because the paths start at your Windows app data directory.</p>
+<pre data-language="powershell"><code>$hoodData = Join-Path $env:APPDATA 'Godot\app_userdata\HOOD'
+$modLog = Join-Path $hoodData 'mods_log.txt'
+$godotLog = Join-Path $hoodData 'logs\godot.log'
+
+Select-String -LiteralPath $modLog -SimpleMatch 'wiki_client_starter' |
+    Select-Object -Last 12
+
+Select-String -LiteralPath $godotLog -SimpleMatch 'wiki_client_starter','Client starter loaded' |
+    Select-Object -Last 12</code></pre>
+<p>Read the lines around the most recent launch, especially if you have run the game several times today. Find the line identifying your mod and the source it mounted from, then find your unique message. If the mount is right but the message is missing, widen the search in <code>godot.log</code> to include <code>SCRIPT ERROR</code>. A startup error may mention the file and line before the game ever reaches your print or log call.</p>
+<h3 id="interpret-results">Read the combination of evidence</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">Evidence</th><th scope="col">What it tells you</th><th scope="col">Next check</th></tr></thead><tbody>
+<tr><td>The new message appears under the expected ID</td><td>The edited entry ran.</td><td>Load the test save to check player- or world-dependent behavior.</td></tr>
+<tr><td>The right mod name appears, but its source is elsewhere</td><td>The display name matches a different installed copy.</td><td>Find the duplicate by manifest ID and remove it from the test scan.</td></tr>
+<tr><td>The current copy mounted, then GDScript reports a parse error</td><td>Discovery and mounting worked. The entry or a file it loads failed to compile.</td><td>Open the first reported file and line in the mounted copy.</td></tr>
+<tr><td>The new message appears but the feature is missing</td><td>Entry startup worked. The failure happens later.</td><td>Look for the feature's registration, world hook, or player hook in the next log lines.</td></tr>
+</tbody></table></div>
+<h2 id="worked-shop-test">Worked test: did the drink price actually change?</h2>
+<p>Suppose your next edit gives an existing drink a new price. Use the same shop in your test save, stand near the same vendor, and record the item name, displayed price, money on hand, and how many drinks you already have. Buy exactly one in the base game and note the balances and item count afterward. Record those values instead of relying on the toast.</p>
+<p>Restore equivalent starting conditions, then repeat with your mod enabled. If the test starts with $100 and your mod charges $15, your expected final balance is $85 and your expected inventory change is one drink. Those numbers belong to your test plan. Read the actual starting and ending amounts from the game.</p>
+<p>If the menu says $15 but your balance falls by a different amount, mod discovery is already proven. Follow the purchase path in <a href="shops-and-economy.html">Shops and economy</a> to find the difference between the label and transaction. If the drink never appears, check item registration and the shop's stock rule before touching the purchase code.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

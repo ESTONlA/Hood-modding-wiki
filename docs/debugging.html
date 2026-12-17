@@ -29,6 +29,21 @@
 <ul><li><code>--no-mods</code> starts with mods disabled for troubleshooting.</li><li><code>--no-workshop</code> skips the Workshop source while leaving local folders available.</li><li><code>--mods-dir=&lt;folder&gt;</code> scans an extra local mod directory.</li></ul>
 <h2 id="checklist">Check a build</h2>
 <ol><li>Run the same scenario in the base game and with the mod.</li><li>Check for duplicate IDs, missing dependencies, or renewed approval after edits.</li><li>Verify the entry starts and all expected patches apply.</li><li>Test the relevant gameplay, a save and reload, and co-op if the mod affects shared state.</li></ol>
+<!-- practical-notes:start -->
+<h2 id="decision-tree">Decide where the failure starts</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check next</th></tr></thead><tbody>
+<tr><td>Nothing appears in MODS</td><td>Check the scanned folder, the actual file extension, and the manifest. Look for an extra directory around the real mod folder.</td></tr>
+<tr><td>MODS lists it but it will not enable</td><td>Read the loader reason. Compare code approval, dependencies, supported game version, and duplicate IDs.</td></tr>
+<tr><td>It mounts but the entry message is absent</td><td>Look up the first parse error in <code>logs/godot.log</code>. A dependency or preloaded script may fail before the entry runs.</td></tr>
+<tr><td>Entry starts but a patch is missing</td><td>Check the exact script and patch description in <code>mods_log.txt</code>. Compare the target source with the build you have installed.</td></tr>
+<tr><td>Logs are clean but the feature is missing</td><td>Confirm the world and player callbacks fired, then check feature registration, authority, and how the menu or actor uses the registered data.</td></tr>
+</tbody></table></div>
+<h2 id="reproduce-before-fixing">Keep a minimum reproducible case</h2>
+<p>Write down the one action that fails and the earliest log line associated with it. Restart with only your mod enabled and repeat on a test save. If it works alone, restore the smallest group of other mods needed to trigger the issue. Restart for each startup-patch test. Compare the selected mod sources and load order instead of changing several unrelated files between runs.</p>
+<h2 id="example-an-invisible-item">Example: the new item is invisible in a shop</h2>
+<p>Check whether the item registered under its intended ID. If it did, try the debug tool in a disposable test slot. A visible item in inventory with no shop listing suggests a stock filter. A shop listing with a blank picture suggests the icon path. A picture that works but no held mesh points to the hand scene or first-person view model. These cases look similar from the player's first report, but each leads to a different file.</p>
+<p>See <a href="reading-the-logs.html">how to read both logs</a> and <a href="patch-conflict-lab.html">the four-run patch conflict lab</a> for concrete comparisons.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

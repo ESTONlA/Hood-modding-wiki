@@ -32,6 +32,20 @@
 <p>Use the <a href="first-mod.html">Hello HOOD sample</a> first. When its message appears under your mod ID, the manifest, entry, and basic API access are working. Next, try <a href="sirwise-tutorial.html#first-mod">SirWise's cola</a>. A toast demonstrates the player hook, the log demonstrates registration, and the grocery store or debug item tool demonstrates availability. These are separate checks.</p>
 <h2 id="second-run">Test after a real restart</h2>
 <p>Edit the log message or cola price and close the game. Relaunch, review any new approval prompt, and read the new startup log. If you see the old outcome, check for a local backup, an older Workshop subscription, or a duplicate ID before debugging the code.</p>
+<!-- practical-notes:start -->
+<h2 id="write-a-small-test">Write down a test before editing</h2>
+<p>Pick one feature, one location, and one result you can observe. For the cola example, record the test slot, the shop you visited, whether the stock item appears, the starting cash, and how many cans you had before the purchase. In the baseline you are checking whether the custom ID exists. In the modded run you are checking whether you can obtain it and whether the price shown matches the cash that actually moved.</p>
+<pre data-language="text"><code>Feature: Cola example
+Location: Grocery store in the test save
+Baseline: No Brookhatten Cola entry
+Mod enabled: Cola item registered and available at the shop
+Starting condition: Record cash and inventory before buying one
+Evidence: Mod log plus the price, cash, and inventory after buying
+Result: Record what actually happened instead of the expected result</code></pre>
+<h2 id="repeat-one-change">Change one variable and repeat</h2>
+<p>After the first passing run, edit only the price or log message. Fully restart and check that HOOD mounted the edited copy. Recreate the same starting conditions. If the registration changed but the shop action did not, you have narrowed it to a difference between the item and the shop's stock or pricing code. If even the startup message is old, solve the install or duplicate-copy issue first.</p>
+<p>Use <a href="mod-templates.html#playtest-record">the playtest record</a> to keep the two results next to each other. When the game updates, rerun the same steps before changing any code. That gives you a baseline for distinguishing a game update from your own edit.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

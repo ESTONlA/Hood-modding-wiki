@@ -37,6 +37,13 @@
 <p>Check whether derivation produced a scene before looking at the dealer. A dealer row can point to the wrong variant. Once the actual spawned scene is confirmed, test the modified field under the same conditions as the stock car. When testing traffic, use an ambient driver as well as a manually controlled vehicle because they follow different paths into simulation.</p>
 <p>For buying parts rather than adding a dealership vehicle, use <a href="vehicle-upgrades.html">vehicle upgrades and fuel</a>. Exported native fields appear in <a href="resource-fields.html#vehicle">Vehicle's field table</a>.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="worked-sedan">Worked example: test a derived sedan like a player would</h2>
+<p>Start with the <a href="mod-examples.html#example_street_rocket">Street Rocket project</a>. It asks the vehicle API to derive a variant from <code>sedan.tscn</code>, keeps the returned scene path, and uses that path for the dealer entry. The dealer ID, display name, and scene path each serve a different purpose. A correctly spelled dealer name does not prove that the correct scene was registered.</p>
+<ol><li>Read the mod log for the variant and dealer registration messages.</li><li>Open the same dealer with the mod disabled and enabled. Locate the new row, check its price, and purchase it on a test save.</li><li>Compare the variant and the original on the same road. Keep steering input, load, surface, and the starting point consistent enough to see the effect of one tuning field at a time.</li><li>Park, save, reload, and confirm the car returns as the intended variant. Test passenger seating and driving on separate peers if the change affects co-op.</li></ol>
+<h2 id="traffic-triage">Separate a handling issue from a route issue</h2>
+<p>If player driving is fine but ambient traffic clips a corner, start with route position, lane direction, and clearance around the junction. Compare an isolated car with a second car already in the lane. If both player and ambient vehicles behave badly on the same surface, look at physics and collision before assuming a traffic AI failure. Use <a href="pedestrian-and-road-tests.html">the city-edit checklist</a> when the change involved road geometry.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

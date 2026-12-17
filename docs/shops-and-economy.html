@@ -33,6 +33,18 @@
 <h2 id="case-studies">Follow complete transactions</h2>
 <ul><li><a href="banking-and-atms.html">Banking and ATM changes</a> traces host deposit and withdrawal checks, weekly allowance, and inventory capacity.</li><li><a href="businesses-and-laundering.html">Business upgrades and laundering</a> gives the native 0.14.38 batch limits and test cases for new tiers and queues.</li><li><a href="printers-and-recycling.html">Printers, racks, and recycling</a> shows how inventory definitions connect to placed machines and output rules.</li></ul>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="case-store-visibility">Worked example: an item exists but the vendor will not sell it</h2>
+<p>Find the item by ID first. If the debug tool or a recipe can give it to the player, the item has registered. Next, inspect the vendor's stock selection. A food list built from item categories can include a new food automatically, while an explicit stock list needs an entry for the new ID. Verify where the vendor's interaction builds its list before patching a catalog.</p>
+<p>When the listing appears, record the displayed price and spend from the player's actual money. A per-unit price may be used for a single item while a box or stock unit uses a different calculation. For player-owned stores, test the stock amount and the inventory transaction separately. A purchased box can look correct in the menu even when the wrong number of units reached the shop.</p>
+<h2 id="transaction-record">Record the numbers that should agree</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Before</th><th scope="col">Action</th><th scope="col">After</th></tr></thead><tbody>
+<tr><td>Starting cash, item count, and shop stock</td><td>Buy one item at the displayed price</td><td>Cash decreased by the accepted price and the right item count increased</td></tr>
+<tr><td>Cash below the price</td><td>Try to buy the same item</td><td>Refusal with no unintended inventory or cash change</td></tr>
+<tr><td>Almost full inventory</td><td>Buy the same quantity again</td><td>Accepted quantity and paid amount agree with the host's capacity rule</td></tr>
+</tbody></table></div>
+<p>For a shared purchase, run the ordinary case from a connected client and record both logs. If only the display changed, trace the transaction path. If only the host has the new state, trace the result or refresh path before changing the price again.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

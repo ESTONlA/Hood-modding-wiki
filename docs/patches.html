@@ -38,6 +38,15 @@
 <p>Add the <code>patches</code> field to your existing manifest. For a replacement, set <code>find</code> and <code>replace</code>. Use <code>all: true</code> only when every exact match should change. Use <code>func</code> with <code>prepend</code> to insert code at the start of a named function.</p>
 <h2 id="updates">When a patch stops matching</h2>
 <p>Read the current target script and copy the exact source text. Check the log for the target script, patch description, and any compile errors. Test patch order with other mods that edit the same script. Restart after changing a patch.</p>
+<!-- practical-notes:start -->
+<h2 id="choose-the-method">Choose code, a patch, or an overlay</h2>
+<p>Use a native API when you are registering something the loader already supports, such as a new item, phone app, or world object. Use a media overlay to substitute a stock asset at its logical resource path. Use a script patch when an existing decision in the game needs to behave differently and a native registration API cannot make that change.</p>
+<h2 id="trace-the-target">Find the rule before changing it</h2>
+<p>Suppose an ATM button displays an allowance. Look at the code that renders the amount and the host code that ultimately accepts the deposit. If you only change the template text in the menu, a player can still be refused by the host. A narrow patch to the authoritative rule needs a follow-up check that the display still reads that rule.</p>
+<h2 id="prove-one-patch">Verify a patch in two stages</h2>
+<ol><li>Start on the intended game build with your patch mod alone. Read the loader's applied or failed message for the exact target.</li><li>If it applied, inspect <code>godot.log</code> for a compile failure. An applied operation just says text was changed. That text still has to compile.</li><li>Run the feature once as an ordinary player. Verify both the success path and one refusal path.</li><li>Restart with other mods that edit the same script and repeat the same test. Use <a href="patch-conflict-lab.html">the conflict lab</a> if a combination fails.</li></ol>
+<p>In HOOD 0.14.38, plain <code>find</code> defaults to the first match. A <code>regex</code> replacement defaults to all matches. Set <code>"all": false</code> when you intend only one regex match. The <a href="patch-cookbook.html">patch cookbook</a> gives the other common forms and their failure modes.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

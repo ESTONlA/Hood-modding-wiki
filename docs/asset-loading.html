@@ -32,6 +32,15 @@
 <div class="table-scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">Load or replace</th><th scope="col">Check in game</th></tr></thead><tbody><tr><td>PNG icon</td><td><code>hood.assets.texture</code> or matching <code>replace/</code> path</td><td>Inventory, phone grid or context where that image is actually used</td></tr><tr><td>GLB model</td><td><code>hood.assets.scene</code> for a scene instance</td><td>Scale, rotation, materials, and collision if supplied separately</td></tr><tr><td>OGG/WAV sound</td><td><code>hood.assets.sound</code></td><td>Playback, volume, looping, and the correct local or world playback path</td></tr><tr><td>Native Godot scene</td><td>Logical <code>res://</code> path</td><td>Dependent resources, script loading, and node hierarchy</td></tr></tbody></table></div>
 <p>Follow the <a href="asset-replacement-walkthrough.html">item icon walkthrough</a> to test one overlay. Use <a href="pck-path-reference.html">the path reference</a> to distinguish logical resources from import and remap sidecars.</p>
 <!-- detailed-notes:end -->
+<!-- practical-notes:start -->
+<h2 id="asset-debug-path">Verify the path before debugging the model</h2>
+<p>For a mod-owned file such as <code>models/crate.glb</code>, check that the installed mod folder has that exact relative path. Load it with <code>hood.assets.scene("models/crate.glb", mod["_dir"])</code>. Verify the returned <code>PackedScene</code> before registering a world spawn or an inventory item. A null result is a load failure. A loaded scene with nothing visible is a separate problem involving the scene contents, transform, or materials.</p>
+<h2 id="once-versus-every-time">Load when you register</h2>
+<p>When a mod uses one icon or model repeatedly, load the asset during registration or another suitable setup step and reuse that resource. Instantiating a scene creates a placed object. The loaded scene resource can be shared by multiple instances. If you change a material or resource per instance, check whether you are editing the shared resource and affecting every object that uses it.</p>
+<h2 id="test-one-replacement">Test a replacement by comparison</h2>
+<p>Use a copied test save and one deliberately distinct icon during development. Verify the base icon, then enable only the overlay and restart. Check the same game item in the same inventory view. If the stock icon persists, check the exact case of the target under <code>replace/</code> and whether another mod replaces that path. If your icon is visible in one UI but a different UI still uses the stock asset, find which resource that UI loads before changing the overlay.</p>
+<p>Use the <a href="asset-replacement-walkthrough.html">icon walkthrough</a> and <a href="pck-path-reference.html">resource path reference</a> to follow the exact import or remap.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

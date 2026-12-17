@@ -32,6 +32,23 @@
 <p>Implement <code>_mod_settings(box, hood)</code> and build controls into <code>box</code>. Set each default before connecting its change signal. See the <a href="mod-examples.html#example_mod_settings">settings project</a> for a runnable <code>ConfigFile</code> example.</p>
 <h2 id="test-restore">Test restore and removal</h2>
 <p>Try a new save, an existing save, a reload after a successful write, and a reload with an invalid settings file. If you add an item referenced by a save, test on a backup before disabling the mod. For base save behavior, start at <a href="pck-reference.html?q=scripts%2Fautoload%2Fsave_game.gd">SaveGame</a>.</p>
+<!-- practical-notes:start -->
+<h2 id="sample-schema">Plan what belongs in a settings file</h2>
+<p>Separate player preferences from gameplay progress before choosing a file. A toggle such as ?show hint? can live in a single local <code>user://</code> configuration file. A business queue belongs to the host and a particular saved game. A global preferences file has no way to tell which save owns a queue unless you store and check that identity.</p>
+<pre data-language="text"><code>Example preference file
+schema_version = 1
+show_hint = true
+
+Example per-save state
+schema_version = 2
+save_key = saved game identity chosen by the mod
+last_applied_reward = stable reward ID plus granted amount</code></pre>
+<p>The second block shows fields to design, not names HOOD adds automatically. Treat the save identity, schema version, and defaults as part of your mod's compatibility contract.</p>
+<h2 id="restore-sequence">Restore state in a predictable order</h2>
+<ol><li>Read the file and verify its type and required keys before creating live objects.</li><li>Apply defaults for optional fields, and migrate a recognized older schema before using it.</li><li>Load state for the intended save only. Check that the corresponding world and runtime objects exist.</li><li>For shared state, have the host publish the restored snapshot. A client sees the result of restore instead of deciding which data should win.</li></ol>
+<h2 id="protect-the-last-good-copy">Handle a failed read or write</h2>
+<p>If the settings file cannot be parsed, keep it for troubleshooting and load safe defaults for the current run. If a changed setting fails to save, report it before implying that it will survive a restart. For important progress data, test with a backup and consider writing a temporary file before replacing the previous one. See the <a href="mod-examples.html#example_mod_settings">settings example</a> for the smaller <code>ConfigFile</code> use case.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

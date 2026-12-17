@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mod templates and checklists | HOOD Modding Wiki</title>
+  <meta name="description" content="Copy a project starter, record a playtest, or draft a release post with the important details already in place.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="mod-templates" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Mod templates and checklists</h1>
+<p class="lead">Copy a project starter, record a playtest, or draft a release post with the important details already in place.</p>
+<h2 id="starter-projects">Starter projects</h2><p>Download the <a href="../assets/downloads/hood-wiki-templates.zip">template ZIP</a> or copy the files below. Choose a starter and put its two files together in a folder under <code>HOOD/mods/</code>. Give your own mod a unique ID and name before publishing it.</p>
+<h3 id="client-starter">Client-only starter</h3><p>Use for a local toast or personal interface feature.</p>
+<p><a download href="../assets/templates/client-starter/mod.json">Download mod.json</a></p><pre data-language="json" data-template="client-starter/mod.json"><code>{
+  &quot;id&quot;: &quot;wiki_client_starter&quot;,
+  &quot;name&quot;: &quot;Wiki Client Starter&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;Your name&quot;,
+  &quot;description&quot;: &quot;A local-only HOOD mod starter.&quot;,
+  &quot;kind&quot;: &quot;client&quot;,
+  &quot;entry&quot;: &quot;main.gd&quot;,
+  &quot;mod_api&quot;: 1,
+  &quot;game_version&quot;: &quot;0.14.38&quot;
+}</code></pre>
+<p><a download href="../assets/templates/client-starter/main.gd">Download main.gd</a></p><pre data-language="gdscript" data-template="client-starter/main.gd"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+	hood.log_info(&quot;Client starter loaded.&quot;, mod[&quot;id&quot;])
+	hood.player_ready.connect(func(_player: Node) -&gt; void:
+		hood.ui.toast(&quot;Client starter is running.&quot;, 0))</code></pre>
+<h3 id="shared-counter">Gameplay starter: shared counter</h3><p>Use for a mod with host-authoritative shared state. Try the linked co-op walkthrough before adding your own actions.</p>
+<p><a download href="../assets/templates/shared-counter/mod.json">Download mod.json</a></p><pre data-language="json" data-template="shared-counter/mod.json"><code>{
+  &quot;id&quot;: &quot;wiki_shared_counter&quot;,
+  &quot;name&quot;: &quot;Wiki Shared Counter&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;Your name&quot;,
+  &quot;description&quot;: &quot;A host-owned counter for learning shared state.&quot;,
+  &quot;kind&quot;: &quot;gameplay&quot;,
+  &quot;entry&quot;: &quot;main.gd&quot;,
+  &quot;mod_api&quot;: 1,
+  &quot;game_version&quot;: &quot;0.14.38&quot;,
+  &quot;requires_features&quot;: [&quot;net&quot;]
+}</code></pre>
+<p><a download href="../assets/templates/shared-counter/main.gd">Download main.gd</a></p><pre data-language="gdscript" data-template="shared-counter/main.gd"><code>extends Node
+
+const COUNTER_KEY := &quot;demo_count&quot;
+
+var _hood
+var _mod_id := &quot;&quot;
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+	_hood = hood
+	_mod_id = String(mod[&quot;id&quot;])
+	hood.log_info(&quot;Shared counter loaded.&quot;, _mod_id)
+	hood.net.on_shared(_mod_id, func(key: String, value: Variant) -&gt; void:
+		if key == COUNTER_KEY and value is int:
+			hood.log_info(&quot;Shared counter: %d&quot; % value, _mod_id))
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo or key.keycode != KEY_F8:
+		return
+	if UIManager.gameplay_has_focus():
+		publish_next()
+
+
+func publish_next() -&gt; bool:
+	if not _hood.net.is_host():
+		return false
+	var current: int = _hood.net.shared(_mod_id, COUNTER_KEY, 0)
+	return _hood.net.share(_mod_id, COUNTER_KEY, current + 1)</code></pre>
+<p>See <a href="shared-state-walkthrough.html">the shared counter walkthrough</a> for the expected host and client results.</p>
+<h2 id="project-checklists">Reports and release checklists</h2>
+<h3 id="bug-report">Bug report</h3><p>Use this for reproducible reports in Discord, GitHub Issues, or Workshop discussions. <a download href="../assets/templates/bug-report.md">Download the Markdown file</a>.</p><pre data-language="text" data-template="bug-report.md"><code>## Bug report
+
+- HOOD build:
+- Mod name and version:
+- Local install or Steam Workshop:
+- Solo, host, or client:
+- Other enabled mods and versions:
+
+### Steps to reproduce
+
+1.
+2.
+3.
+
+### Expected behavior
+
+### What happened
+
+### Evidence
+
+Paste the first relevant error from `mods_log.txt` or `logs/godot.log`. Add a screenshot or location if it helps. Remove private data before sharing.
+
+### Isolation check
+
+Does it happen with only this mod enabled? Does the base game reproduce it on a copy of the same test save?</code></pre>
+<h3 id="playtest-record">Playtest record</h3><p>Use this before sending a release to other players. Mark cases you could not verify. <a download href="../assets/templates/playtest.md">Download the Markdown file</a>.</p><pre data-language="text" data-template="playtest.md"><code>## Playtest record
+
+- HOOD build:
+- Mod ID and version:
+- Save slot or test scenario:
+- Reproduction date:
+
+| Case | Expected | Actual | Result |
+|---|---|---|---|
+| Mod disabled baseline | | | |
+| Fresh launch with only this mod | | | |
+| Open the feature, use it, and reopen it | | | |
+| Save and reload a test copy | | | |
+| Host and one matching client | | | |
+| Late join or reconnect | | | |
+| Other supported mods enabled | | | |
+| Install from the release copy | | | |
+
+### Follow-up
+
+- First relevant log message:
+- Unverified cases:
+- Release-blocking issues:</code></pre>
+<h3 id="workshop-release">Workshop release</h3><p>Use this to draft your listing and version notes in one place. <a download href="../assets/templates/workshop-release.md">Download the Markdown file</a>.</p><pre data-language="text" data-template="workshop-release.md"><code># Mod name
+
+One sentence explaining what the mod changes in HOOD.
+
+## What it adds
+
+- Player-facing change.
+- Another player-facing change.
+
+## Install and compatibility
+
+- Tested HOOD build:
+- Client-only or gameplay:
+- Required mods:
+- Co-op setup:
+- Existing-save behavior:
+
+## Changes in [version]
+
+- One change per line.
+
+## Credits and feedback
+
+- Credits:
+- Where to report bugs or suggest changes:</code></pre>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

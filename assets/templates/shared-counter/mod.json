@@ -1,0 +1,12 @@
+{
+  "id": "wiki_shared_counter",
+  "name": "Wiki Shared Counter",
+  "version": "1.0.0",
+  "author": "Your name",
+  "description": "A host-owned counter for learning shared state.",
+  "kind": "gameplay",
+  "entry": "main.gd",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "requires_features": ["net"]
+}

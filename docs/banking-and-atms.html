@@ -32,6 +32,13 @@
 <div class="table-scroll"><table><thead><tr><th scope="col">Starting situation</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Request exceeds the remaining allowance</td><td>Only the accepted deposit moves, and the allowance decreases by that amount.</td></tr><tr><td>No cash or a broken ATM</td><td>Cash, bank balance, and weekly total stay the same.</td></tr><tr><td>Player walks away before the host receives the request</td><td>The host reach check still controls the action.</td></tr><tr><td>Withdrawal exceeds free inventory capacity</td><td>Only the amount that fits leaves the bank.</td></tr><tr><td>Save and reload during the same week</td><td>Weekly tracking survives and uses the same limit.</td></tr><tr><td>Week rolls over</td><td>The counter follows the game week.</td></tr></tbody></table></div>
 <h2 id="trace">Source paths</h2>
 <p><a href="pck-reference.html?q=scripts%2Fprops%2Fatm.gd">ATM request and feedback</a> ? <a href="pck-reference.html?q=scripts%2Fautoload%2Fgame_state.gd">GameState balance and allowance</a> ? <a href="pck-reference.html?q=scripts%2Fautoload%2Fsave_game.gd">SaveGame persistence</a></p>
+<!-- practical-notes:start -->
+<h2 id="worked-limit-check">Worked test: verify a larger weekly limit</h2>
+<p>Choose a copied save where you know both cash on hand and the amount already deposited this game week. Record the remaining allowance before opening the ATM. Try depositing just below that allowance, then request more than the remaining amount. Compare the host's accepted deposit with the cash taken, the bank balance added, and the new remainder shown by the ATM.</p>
+<h2 id="compare-existing-and-new-saves">Test an account that already used part of the old limit</h2>
+<p>A fresh slot can hide bugs when updating an existing account. Load a copied save that used part of the old allowance before the mod was installed. If the rule is supposed to apply a new cap to the same saved usage, the previous usage should still count while the remainder reflects the new cap. Test the next weekly rollover separately. The same-week reload and the next-week reset answer different questions.</p>
+<p>Have a remote player repeat the same test while the host watches the outcome. If the display says the larger amount is available but the host accepts less, inspect the host deposit clamp and any other checks against <code>ATM_WEEK_CAP</code>. If the balance is correct but the display is stale, follow the UI refresh instead of changing the deposit logic again.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

@@ -1,0 +1,68 @@
+[
+  {
+    "version": "1.0.0",
+    "title": "More ways to build, test, and ship HOOD mods",
+    "summary": "The wiki's first 1.0 release has full walkthroughs for testing, patch conflicts, co-op, and shipping mods, plus deeper explanations throughout the existing guides. The game reference targets HOOD 0.14.38 and native Mod API 1.",
+    "sections": [
+      {
+        "title": "New walkthroughs",
+        "entries": [
+          {"text": "Set up an isolated test workspace", "href": "isolated-test-workspace.html", "detail": "Copy a starter into a separate test folder, set Steam launch options, check the exact mount path, and prove that a new edit loaded by changing one log line. Save backups and a repeatable before-and-after test are covered too.", "discord": "Test setup: folder layout, Steam launch options, save backups, and a log check that proves the latest edit loaded."},
+          {"text": "Reproduce a patch conflict", "href": "patch-conflict-lab.html", "detail": "Follow two edits that work alone and fail together. The guide shows what to record across four runs and how to tell a missing text match apart from a parse error or a live gameplay conflict.", "discord": "Patch conflicts: a worked example, four startup comparisons, and what to do when a patch fails or changes the wrong thing."},
+          {"text": "Share host-owned state with co-op clients", "href": "shared-state-walkthrough.html", "detail": "Install a sample counter, follow the F8 input and host check, then compare expected logs for the host, a connected client, and a late joiner. The guide explains when to use shared state, when to send a request, and where saved data fits.", "discord": "Co-op shared state: run the F8 counter and compare expected logs for the host, clients, and late joiners."},
+          {"text": "Prepare a release and test the exact archive", "href": "release-workflow.html", "detail": "Stage the runtime files, check the manifest and Workshop ID, install the extracted package on a clean test run, and verify an update using the subscribed copy. Includes a sample changelog and tests for failure paths, saves, and co-op.", "discord": "Release workflow: staging, fresh ZIP installs, save and co-op checks, Workshop updates, and example release notes."}
+        ]
+      },
+      {
+        "title": "Expanded existing guides",
+        "entries": [
+          {"text": "Make and diagnose a first mod from an empty folder", "href": "first-mod.html#empty-folder-to-launch", "detail": "Added Windows file naming, how the manifest starts the entry, expected startup evidence, local versus Workshop copy checks, and a worked test save procedure. The log guides now show how to isolate discovery, approval, compilation, and runtime failures.", "discord": "Beginner guides now show the folder setup, what to look for at startup, and where to start when a mod doesn't load."},
+          {"text": "Trace mod files, patches, assets, and saved data", "href": "project-structure.html#example-directory-tree", "detail": "Added a concrete folder tree, how entry and patch paths resolve, exact versus pattern match behavior, an icon-overlay comparison, and ways to keep preferences and host-owned save data separate.", "discord": "Build guides now explain file paths, patch verification, asset overrides, and settings versus save data with examples."},
+          {"text": "Walk through real gameplay changes", "href": "items-and-crafting.html#worked-item-chain", "detail": "Follow a cola from item registration to a crafted stack, diagnose a vendor listing and price, test a derived sedan, and verify quest, phone, and world-placement behavior. Added focused checks for ATM limits, vendor navigation, and weather performance.", "discord": "Gameplay guides now include worked tests for crafting, shops, cars, quests, ATM limits, NPCs, and weather."},
+          {"text": "Explain what a co-op result actually proves", "href": "coop-testing.html#concrete-repeat-test", "detail": "Added a host/client purchase comparison, repeat-request and late-join checks, and a worked queue contract. It explains how to distinguish an accepted host action from a stale client view or a re-applied request.", "discord": "Co-op guides now cover host/client purchase checks, repeated requests, and late-join state."},
+          {"text": "Use the game references to answer a specific question", "href": "pck-reference.html#search-recipes", "detail": "Added example PCK queries, how to read logical resource paths and sidecars, what runtime catalogs can tell you, and how API returns and exported defaults differ from an actual gameplay result.", "discord": "Reference guides now show how to trace a resource from the PCK to the runtime catalog, API, or gameplay rule."}
+        ]
+      },
+      {
+        "title": "Templates and reference",
+        "entries": [
+          {"text": "Download two starter projects", "href": "mod-templates.html#starter-projects", "detail": "The client starter logs its entry and shows a local toast. The gameplay starter demonstrates a host-owned shared counter. Copy the files in the browser or grab the template ZIP.", "discord": "Two downloadable starters: a local-only toast mod and a host-owned counter."},
+          {"text": "Copy a bug report, playtest record, or Workshop listing", "href": "mod-templates.html#project-checklists", "detail": "The report captures the HOOD build and first error. The playtest record covers fresh launch, save and reload, co-op, and the release copy. The Workshop template has fields for dependencies, compatibility, credits, and one change per line.", "discord": "Copyable bug report, playtest matrix, and Workshop listing templates."}
+        ]
+      },
+      {
+        "title": "Wiki navigation and verification",
+        "entries": [
+          {"text": "Added a permanent, versioned changelog under Start here", "href": "changelog.html#v1-0-0", "detail": "Each release has its own link and points to the exact guides or templates covered. The website and Discord announcement use the same release data.", "discord": "Changelog is now under Start here, with a direct link to each wiki version."},
+          {"text": "Verified the update and the two starter projects", "href": "mod-templates.html", "detail": "The 56-page build passed link and anchor checks. Both starter projects loaded in the native HOOD loader, and the counter published a value in a headless host test. The co-op client and late-join steps are a test plan that still needs a live session.", "discord": "56 pages checked. Both starters loaded in HOOD and the counter published in a headless host test. Live co-op is still to be verified."}
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "title": "The HOOD wiki foundation",
+    "summary": "A recap of the initial HOOD wiki, its beginner materials, and the game references built before the wiki gained a versioned changelog.",
+    "sections": [
+      {
+        "title": "Guides and examples",
+        "entries": [
+          {"text": "Set up a native HOOD mod from scratch", "href": "installation.html", "detail": "Explained where to place mod files, how code approval and restarts work, how duplicate IDs are chosen, and which startup log confirms the result."},
+          {"text": "Published SirWise's beginner tutorial with permission", "href": "sirwise-tutorial.html", "detail": "Added a two-file cola mod alongside GDScript basics, item and recipe examples, native phone UI, and practical Workshop and troubleshooting notes."},
+          {"text": "Added eight downloadable mod examples", "href": "mod-examples.html", "detail": "Provided the files for item variants, crafting, vehicles, phone apps and quests, world placement, settings, startup patches, and host messages. Verified all eight at loader startup and checked the sample patch's applied result."},
+          {"text": "Expanded the gameplay guides", "href": "game-systems.html#deep-dives", "detail": "Added source paths and test cases for ATM limits, laundering, printers, vehicles and fuel, NPC interactions, road placement, and weather performance."},
+          {"text": "Documented scripts, assets, saves, and co-op", "href": "network-design.html", "detail": "Added a manifest reference, patch cookbook, asset replacement guide, localization notes, and host-authoritative feature design. Included comparison cases for save reload, version mismatches, and late joins."}
+        ]
+      },
+      {
+        "title": "Game reference and navigation",
+        "entries": [
+          {"text": "Indexed all 7,898 packed resources", "href": "pck-reference.html", "detail": "The browser lists source paths, export remaps, and script symbols. Filters help locate an asset or code path without opening every folder in the pack."},
+          {"text": "Added the mod-free runtime catalogs", "href": "game-catalogs.html", "detail": "Exported 292 items, 46 recipes, six dealer vehicles, eight job templates, and 13 quests from HOOD. The tables expose registered IDs and can be filtered or sorted."},
+          {"text": "Linked system code and exported field declarations", "href": "resource-fields.html", "detail": "Added 145 declarations for ItemData, RecipeData, and Vehicle, including types and source line numbers. The API reference and source atlas connect the declarations to actual modding workflows."},
+          {"text": "Organized 50 guides by task", "href": "introduction.html", "detail": "Grouped beginner material, project setup, gameplay guides, game reference, and publishing. Added subgroup labels, quick links, and guide filtering on desktop and mobile."}
+        ]
+      }
+    ]
+  }
+]

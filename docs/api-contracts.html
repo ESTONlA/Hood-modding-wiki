@@ -32,6 +32,15 @@
 <p><code>send_to_host</code> reports whether the message was accepted for delivery. It is not a purchase receipt. <code>broadcast</code> returns the count sent. <code>share</code> publishes a host-owned value and supports a later peer receiving the current value. Treat mod-owned save persistence as a separate task.</p>
 <h2 id="signature-links">Check declarations</h2>
 <p><a href="api-overview.html#api-items">Items</a> ? <a href="api-overview.html#api-vehicles">Vehicles</a> ? <a href="api-overview.html#api-world">World</a> ? <a href="api-overview.html#api-phone">Phone</a> ? <a href="api-overview.html#api-net">Networking</a></p>
+<!-- practical-notes:start -->
+<h2 id="registration-vs-runtime">Registration success and gameplay success answer different questions</h2>
+<p>An item registration returns a resource that can be used by other systems. It does not prove a specific vendor sells it. A vehicle variant returns a scene path. The dealer still needs a row that points to that path. The phone builder may run after an app is registered, so a valid app record is evidence of setup before you check the actual controls.</p>
+<h2 id="result-example">Worked result: how many items were granted?</h2>
+<p>If <code>give(id, 5, player)</code> returns 2, the player received 3. If it returns 5, none fit or the caller was unable to give the item. Check authority, the player reference, and inventory capacity before showing a success toast. For a reward, report the accepted amount and keep the remainder available if that is how the feature is meant to work.</p>
+<p>The same distinction applies to network APIs. A true result from <code>send_to_host</code> means the request was accepted for delivery, while the actual business action may be refused by the host. Render authoritative outcomes from a result message or shared snapshot. Keep the error and fallback behavior close to the call site in your mod, and verify it against <a href="api-overview.html#api-net">the implementation signatures</a> for your build.</p>
+<h2 id="callback-check">Check callback ownership and timing</h2>
+<p>When a callback can run for every new world, test returning to title and loading again. If a method stores a factory, register it once. If a callback receives ephemeral scene nodes, update the cached reference when the scene changes and check it before use. This matters when an interface survives longer than the object it used in the previous session.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

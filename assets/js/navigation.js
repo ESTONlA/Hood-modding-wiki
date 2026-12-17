@@ -6,6 +6,11 @@ window.WIKI_PAGES = [
     "Start here"
   ],
   [
+    "changelog",
+    "Wiki changelog",
+    "Start here"
+  ],
+  [
     "sirwise-tutorial",
     "How to mod HOOD for beginners",
     "Start here"
@@ -23,6 +28,11 @@ window.WIKI_PAGES = [
   [
     "first-session",
     "Your first test session",
+    "Start here"
+  ],
+  [
+    "isolated-test-workspace",
+    "Set up an isolated test workspace",
     "Start here"
   ],
   [
@@ -61,6 +71,11 @@ window.WIKI_PAGES = [
     "Build a mod"
   ],
   [
+    "mod-templates",
+    "Mod templates and checklists",
+    "Build a mod"
+  ],
+  [
     "asset-loading",
     "Assets and replacements",
     "Build a mod"
@@ -81,6 +96,11 @@ window.WIKI_PAGES = [
     "Build a mod"
   ],
   [
+    "patch-conflict-lab",
+    "Diagnose two mods patching the same script",
+    "Build a mod"
+  ],
+  [
     "settings-and-saves",
     "Settings and save data",
     "Build a mod"
@@ -93,6 +113,11 @@ window.WIKI_PAGES = [
   [
     "network-design",
     "Design a host-owned feature",
+    "Build a mod"
+  ],
+  [
+    "shared-state-walkthrough",
+    "Share host-owned state with co-op clients",
     "Build a mod"
   ],
   [
@@ -246,6 +271,11 @@ window.WIKI_PAGES = [
     "Test and publish"
   ],
   [
+    "release-workflow",
+    "Prepare and verify a mod release",
+    "Test and publish"
+  ],
+  [
     "tools",
     "Sources and wiki maintenance",
     "Test and publish"
@@ -260,7 +290,8 @@ window.WIKI_SUBGROUPS = {
         "project-structure",
         "manifest-reference",
         "gdscript-patterns",
-        "mod-examples"
+        "mod-examples",
+        "mod-templates"
       ]
     ],
     [
@@ -269,7 +300,8 @@ window.WIKI_SUBGROUPS = {
         "asset-loading",
         "asset-replacement-walkthrough",
         "patches",
-        "patch-cookbook"
+        "patch-cookbook",
+        "patch-conflict-lab"
       ]
     ],
     [
@@ -277,7 +309,8 @@ window.WIKI_SUBGROUPS = {
       [
         "settings-and-saves",
         "localization",
-        "network-design"
+        "network-design",
+        "shared-state-walkthrough"
       ]
     ]
   ],

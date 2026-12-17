@@ -3,19 +3,22 @@
 <!-- wiki-badges:start -->
 [![HOOD 0.14.38](https://img.shields.io/badge/HOOD-0.14.38-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#version)
 [![Native Mod API 1](https://img.shields.io/badge/Native_Mod_API-1-5b8def?style=for-the-badge&labelColor=20232a)](docs/api-overview.html)
-[![50 guides and reference chapters](https://img.shields.io/badge/Guides_%26_references-50-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#start)
+[![56 guides and reference chapters](https://img.shields.io/badge/Guides_%26_references-56-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#start)
+[![Wiki v1.0.0](https://img.shields.io/badge/Wiki-v1.0.0-5b8def?style=for-the-badge&labelColor=20232a)](docs/changelog.html#v1-0-0)
 [![7,898 PCK entries](https://img.shields.io/badge/PCK_entries-7898-5b8def?style=for-the-badge&labelColor=20232a)](docs/pck-reference.html)
 <!-- wiki-badges:end -->
 
 Setup notes, GDScript guides and game references for modding HOOD.
 
 <!-- wiki-count:start -->
-There are 50 guides and reference chapters covering HOOD 0.14.38 and native Mod API 1. The [PCK browser](docs/pck-reference.html) indexes all 7,898 directory entries from the installed game pack. The [game data catalogs](docs/game-catalogs.html) show IDs and values loaded by the unmodded game. The [source atlas](docs/source-atlas.html) and [exported field tables](docs/resource-fields.html) connect those values to scripts, declarations, and line numbers.
+There are 56 guides and reference chapters covering HOOD 0.14.38 and native Mod API 1. The [PCK browser](docs/pck-reference.html) indexes all 7,898 directory entries from the installed game pack. The [game data catalogs](docs/game-catalogs.html) show IDs and values loaded by the unmodded game. The [source atlas](docs/source-atlas.html) and [exported field tables](docs/resource-fields.html) connect those values to scripts, declarations, and line numbers.
 <!-- wiki-count:end -->
 
 Start with [SirWise's beginner tutorial](docs/sirwise-tutorial.html), shared here with permission, or follow [your first mod](docs/first-mod.html) and confirm it started in the log. The [eight downloadable example projects](docs/mod-examples.html) cover item variants, crafting, vehicles, phone apps, quests, world additions, settings, script patches, and host messages.
 
 The [manifest guide](docs/project-structure.html) explains the files a mod needs. The [co-op guide](docs/multiplayer.html) covers gameplay mod matching and host authority, and the [packaging guide](docs/packaging.html) walks through local releases and Steam Workshop publishing.
+
+The [wiki changelog](docs/changelog.html) tracks documentation releases. Download a [starter or checklist](docs/mod-templates.html) for your own project.
 
 For a complete walkthrough, start with [your first test session](docs/first-session.html). Then use the detailed guides for [ATM limits](docs/banking-and-atms.html), [laundering batches](docs/businesses-and-laundering.html), [vehicle upgrades](docs/vehicle-upgrades.html), or [road and prop placement](docs/pedestrian-and-road-tests.html) to trace a change from source to a repeatable test.
 
@@ -50,7 +53,11 @@ assets/data/game-catalogs.js
                         Catalogs exported from the game with mods disabled
 assets/examples/        Source files for the downloadable projects
 assets/downloads/       Example project ZIP
+assets/templates/       Copyable starter projects and checklists
+assets/data/wiki-releases.json
+                        Wiki release history
 tools/build.mjs         Checks links and builds the site
+tools/release-notes.mjs  Renders wiki releases and Discord announcement text
 tools/import-pck.py     Refreshes the pack index from a local game build
 tools/export-catalogs.gd
                         Reads item, recipe, dealer, job, and quest catalogs

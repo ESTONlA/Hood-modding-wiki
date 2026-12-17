@@ -30,6 +30,15 @@
 <p>Log the mod ID, action, result, and a request identifier on both sides while testing. Compare sender, host receipt, and result. Keep sensitive save data and private identifiers out of reports.</p>
 <h2 id="examples">Start with a harmless request</h2>
 <p>The <a href="mod-examples.html#example_host_ping">host message project</a> sends a test ping. Verify the host receives it first, then adapt the shape to your feature. See <a href="multiplayer.html">Co-op compatibility</a> for manifest classification and host authority.</p>
+<!-- practical-notes:start -->
+<h2 id="prepare-two-clients">Prepare the comparison</h2>
+<p>Choose one host and one client with the same game build and gameplay mod versions. Use a test save and record the actor performing each action. If you change code, copy the exact changed package to both machines, restart, and confirm the startup logs. A stale local copy can look like a network bug.</p>
+<h2 id="concrete-repeat-test">Worked check: one request, two observations</h2>
+<p>For a purchase, record the buyer's money and item count first. Have the client request one purchase. The host should record receiving the request and its final outcome. On both clients, wait for the game's state update and record money and item count again. If the host applied the change once and the client shows an earlier value, inspect synchronization or UI refresh. If the host itself applied it twice, inspect repeat delivery and host-side processing.</p>
+<h2 id="failed-actions-and-late-join">Test the cases that a happy path misses</h2>
+<ul><li><strong>No money or full inventory:</strong> The result should explain the refusal and the inventory and cash should remain consistent.</li><li><strong>Rapid repeat:</strong> Run the same accepted claim twice if the feature intends one reward per claim. Confirm it cannot duplicate the reward.</li><li><strong>Late join:</strong> Make the state change before the client enters. Once loaded, check what the client sees without forcing a new update.</li><li><strong>Host returns to title:</strong> Load again and check which state belongs to the previous session and what should have been restored from the save.</li></ul>
+<p>Record which of these cases you actually ran. A successful solo smoke test is useful evidence of startup, while a host/client test is needed for network behavior. For concrete expected logs, use the <a href="shared-state-walkthrough.html">counter exercise</a>.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

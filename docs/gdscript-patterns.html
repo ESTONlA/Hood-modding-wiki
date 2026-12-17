@@ -37,6 +37,18 @@
 <p>Use signals when changes have an event. Use a timer for periodic updates such as a HUD indicator, and keep expensive scene-tree scans out of frame callbacks. Look up or connect to a node when the world loads and check that any cached reference is still valid when you use it.</p>
 <h2 id="failures">Log boundaries</h2>
 <p>For a registration failure, log the operation and relevant ID through <code>hood.log_error</code>. For an interaction that never fires, first log registration, then callback execution, then the state change. This distinguishes a missing hook from a bad result.</p>
+<!-- practical-notes:start -->
+<h2 id="match-the-type-to-the-call">Pick types that match what the API knows</h2>
+<p>A local integer such as <code>var attempts := 0</code> has an obvious type. A method reached through the untyped <code>hood</code> argument may return a type the compiler cannot infer from that expression. Use an explicit type when the API documents one, or use <code>=</code> and check the returned value. For example, a vehicle derivation returns a scene path string, while an asset scene load returns a <code>PackedScene</code> that can be null.</p>
+<pre data-language="gdscript"><code>var scene: PackedScene = hood.assets.scene("models/crate.glb", mod["_dir"])
+if scene == null:
+    hood.log_error("Could not load models/crate.glb", mod["id"])
+    return
+hood.world.add_scene(scene, Transform3D.IDENTITY, mod["id"])</code></pre>
+<p>This fragment belongs in an entry or setup routine with a valid <code>hood</code> argument and mod record. It stops before registering content if the asset cannot load. Choose a world location for a real prop rather than assuming the map origin is clear.</p>
+<h2 id="scope-state-to-its-owner">Keep references and state in the right place</h2>
+<p>Keep stable IDs in constants. Hold a node reference only as long as that world or panel owns it, and check its validity after reloads or disconnects. Store saved options as values rather than storing the node itself. Signals that are useful for the lifetime of the mod belong in one setup location. Signals for controls in a rebuilt panel need to follow that panel?s lifetime.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki changelog | HOOD Modding Wiki</title>
+  <meta name="description" content="Read what changed in each wiki release and go straight to the new guides.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="changelog" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Wiki changelog</h1>
+<p class="lead">Read what changed in each wiki release and go straight to the new guides.</p>
+<p>These versions identify wiki updates. The current game reference targets <strong>HOOD 0.14.38</strong> and native Mod API 1.</p>
+<!-- releases:start -->
+<nav class="release-index" aria-label="Wiki versions"><a href="#v1-0-0">v1.0.0</a><a href="#v0-1-0">v0.1.0</a></nav>
+<section class="wiki-release">
+<h2 id="v1-0-0">v1.0.0 · More ways to build, test, and ship HOOD mods</h2>
+<p class="release-latest">Latest wiki update</p>
+<p>The wiki&#39;s first 1.0 release has full walkthroughs for testing, patch conflicts, co-op, and shipping mods, plus deeper explanations throughout the existing guides. The game reference targets HOOD 0.14.38 and native Mod API 1.</p>
+<h3 id="v1-0-0-1">New walkthroughs</h3>
+<ul>
+<li><strong><a href="isolated-test-workspace.html">Set up an isolated test workspace</a></strong><p class="release-detail">Copy a starter into a separate test folder, set Steam launch options, check the exact mount path, and prove that a new edit loaded by changing one log line. Save backups and a repeatable before-and-after test are covered too.</p></li>
+<li><strong><a href="patch-conflict-lab.html">Reproduce a patch conflict</a></strong><p class="release-detail">Follow two edits that work alone and fail together. The guide shows what to record across four runs and how to tell a missing text match apart from a parse error or a live gameplay conflict.</p></li>
+<li><strong><a href="shared-state-walkthrough.html">Share host-owned state with co-op clients</a></strong><p class="release-detail">Install a sample counter, follow the F8 input and host check, then compare expected logs for the host, a connected client, and a late joiner. The guide explains when to use shared state, when to send a request, and where saved data fits.</p></li>
+<li><strong><a href="release-workflow.html">Prepare a release and test the exact archive</a></strong><p class="release-detail">Stage the runtime files, check the manifest and Workshop ID, install the extracted package on a clean test run, and verify an update using the subscribed copy. Includes a sample changelog and tests for failure paths, saves, and co-op.</p></li>
+</ul>
+<h3 id="v1-0-0-2">Expanded existing guides</h3>
+<ul>
+<li><strong><a href="first-mod.html#empty-folder-to-launch">Make and diagnose a first mod from an empty folder</a></strong><p class="release-detail">Added Windows file naming, how the manifest starts the entry, expected startup evidence, local versus Workshop copy checks, and a worked test save procedure. The log guides now show how to isolate discovery, approval, compilation, and runtime failures.</p></li>
+<li><strong><a href="project-structure.html#example-directory-tree">Trace mod files, patches, assets, and saved data</a></strong><p class="release-detail">Added a concrete folder tree, how entry and patch paths resolve, exact versus pattern match behavior, an icon-overlay comparison, and ways to keep preferences and host-owned save data separate.</p></li>
+<li><strong><a href="items-and-crafting.html#worked-item-chain">Walk through real gameplay changes</a></strong><p class="release-detail">Follow a cola from item registration to a crafted stack, diagnose a vendor listing and price, test a derived sedan, and verify quest, phone, and world-placement behavior. Added focused checks for ATM limits, vendor navigation, and weather performance.</p></li>
+<li><strong><a href="coop-testing.html#concrete-repeat-test">Explain what a co-op result actually proves</a></strong><p class="release-detail">Added a host/client purchase comparison, repeat-request and late-join checks, and a worked queue contract. It explains how to distinguish an accepted host action from a stale client view or a re-applied request.</p></li>
+<li><strong><a href="pck-reference.html#search-recipes">Use the game references to answer a specific question</a></strong><p class="release-detail">Added example PCK queries, how to read logical resource paths and sidecars, what runtime catalogs can tell you, and how API returns and exported defaults differ from an actual gameplay result.</p></li>
+</ul>
+<h3 id="v1-0-0-3">Templates and reference</h3>
+<ul>
+<li><strong><a href="mod-templates.html#starter-projects">Download two starter projects</a></strong><p class="release-detail">The client starter logs its entry and shows a local toast. The gameplay starter demonstrates a host-owned shared counter. Copy the files in the browser or grab the template ZIP.</p></li>
+<li><strong><a href="mod-templates.html#project-checklists">Copy a bug report, playtest record, or Workshop listing</a></strong><p class="release-detail">The report captures the HOOD build and first error. The playtest record covers fresh launch, save and reload, co-op, and the release copy. The Workshop template has fields for dependencies, compatibility, credits, and one change per line.</p></li>
+</ul>
+<h3 id="v1-0-0-4">Wiki navigation and verification</h3>
+<ul>
+<li><strong><a href="changelog.html#v1-0-0">Added a permanent, versioned changelog under Start here</a></strong><p class="release-detail">Each release has its own link and points to the exact guides or templates covered. The website and Discord announcement use the same release data.</p></li>
+<li><strong><a href="mod-templates.html">Verified the update and the two starter projects</a></strong><p class="release-detail">The 56-page build passed link and anchor checks. Both starter projects loaded in the native HOOD loader, and the counter published a value in a headless host test. The co-op client and late-join steps are a test plan that still needs a live session.</p></li>
+</ul>
+</section>
+<section class="wiki-release">
+<h2 id="v0-1-0">v0.1.0 · The HOOD wiki foundation</h2>
+
+<p>A recap of the initial HOOD wiki, its beginner materials, and the game references built before the wiki gained a versioned changelog.</p>
+<h3 id="v0-1-0-1">Guides and examples</h3>
+<ul>
+<li><strong><a href="installation.html">Set up a native HOOD mod from scratch</a></strong><p class="release-detail">Explained where to place mod files, how code approval and restarts work, how duplicate IDs are chosen, and which startup log confirms the result.</p></li>
+<li><strong><a href="sirwise-tutorial.html">Published SirWise&#39;s beginner tutorial with permission</a></strong><p class="release-detail">Added a two-file cola mod alongside GDScript basics, item and recipe examples, native phone UI, and practical Workshop and troubleshooting notes.</p></li>
+<li><strong><a href="mod-examples.html">Added eight downloadable mod examples</a></strong><p class="release-detail">Provided the files for item variants, crafting, vehicles, phone apps and quests, world placement, settings, startup patches, and host messages. Verified all eight at loader startup and checked the sample patch&#39;s applied result.</p></li>
+<li><strong><a href="game-systems.html#deep-dives">Expanded the gameplay guides</a></strong><p class="release-detail">Added source paths and test cases for ATM limits, laundering, printers, vehicles and fuel, NPC interactions, road placement, and weather performance.</p></li>
+<li><strong><a href="network-design.html">Documented scripts, assets, saves, and co-op</a></strong><p class="release-detail">Added a manifest reference, patch cookbook, asset replacement guide, localization notes, and host-authoritative feature design. Included comparison cases for save reload, version mismatches, and late joins.</p></li>
+</ul>
+<h3 id="v0-1-0-2">Game reference and navigation</h3>
+<ul>
+<li><strong><a href="pck-reference.html">Indexed all 7,898 packed resources</a></strong><p class="release-detail">The browser lists source paths, export remaps, and script symbols. Filters help locate an asset or code path without opening every folder in the pack.</p></li>
+<li><strong><a href="game-catalogs.html">Added the mod-free runtime catalogs</a></strong><p class="release-detail">Exported 292 items, 46 recipes, six dealer vehicles, eight job templates, and 13 quests from HOOD. The tables expose registered IDs and can be filtered or sorted.</p></li>
+<li><strong><a href="resource-fields.html">Linked system code and exported field declarations</a></strong><p class="release-detail">Added 145 declarations for ItemData, RecipeData, and Vehicle, including types and source line numbers. The API reference and source atlas connect the declarations to actual modding workflows.</p></li>
+<li><strong><a href="introduction.html">Organized 50 guides by task</a></strong><p class="release-detail">Grouped beginner material, project setup, gameplay guides, game reference, and publishing. Added subgroup labels, quick links, and guide filtering on desktop and mobile.</p></li>
+</ul>
+</section>
+<!-- releases:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

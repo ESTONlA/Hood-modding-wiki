@@ -30,6 +30,13 @@
 <div class="table-scroll"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th></tr></thead><tbody><tr><td>Entry missing</td><td>Manifest path, file extension, duplicate ID, and approval</td></tr><tr><td>Patch text not found</td><td>Target build and exact source text before this mod applies</td></tr><tr><td>Patched script fails</td><td>First GDScript error and other patches to that script</td></tr><tr><td>Feature changes twice</td><td>Multiple callbacks, duplicate placement, or applying on both host and client</td></tr><tr><td>Subscribed mod looks old</td><td>Local duplicate taking precedence over the installed Workshop copy</td></tr></tbody></table></div>
 <h2 id="report">Write a reproducible report</h2>
 <p>Include game version, mod versions, host or client, expected behavior, actual behavior, a location or save state when relevant, and the first matching error. Use a copied test save for destructive reproduction steps.</p>
+<!-- practical-notes:start -->
+<h2 id="change-one-layer">Check each layer after an update</h2>
+<ol><li><strong>Discovery:</strong> Confirm the same mod ID, the intended version, and the mount source.</li><li><strong>API or patch:</strong> Confirm any method you call is still present. A text patch also needs an exact match and a compilable result.</li><li><strong>Gameplay:</strong> Repeat a concrete action in a test save, such as a buy, craft, or vehicle upgrade, and compare the actual state changes.</li><li><strong>Saved state:</strong> Test a copy of an earlier save if the mod registers items or stores its own progress.</li></ol>
+<h2 id="choose-the-failure-pair">Find the smallest conflicting pair</h2>
+<p>Start with the exact two mods most likely to touch the same system. Run your own independently, the other independently, then both together after restarting. If a script patch fails in the combined run, capture the order and exact patch text. If both patches apply and the result is wrong, compare which handler actually ran and what state each mod changed.</p>
+<p>For a Workshop report, include the mod IDs as well as display names. Also note whether you tested a local working copy or the subscribed upload. A version match alone does not tell you which source mounted when both are installed. Use <a href="patch-conflict-lab.html">the conflict lab</a> for a reproducible test and <a href="mod-templates.html#bug-report">the report template</a> for recording it.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

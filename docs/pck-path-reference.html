@@ -32,6 +32,14 @@
 <p>Keep exact spelling and case for in-pack resource paths. A working OS path does not prove that the matching <code>res://</code> resource was mounted. For a raw mod asset, use the asset helper and the mod's base path. For a native Godot resource, check <code>ResourceLoader.exists</code> when diagnosing a missing file.</p>
 <h2 id="index">Know what each index answers</h2>
 <p>The <a href="pck-reference.html">PCK browser</a> lists every file entry. The <a href="game-catalogs.html">runtime catalogs</a> answer which item, recipe, dealer, job, or quest entries the base game registered. The <a href="source-atlas.html">source atlas</a> points from gameplay features to their code owners.</p>
+<!-- practical-notes:start -->
+<h2 id="worked-one-path">Worked path lookup: from a soda icon to a replacement</h2>
+<p>Search for <code>assets/UI/Item_Icons/soda_can.png</code>. The PCK may show <code>assets/UI/Item_Icons/soda_can.png.import</code> with a target under <code>.godot/</code>. The import sidecar tells the exported game where the converted texture lives. To refer to the normal texture from a mod, use <code>res://assets/UI/Item_Icons/soda_can.png</code>.</p>
+<p>To replace it in place, match the logical path after <code>replace/</code>, using <code>replace/assets/UI/Item_Icons/soda_can.png</code> under your own mod folder. To add an independent icon to a custom item instead, put it in your mod's assets and load it with the API. These two file layouts answer two different goals.</p>
+<h2 id="read-an-error-path">Read an error path before changing files</h2>
+<p>If an error points to <code>res://mods/my_mod/...</code>, examine the installed mod copy and its internal file layout. If it points to <code>res://scripts/...</code>, look at the base game source or at a patch that affects that script. If it uses <code>user://...</code>, inspect the save or settings area for the current player rather than assuming it is under the mod directory.</p>
+<p>The underlying published source can differ from a cached mounted copy. Start with the loader log and confirm the mod's source path if edits appear to have no effect. Use the <a href="isolated-test-workspace.html#choose-the-mount">mount verification exercise</a> to prove it.</p>
+<!-- practical-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>
