@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script patches | HOOD Modding Wiki</title>
+  <meta name="description" content="Native modding documentation for HOOD.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="patches" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Script patches</h1>
+<p class="lead">A patch is a text edit applied to the game&rsquo;s GDScript on startup.</p>
+<h2 id="example">Patch record</h2>
+<p>This example adds an inert helper to an existing game script. It illustrates the patch format and has no gameplay effect.</p>
+<pre data-language="json"><code>{
+  &quot;patches&quot;: [
+    {
+      &quot;script&quot;: &quot;res://scripts/vehicles/vehicle.gd&quot;,
+      &quot;desc&quot;: &quot;Add an example helper&quot;,
+      &quot;append&quot;: &quot;func _hello_hood_label() -&gt; String:\n\treturn \&quot;Hello HOOD\&quot;&quot;
+    }
+  ]
+}</code></pre>
+<p>Add the <code>patches</code> field to your existing manifest. For a replacement, set <code>find</code> and <code>replace</code>. Use <code>all: true</code> only when every exact match should change. Use <code>func</code> with <code>prepend</code> to insert code at the start of a named function.</p>
+<h2 id="updates">When a patch stops matching</h2>
+<p>Read the current target script and copy the exact source text. Check the log for the target script, patch description, and any compile errors. Test patch order with other mods that edit the same script. Restart after changing a patch.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

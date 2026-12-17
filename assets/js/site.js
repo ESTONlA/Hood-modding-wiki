@@ -17,9 +17,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const id = document.body.dataset.page;
   const page = pages.find(p => p[0] === id) || pages[0];
-  const nav = () => [...new Set(pages.map(p => p[2]))].map(group => `<details class="nav-group"${group === page[2] || group === 'Getting started' ? ' open' : ''}><summary>${group}${icon('down')}</summary>${pages.filter(p => p[2] === group).map(p => `<a href="${p[0]}.html"${p[0] === id ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('')}</details>`).join('');
-  const footer = '<div class="sidebar-footer">Ballistic.exe modding documentation<br><a href="tools.html">Tools &amp; external documentation</a></div>';
-  document.getElementById('site-header').innerHTML = `<header class="site-header"><button class="icon-button menu-toggle" aria-label="Open navigation">${icon('menu')}</button><a class="brand" href="introduction.html"><span class="brand-mark">${icon('book')}</span>Ballistic Modding Wiki</a><nav class="top-nav" aria-label="Main"><a class="active" href="introduction.html">Documentation</a><a href="tools.html">Resources</a></nav><div class="header-tools"><button class="search-trigger" aria-label="Search documentation">${icon('search')}<span>Search documentation</span><kbd>Ctrl K</kbd></button><button class="icon-button theme-toggle" aria-label="Switch color theme"></button><a class="external-header" href="https://store.steampowered.com/app/3432980/Ballisticexe/" target="_blank" rel="noreferrer">Steam ${icon('external')}</a></div></header>`;
+  const nav = () => [...new Set(pages.map(p => p[2]))].map(group => `<details class="nav-group"${group === page[2] || group === 'Start here' ? ' open' : ''}><summary>${group}${icon('down')}</summary>${pages.filter(p => p[2] === group).map(p => `<a href="${p[0]}.html"${p[0] === id ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('')}</details>`).join('');
+  const footer = '<div class="sidebar-footer">HOOD modding documentation<br><a href="tools.html">Sources and maintenance</a></div>';
+  document.getElementById('site-header').innerHTML = `<header class="site-header"><button class="icon-button menu-toggle" aria-label="Open navigation">${icon('menu')}</button><a class="brand" href="introduction.html"><span class="brand-mark">${icon('book')}</span>HOOD Modding Wiki</a><nav class="top-nav" aria-label="Main"><a class="active" href="introduction.html">Documentation</a><a href="tools.html">Resources</a></nav><div class="header-tools"><button class="search-trigger" aria-label="Search documentation">${icon('search')}<span>Search documentation</span><kbd>Ctrl K</kbd></button><button class="icon-button theme-toggle" aria-label="Switch color theme"></button><a class="external-header" href="https://store.steampowered.com/app/5165390/" target="_blank" rel="noreferrer">Steam ${icon('external')}</a></div></header>`;
   document.getElementById('sidebar').innerHTML = `<aside class="sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Documentation</p><input class="sidebar-filter" type="search" aria-label="Filter navigation" placeholder="Filter pages…">${nav()}<p class="nav-empty" hidden>No matching pages.</p>${footer}</aside>`;
   document.getElementById('breadcrumb').innerHTML = `<a href="introduction.html">Docs</a>${icon('right')}<span>${esc(page[2])}</span>${icon('right')}<span>${esc(page[1])}</span>`;
   const article = document.querySelector('article');
@@ -30,7 +30,7 @@
   const outline = window.createArticleOutlines(headings, icon, esc);
   headings.forEach(h => { const a = document.createElement('a'); a.href = `#${h.id}`; a.className = 'heading-anchor'; a.textContent = '#'; a.setAttribute('aria-label',`Link to ${h.textContent}`); h.append(a); });
   const index = pages.indexOf(page), previous = pages[index-1], next = pages[index+1];
-  document.getElementById('page-end').innerHTML = `<div class="page-bottom"><span>Examples based on the Ballistic.exe Demo</span><a href="#top">Back to top ↑</a></div><nav class="page-navigation" aria-label="Adjacent pages">${previous ? `<a href="${previous[0]}.html"><small>Previous</small>← ${previous[1]}</a>` : ''}${next ? `<a href="${next[0]}.html"><small>Next</small>${next[1]} →</a>` : ''}</nav><footer class="site-footer">Ballistic Modding Wiki · Independent documentation. Not affiliated with Tic Tac Toe Digital.</footer>`;
+  document.getElementById('page-end').innerHTML = `<div class="page-bottom"><span>HOOD 0.14.38 &middot; Mod API 1</span><a href="#top">Back to top ↑</a></div><nav class="page-navigation" aria-label="Adjacent pages">${previous ? `<a href="${previous[0]}.html"><small>Previous</small>← ${previous[1]}</a>` : ''}${next ? `<a href="${next[0]}.html"><small>Next</small>${next[1]} →</a>` : ''}</nav><footer class="site-footer">HOOD Modding Wiki · Independent community documentation.</footer>`;
   let toastTimer;
   function notify(message) {
     let box = document.querySelector('.toast');
@@ -56,18 +56,12 @@
     const button = document.createElement('button'); button.className = 'copy-code'; button.innerHTML = `${icon('copy')} Copy`; button.setAttribute('aria-label',`Copy ${label.textContent}`);
     button.addEventListener('click',async () => { if(await copy(text)) { button.textContent = 'Copied'; setTimeout(() => button.innerHTML = `${icon('copy')} Copy`,1600); } });
     header.append(label,button); block.append(header,pre);
-    if (pre.dataset.language === 'lua') {
-      const code = pre.querySelector('code');
-      code.innerHTML = text.split(/(--[^\n]*|"[^"\n]*"|'[^'\n]*'|\[\[[\s\S]*?\]\]|\b(?:local|function|end|if|then|return|nil|true|false|not|and|or|for|do|in)\b)/g).map(token => {
-        const type = token.startsWith('--') ? 'comment' : /^['"]|^\[\[/.test(token) ? 'string' : /^(local|function|end|if|then|return|nil|true|false|not|and|or|for|do|in)$/.test(token) ? 'keyword' : '';
-        return type ? `<span class="token-${type}">${esc(token)}</span>` : esc(token);
-      }).join('');
-    }
+
   });
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     const button = document.querySelector('.theme-toggle'); button.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon'); button.setAttribute('aria-label',`Use ${theme === 'dark' ? 'light' : 'dark'} theme`);
-    try { localStorage.setItem('ballistic-wiki-theme',theme); } catch {}
+    try { localStorage.setItem('hood-wiki-theme',theme); } catch {}
   }
   setTheme(document.documentElement.dataset.theme || 'dark');
   document.querySelector('.theme-toggle').addEventListener('click',() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
