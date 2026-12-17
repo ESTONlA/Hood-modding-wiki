@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loader lifecycle | HOOD Modding Wiki</title>
+  <meta name="description" content="Know when your mod code runs, when game objects exist, and when edits take effect.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="mod-lifecycle" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Loader lifecycle</h1>
+<p class="lead">Know when your mod code runs, when game objects exist, and when edits take effect.</p>
+<h2 id="startup">What happens on startup</h2>
+<ol><li>The loader scans mod folders and installed Workshop items. It validates manifests, files, dependencies, and approval for the current files.</li><li>Enabled mods mount under their own resource path. The loader prepares overlays and applies script patches before loading the affected game scripts.</li><li>After the game autoloads are in the tree, the loader instantiates the entry and calls <code>_mod_init(hood, mod)</code>.</li><li>A world or local player can appear later. Wait for the matching ready callback before connecting to session nodes.</li></ol>
+<h2 id="choose-hook">Choose the right hook</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Need</th><th scope="col">Hook</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Register static definitions</td><td><code>_mod_init</code></td><td>Items, templates, phone app definitions, mod-owned state</td></tr><tr><td>Use the loaded map</td><td><code>hood.world.on_ready</code></td><td>World-specific setup and locating scene nodes</td></tr><tr><td>Use a player</td><td><code>hood.player_ready</code></td><td>Player-specific setup and interface feedback after loading</td></tr><tr><td>Build the Mods settings card</td><td><code>_mod_settings(box, hood)</code></td><td>Controls created when settings open</td></tr><tr><td>Change existing script behavior</td><td><a href="patches.html">Manifest patch</a></td><td>Startup text edits when there is no suitable API</td></tr></tbody></table></div>
+<h2 id="lifecycle-checks">What to verify</h2>
+<p>Log entry startup and world setup separately. Load a save, quit to the title, then load it again. A new world should receive one copy of your nodes and connections. Keep references scoped to that world and avoid storing a player node forever. If a changed file needs renewed approval, enable the new copy from MODS before retesting.</p>
+<p>Read the <a href="pck-reference.html?q=scripts%2Fautoload%2Fmod_loader.gd">loader source in the PCK browser</a> for discovery and mounting. See <a href="world-building.html">World building</a> for scene setup.</p>
+<!-- detailed-notes:start -->
+<h2 id="factory-versus-callback">World factory versus world callback</h2>
+<p>Use one factory registration in <code>_mod_init</code> if your mod adds the same object each session. <code>hood.world.add_node</code> records the factory and can build it immediately for an active world. If you call it inside <code>on_ready</code>, every callback can register another copy. Use the callback for work scoped to the current world, such as looking up a marker that already exists.</p>
+<h2 id="test-hooks">Test a sequence of live starts</h2>
+<p>Run entry startup, first world, return to title, second world, and a fresh player load. Use one log message per event with the event name and relevant ID. In a content-only object test you should see one entry startup, then one instance per world. Clear cached node references when they are freed or the session changes.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

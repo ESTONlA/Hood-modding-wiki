@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Translate mod text | HOOD Modding Wiki</title>
+  <meta name="description" content="Load language dictionaries and keep stable IDs independent from the text players see.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="localization" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Translate mod text</h1>
+<p class="lead">Load language dictionaries and keep stable IDs independent from the text players see.</p>
+<h2 id="layout">Create locale files</h2>
+<pre data-language="text"><code>my_mod/
+  mod.json
+  main.gd
+  lang/
+    de.json</code></pre><pre data-language="json"><code>{
+  &quot;Cola&quot;: &quot;Cola&quot;,
+  &quot;Open settings&quot;: &quot;Einstellungen öffnen&quot;
+}</code></pre>
+<p>The loader can read <code>lang/&lt;locale&gt;.json</code> from a mod. The keys are the original text. The values are its translation. Save them as UTF-8. Match the game's selected locale and test the original text and translation separately.</p>
+<h2 id="display-and-id">Separate ID from label</h2>
+<p>Use a stable value such as <code>my_mod_cola_phone</code> for the app ID, and a label such as <code>Cola</code> for translation. The phone builder passes the label through the translation layer. For other mod-owned UI where you choose the text, use <code>hood.translate_mod(mod_id, text)</code> when you need to address that mod's dictionary explicitly.</p>
+<h2 id="test-language">Test both output paths</h2>
+<h3 id="localized-toast">Check your dictionary with a toast</h3>
+<pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.player_ready.connect(func(_player: Node) -&gt; void:
+        var label: String = hood.translate_mod(mod["id"], "Open settings")
+        hood.ui.toast(label, 0))</code></pre>
+<p>Enable the mod, choose German, and load a test save. The toast should say <code>Einstellungen öffnen</code>. With no matching translation for the active language, it should say <code>Open settings</code>. The API tries the full running locale first and then its language code, such as <code>pt_BR</code> followed by <code>pt</code>.</p>
+<p>Switch to the target language and reopen the relevant interface. Return to your usual language and verify missing translations show readable text. Check that long labels fit buttons and phone rows. If the loader skips a file, check its locale code, file size, and JSON structure in the log.</p>
+<p>See <a href="api-overview.html#api-hood_api">the root API declarations</a> and <a href="pck-reference.html?q=localization%2F">the packed localization resources</a>.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

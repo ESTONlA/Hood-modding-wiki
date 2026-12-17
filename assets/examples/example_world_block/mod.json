@@ -1,0 +1,11 @@
+{
+  "id": "example_world_block",
+  "name": "Map Block and Coordinates",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds an orange platform. Press F6 to print your coordinates.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

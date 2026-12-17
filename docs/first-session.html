@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your first test session | HOOD Modding Wiki</title>
+  <meta name="description" content="Set up a predictable place to test a mod and prove which copy the game loaded.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="first-session" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Your first test session</h1>
+<p class="lead">Set up a predictable place to test a mod and prove which copy the game loaded.</p>
+<h2 id="workspace">Set up three working locations</h2>
+<p>Find the game from Steam's <strong>Browse local files</strong> command. Put the installed copy of your test mod in <code>HOOD/mods/</code>. Keep your edits or repository outside that scanned folder if you maintain separate source and release copies. Put your save backup outside <code>user://saves</code> and keep it separate from the test save.</p>
+<h2 id="baseline">Capture a baseline</h2>
+<ol><li>Start HOOD with your test mod disabled. Load a dedicated test slot.</li><li>Write down the one thing you expect to change, for example which drink appears and at what price.</li><li>Finish reproducing it and exit the game. Change one mod file, then restart.</li><li>Read the HOOD version at the top of <code>mods_log.txt</code>. Find your exact mod ID and check where it mounted.</li></ol>
+<h2 id="first-proof">Prove the entry ran before testing gameplay</h2>
+<p>Use the <a href="first-mod.html">Hello HOOD sample</a> first. When its message appears under your mod ID, the manifest, entry, and basic API access are working. Next, try <a href="sirwise-tutorial.html#first-mod">SirWise's cola</a>. A toast demonstrates the player hook, the log demonstrates registration, and the grocery store or debug item tool demonstrates availability. These are separate checks.</p>
+<h2 id="second-run">Test after a real restart</h2>
+<p>Edit the log message or cola price and close the game. Relaunch, review any new approval prompt, and read the new startup log. If you see the old outcome, check for a local backup, an older Workshop subscription, or a duplicate ID before debugging the code.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

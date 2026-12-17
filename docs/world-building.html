@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World building and props | HOOD Modding Wiki</title>
+  <meta name="description" content="Add a scene or prop, choose its transform, and check collision and loading behavior.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="world-building" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>World building and props</h1>
+<p class="lead">Add a scene or prop, choose its transform, and check collision and loading behavior.</p>
+<h2 id="choose-placement">Choose a placement method</h2>
+<p>Use <code>hood.world.add_block</code> for a test marker, <code>add_scene</code> for a packed scene, or <code>add_node</code> when building a node in code. The transform describes the basis and the location. Use the F6 position readout in the <a href="mod-examples.html#example_world_block">world example</a> to find a point in Brookhatten.</p>
+<h2 id="collision">Verify the space around it</h2>
+<p>Check collision from the street and both sides of any door, stairs, or fence. A mesh can look correct while the collision covers a doorway. Walk around at different distances and make sure existing prop positions, building attachments, and raised floors still make sense.</p>
+<h2 id="reload-world">Reload the world</h2>
+<p>Place the object once per world, then reload the same save and check for duplicates. In shared gameplay, test late joiners. If your object needs a saved identity, design the save relationship explicitly. A visible decoration and an interactable world entity have different synchronization needs.</p>
+<p><a href="pck-reference.html?q=scenes%2Fworld%2Fbrookhatten_world.tscn">Brookhatten scene</a> ? <a href="pck-reference.html?q=addons%2Fcity_builder">City Builder addon</a> ? <a href="api-overview.html#api-world">World API</a></p>
+<!-- detailed-notes:start -->
+<h2 id="compare-transforms">Measure against an authored support</h2>
+<p>For a prop intended to sit on a roof, record the roof and prop transforms in the original map. Move the prop with that roof if the assembly moves. For ground props, compare support height and clearance at multiple points around the footprint. A center ray can appear supported while a corner clips into a wall.</p>
+<p>The <a href="pedestrian-and-road-tests.html">road and attachment checklist</a> applies the same method to garages, curbs, fences, and route changes. Test after deferred collision rebuilds rather than checking immediately after writing a transform.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

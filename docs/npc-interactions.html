@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPC interactions, vendors, and posts | HOOD Modding Wiki</title>
+  <meta name="description" content="Trace who owns an interaction and keep NPC behavior, dialogue, and location in sync.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="npc-interactions" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>NPC interactions, vendors, and posts</h1>
+<p class="lead">Trace who owns an interaction and keep NPC behavior, dialogue, and location in sync.</p>
+<h2 id="trace">Find the actor and interaction handler</h2>
+<p>Locate the NPC scene and role, then locate the interaction that opens the menu. For a vendor, follow the role's stock or shop selection separately from the actor's current movement. For a behavior change, follow the actor's task and its exit conditions before adjusting dialogue.</p>
+<h2 id="posts">Keep vendor posts attached</h2>
+<p>When moving a building or a post marker, check where the NPC appears at startup, where it returns after interruption, and where it goes after a save reload. Inspect <code>VendorGuard</code> and the world startup code. A correctly moved mesh does not prove that the NPC's stored return position moved.</p>
+<h2 id="interaction-state">Test every exit from an interaction</h2>
+<ol><li>Open the interaction from the normal prompt.</li><li>Complete it once and cancel it once.</li><li>Walk out of range, remove the target, or reload the world while it is active.</li><li>Open it again and verify the menu, input focus, and NPC task recover.</li></ol>
+<h2 id="coop">Test host and remote player</h2>
+<p>Check that an NPC's shared state is authoritative and that closing a client-only menu doesn't leave gameplay state active on the host. A client seeing text complete is a different check from the NPC resuming its task.</p>
+<p><a href="pck-reference.html?q=scripts%2Fnpc%2Fnpc.gd">NPC interaction logic</a> ? <a href="pck-reference.html?q=scripts%2Fnpc%2Fvendor_guard.gd">Vendor posts</a> ? <a href="pck-reference.html?q=scenes%2Fnpc">NPC scenes</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

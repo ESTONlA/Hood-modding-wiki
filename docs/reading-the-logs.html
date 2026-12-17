@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read the loader and Godot logs | HOOD Modding Wiki</title>
+  <meta name="description" content="Find the first useful error and distinguish discovery, activation, registration, and runtime failures.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="reading-the-logs" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Read the loader and Godot logs</h1>
+<p class="lead">Find the first useful error and distinguish discovery, activation, registration, and runtime failures.</p>
+<h2 id="files">Open the two relevant logs</h2>
+<p>Enter <code>%APPDATA%\Godot\app_userdata\HOOD</code> in File Explorer. Open <code>mods_log.txt</code> for discovery, mod approval, loaded copies, and patch results. Open <code>logs\godot.log</code> for GDScript errors and runtime prints. Compare entries from the same restart.</p>
+<h2 id="order">Read in this order</h2>
+<ol><li><strong>Discovery:</strong> Find your ID and the selected version. If it is absent, inspect the folder and manifest first.</li><li><strong>Activation:</strong> Confirm the mod is enabled and mounted. An approval issue happens earlier than an entry error.</li><li><strong>Patches:</strong> Find the target script, patch description, and application result.</li><li><strong>Entry:</strong> Look for a mod-specific startup message. A parse error in a preloaded file can prevent the entry from running.</li><li><strong>Interaction:</strong> Reproduce once and find the earliest runtime error near that action.</li></ol>
+<h2 id="locate-a-line">Turn a stack trace into a file</h2>
+<p>For an illustrative path such as <code>res://mods/my_first_mod/main.gd:12</code>, read line 12 of <code>main.gd</code> in the active copy. If the stack mentions a game script you patched, inspect the original anchor and the inserted code together. A line number in a patched script may be displaced from the base file.</p>
+<h2 id="report">Keep a small reproduction</h2>
+<p>For a report, keep the exact version, mod ID, first error, and smallest sequence that triggers it. A console flood after the first parse failure often comes from later code calling the function that never loaded.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

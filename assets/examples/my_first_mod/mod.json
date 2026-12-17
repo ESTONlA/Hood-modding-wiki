@@ -1,0 +1,11 @@
+{
+  "id": "my_first_mod",
+  "name": "My First Mod",
+  "version": "1.0.0",
+  "author": "YourName",
+  "description": "My very first HOOD mod.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

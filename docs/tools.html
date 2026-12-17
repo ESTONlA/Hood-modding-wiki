@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -27,6 +28,10 @@
 <ul><li><code>res://scripts/autoload/mod_loader.gd</code> covers discovery, load order, approval, restarts, and logs.</li><li><code>res://scripts/core/hood_mods.gd</code> defines the manifest and gameplay mod matching.</li><li><code>res://scripts/core/mod_patcher.gd</code> handles script patches and replacement overlays.</li><li><code>res://scripts/core/mod_workshop.gd</code> handles Workshop staging and publication.</li><li><code>res://scripts/modding/hood_api.gd</code> and <code>res://scripts/modding/api/</code> define the modding services.</li></ul>
 <h2 id="maintain">Update the wiki</h2>
 <p>Edit guide content in <code>docs/</code>. Keep page IDs in <code>assets/js/navigation.js</code> and give each <code>h2</code> or <code>h3</code> a stable <code>id</code>. Run <code>npm run check</code> to validate links and regenerate search before publishing <code>dist/</code>.</p>
+<h2 id="refresh-catalogs">Refresh the runtime catalogs</h2>
+<p>Use a local Godot executable that can open the installed HOOD pack. Run it from an isolated test project with the game’s required extensions available and a separate user data directory. Pass absolute paths for the pack, exporter, and destination.</p>
+<pre data-language="text"><code>godot --headless --path &lt;isolated-project&gt; --main-pack &lt;HOOD.pck&gt; --script &lt;tools/export-catalogs.gd&gt; -- --no-mods --no-workshop --catalog-out=&lt;assets/data/game-catalogs.js&gt;</code></pre>
+<p>Check that the exporter printed its catalog counts, refresh the PCK index using <code>tools/import-pck.py</code>, and run the wiki build. The build compares both snapshot versions. Keep the public tables limited to catalog metadata and selected values.</p>
 </article>
       <div id="page-end"></div>
     </main>

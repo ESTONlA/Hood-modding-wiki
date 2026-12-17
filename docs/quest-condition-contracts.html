@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quest objective and condition reference | HOOD Modding Wiki</title>
+  <meta name="description" content="Understand built-in objective dictionaries, custom predicates, and saved flags.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="quest-condition-contracts" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Quest objective and condition reference</h1>
+<p class="lead">Understand built-in objective dictionaries, custom predicates, and saved flags.</p>
+<h2 id="regular">Built-in objective shape</h2>
+<pre data-language="json"><code>{
+  &quot;id&quot;: &quot;my_mod_collect_cola&quot;,
+  &quot;text&quot;: &quot;Carry three Brookhatten Colas&quot;,
+  &quot;when&quot;: {&quot;kind&quot;: &quot;has_item&quot;, &quot;item&quot;: &quot;my_first_mod_cola&quot;, &quot;count&quot;: 3}
+}</code></pre>
+<p>The quest definition needs an ID and an objective list. Objective IDs are also used by prerequisites and completion flags. Choose stable IDs, keep references exact, and check author-provided quest conditions against the installed build.</p>
+<h2 id="conditions">Choose the condition data</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Purpose</th><th scope="col">Configuration</th><th scope="col">Test</th></tr></thead><tbody><tr><td>Inventory count</td><td><code>has_item</code> with <code>item</code> and <code>count</code></td><td>Carry too few, exactly enough, then change inventory.</td></tr><tr><td>Bank threshold</td><td><code>bank_at_least</code> with <code>amount</code></td><td>Test just below and exactly at the balance from the host.</td></tr><tr><td>Reveal after an objective</td><td><code>show_if</code> on the later objective</td><td>Test before and after the prerequisite, then reload.</td></tr><tr><td>Custom logic</td><td><code>add_condition(kind, check, progress, mod_id)</code></td><td>Verify host-side completion and tracker progress on a client.</td></tr></tbody></table></div>
+<h2 id="custom">Custom predicates and progress</h2>
+<p>The check callable receives the condition dictionary and the scene tree and returns a boolean. The optional progress callable receives the same inputs and returns a <code>Vector2i</code> with completed and total counts. Treat both as queries. The host checks completion, and peers may evaluate progress for the tracker. Use a unique condition kind and pass your mod ID.</p>
+<h2 id="persistence">Flags and saved state</h2>
+<p><code>hood.quests.set_flag</code> marks an objective or flag complete through quest state. Use it on the host. A flag can survive disabling the mod that added the objective, so avoid reusing one ID for a different objective after release.</p>
+<p><a href="api-overview.html#api-quests">Quest service signatures</a> ? <a href="game-catalogs.html?table=quests">Registered quest IDs</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

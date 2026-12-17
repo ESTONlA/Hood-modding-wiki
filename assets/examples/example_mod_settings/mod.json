@@ -1,0 +1,11 @@
+{
+  "id": "example_mod_settings",
+  "name": "Mod Settings",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds a local setting and stores it in user://.",
+  "entry": "main.gd",
+  "kind": "client",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

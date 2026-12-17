@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -27,7 +28,7 @@
 <tr><td><code>id</code></td><td>Stable, unique ID. Use lowercase letters, digits, and underscores for new mods.</td></tr>
 <tr><td><code>name</code>, <code>version</code>, <code>author</code>, <code>description</code></td><td>Display information. Keep <code>version</code> a string such as <code>"1.0.0"</code>.</td></tr>
 <tr><td><code>entry</code></td><td>Relative path to the GDScript entry. The loader looks for <code>main.gd</code> when no entry is specified.</td></tr>
-<tr><td><code>mod_api</code>, <code>game_version</code></td><td>API level the mod targets and optional game version it was tested against. An API level newer than the loader is refused.</td></tr>
+<tr><td><code>mod_api</code>, <code>game_version</code></td><td>API level the mod targets and optional minimum game version. The loader refuses mods that require a newer API or game version.</td></tr>
 <tr><td><code>kind</code></td><td><code>client</code> or <code>gameplay</code>. The loader can classify script patches, code replacements, or networking code as gameplay.</td></tr>
 <tr><td><code>dependencies</code>, <code>requires_features</code></td><td>Arrays of mod IDs and API feature names respectively.</td></tr>
 <tr><td><code>patches</code></td><td>Array of patch records or path to a separate JSON file.</td></tr>

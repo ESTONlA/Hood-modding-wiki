@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give items and handle full inventories | HOOD Modding Wiki</title>
+  <meta name="description" content="Design a host-side reward that uses the actual amount received.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="item-reward-walkthrough" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Give items and handle full inventories</h1>
+<p class="lead">Design a host-side reward that uses the actual amount received.</p>
+<h2 id="receive">Decide what a partial reward means</h2>
+<p><code>hood.items.give(id, count, player)</code> returns how many items did not fit. If a player asks for five and the method returns two, the accepted amount is three. For a quest reward, decide whether to retain the remaining two or drop them through an explicit host-controlled action.</p>
+<h2 id="small-example">Record the accepted amount</h2>
+<pre data-language="gdscript"><code>func grant_reward(hood, mod_id: String, player: Node, count: int) -&gt; int:
+    if not hood.net.is_host() or not is_instance_valid(player) or count &lt;= 0:
+        return 0
+    var remainder: int = hood.items.give(&amp;&quot;my_first_mod_cola&quot;, count, player)
+    var granted := count - remainder
+    hood.log_info(&quot;Reward accepted: %d of %d&quot; % [granted, count], mod_id)
+    return granted</code></pre>
+<p>This fragment expects the cola example to be installed and enabled. A caller must confirm that the player is entitled to the reward before calling this method. If rewards can be requested repeatedly, persist or track the amount already granted by the authorized reward ID.</p>
+<h2 id="test">Check exact edge cases</h2>
+<ul><li>Start with enough inventory space and verify that the full grant reaches the intended player.</li><li>Leave one slot or partial stack and verify the remainder stays available.</li><li>Try zero capacity and verify no reward is recorded as collected.</li><li>Send the same accepted claim twice from a client and confirm it is not duplicated.</li><li>Reload a partially claimed reward and verify only the remainder is still available.</li></ul>
+<p>See <a href="api-contracts.html#registration">return-value notes</a> and <a href="network-design.html">host-owned state design</a>.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

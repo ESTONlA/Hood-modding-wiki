@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shops and economy | HOOD Modding Wiki</title>
+  <meta name="description" content="Find where stock, prices, banking, and business upgrades are decided.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="shops-and-economy" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Shops and economy</h1>
+<p class="lead">Find where stock, prices, banking, and business upgrades are decided.</p>
+<h2 id="store-layers">Separate the stock list from the price</h2>
+<p>A registered item can exist before any particular shop offers it. Some catalogs select items by category, while others use explicit stock lists. Check whether the display, availability rule, and purchase handler use the same path. For example, SirWise's <a href="sirwise-tutorial.html#patches">hardware shop patch</a> adds a specific item ID to an existing list.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Start here</th><th scope="col">Verify</th></tr></thead><tbody><tr><td>Item base prices</td><td><a href="game-catalogs.html?table=items">Item catalog</a></td><td>Buy price field, sell field, and actual displayed price</td></tr><tr><td>Player-owned businesses</td><td><a href="pck-reference.html?q=scripts%2Fstores%2Fstore_catalog.gd">StoreCatalog</a></td><td>Product type, stock units, upgrades, and transaction amount</td></tr><tr><td>ATM interactions</td><td><a href="pck-reference.html?q=scripts%2Fprops%2Fatm.gd">ATM script</a></td><td>Weekly limit, remaining amount, UI, and host-side check</td></tr><tr><td>Printer variants</td><td><a href="pck-reference.html?q=scripts%2Fprops%2Fmoney_printer_catalog.gd">MoneyPrinterCatalog</a></td><td>Size, rack compatibility, power, and output</td></tr><tr><td>Recycling</td><td><a href="pck-reference.html?q=scripts%2Fprops%2Frecycler_catalog.gd">RecyclerCatalog</a></td><td>Accepted item, yield, and inventory delta</td></tr></tbody></table></div>
+<h2 id="authority">Apply changes where money moves</h2>
+<p>For a shared purchase, the host should confirm the item, price, player inventory, and available balance before the state changes. Verify insufficient funds, a full inventory, repeated requests, and a disconnect after confirmation. A change to a label alone can leave a separate transaction rule active.</p>
+<!-- detailed-notes:start -->
+<h2 id="case-studies">Follow complete transactions</h2>
+<ul><li><a href="banking-and-atms.html">Banking and ATM changes</a> traces host deposit and withdrawal checks, weekly allowance, and inventory capacity.</li><li><a href="businesses-and-laundering.html">Business upgrades and laundering</a> gives the native 0.14.38 batch limits and test cases for new tiers and queues.</li><li><a href="printers-and-recycling.html">Printers, racks, and recycling</a> shows how inventory definitions connect to placed machines and output rules.</li></ul>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

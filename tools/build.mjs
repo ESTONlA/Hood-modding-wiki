@@ -13,9 +13,60 @@ for(const row of navigation){
  if(listed.has(row[0]))throw Error(`Duplicate navigation entry: ${row[0]}`);
  listed.add(row[0]);
 }
+for (const [group, subdivisions] of Object.entries(context.window.WIKI_SUBGROUPS || {})) {
+ const expected = navigation.filter(row => row[2]===group).map(row => row[0]).sort();
+ const members = subdivisions.flatMap(([label, ids]) => {
+  if (!label || !Array.isArray(ids) || !ids.length) throw Error(`Invalid subgroup: ${group}`);
+  return ids;
+ }).sort();
+ if (!expected.length || expected.join(',')!==members.join(',')) {
+  throw Error(`Subgroups must list each guide once: ${group}`);
+ }
+}
 const pages=await readdir(path.join(root,'docs'));
 const entries=[];
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&rsquo;/g,"'").replace(/&middot;/g,' ').replace(/&rarr;/g,' ').replace(/&amp;/g,'&');
+const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+runInNewContext(await readFile(path.join(root,'assets/data/pck-index.js'),'utf8'),context);
+const pack=context.window.HOOD_PACK;
+if (!pack?.files?.length || new Set(pack.files.map(row=>row.path)).size!==pack.files.length ||
+    Object.values(pack.counts).reduce((total,count)=>total+count,0)!==pack.files.length) {
+ throw Error('Invalid pack directory index');
+}
+runInNewContext(await readFile(path.join(root,'assets/data/game-catalogs.js'),'utf8'),context);
+const catalogs=context.window.HOOD_CATALOGS;
+const catalogKeys=['items','recipes','vehicles','jobs','quests'];
+if (catalogs?.version!==pack.gameVersion || catalogKeys.some(key=>{
+ const rows=catalogs?.[key];
+ return !Array.isArray(rows)||!rows.length||rows.some(row=>typeof row.id!=='string'||!row.id)||
+   new Set(rows.map(row=>row.id)).size!==rows.length;
+})) throw Error('Invalid or mismatched game data catalogs');
+const api=pack.files.filter(row=>row.path==='scripts/modding/hood_api.gd'||row.path.startsWith('scripts/modding/api/'));
+const signatures=api.map(row=>{
+ const id=path.basename(row.path,'.gd');
+ const methods=(row.symbols||[]).filter(([kind,name,,signature])=>kind==='func'&&!name.startsWith('_')&&signature);
+ return methods.length
+  ? `<h3 id="api-${id}">${id}</h3>\n<p><code>res://${escape(row.path)}</code></p>\n<ul>\n${methods.map(([, ,line,signature])=>`<li><code>${escape(signature)}</code> (line ${line})</li>`).join('\n')}\n</ul>`
+  : '';
+}).filter(Boolean).join('\n');
+const apiFile=path.join(root,'docs/api-overview.html');
+const previousApi=await readFile(apiFile,'utf8');
+const apiMarker=/<!-- signatures:start -->[\s\S]*?<!-- signatures:end -->/;
+if (!apiMarker.test(previousApi)||!signatures) throw Error('Missing API signatures');
+const renderedApi=previousApi.replace(apiMarker,()=>`<!-- signatures:start -->\n${signatures}\n<!-- signatures:end -->`);
+if (renderedApi!==previousApi) await writeFile(apiFile,renderedApi);
+const exportedSchemas=pack.files.filter(row=>row.exports?.length);
+const schema=exportedSchemas.map(row=>{
+ const name=path.basename(row.path,'.gd');
+ const fields=row.exports.map(field=>`<tr><td><code>${escape(field.name)}</code></td><td>${escape(field.group)}</td><td><code>${escape(field.type)}</code></td><td>${escape(field.default || '—')}</td><td>${escape(field.range || '—')}</td><td>${field.line}</td></tr>`).join('\n');
+ return `<h3 id="${name}">${name}</h3>\n<p><code>res://${escape(row.path)}</code> · ${row.exports.length} exported fields</p>\n<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>\n${fields}\n</tbody></table></div>`;
+}).join('\n');
+const schemaFile=path.join(root,'docs/resource-fields.html');
+const previousSchema=await readFile(schemaFile,'utf8');
+const schemaMarker=/<!-- schema:start -->[\s\S]*?<!-- schema:end -->/;
+if (!schemaMarker.test(previousSchema)||exportedSchemas.length!==3) throw Error('Missing resource field declarations');
+const renderedSchema=previousSchema.replace(schemaMarker,()=>`<!-- schema:start -->\n${schema}\n<!-- schema:end -->`);
+if (renderedSchema!==previousSchema) await writeFile(schemaFile,renderedSchema);
 for(const name of pages.filter(f=>f.endsWith('.html'))){
  const filename=path.join(root,'docs',name);
  const html=await readFile(filename,'utf8');
@@ -31,7 +82,8 @@ for(const name of pages.filter(f=>f.endsWith('.html'))){
  if(new Set(ids).size!==ids.length)throw Error(`Duplicate anchor: ${name}`);
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const href=decode(match[1]);if(/^(https?:|mailto:)/.test(href))continue;
-  const [target,anchor]=href.split('#');
+  const [destination,anchor]=href.split('#');
+  const target=destination.split('?')[0];
   const targetFile=path.resolve(path.dirname(filename),target||name);
   if(!targetFile.startsWith(root+path.sep))throw Error(`Escaping link: ${href}`);
   if(!(await stat(targetFile).catch(()=>null)))throw Error(`Missing link ${name}: ${href}`);
@@ -51,3 +103,6 @@ await writeFile(path.join(root,'assets/js/search-index.js'),`// Generated from d
 const dist=path.join(root,'dist');await mkdir(dist,{recursive:true});
 for(const item of ['index.html','.nojekyll','docs','assets'])await cp(path.join(root,item),path.join(dist,item),{recursive:true});
 console.log(`Validated ${entries.length} HTML pages, local links and section anchors. Built dist/.`);
+console.log(`Validated ${pack.files.length} pack entries and rendered API signatures.`);
+console.log(`Rendered ${exportedSchemas.reduce((count,row)=>count+row.exports.length,0)} exported resource fields.`);
+console.log(`Validated game catalogs: ${catalogKeys.map(key=>`${catalogs[key].length} ${key}`).join(', ')}.`);

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPCs and navigation | HOOD Modding Wiki</title>
+  <meta name="description" content="Identify the part of an NPC?s behavior to change and verify how it interacts with the city.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="npcs-and-navigation" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>NPCs and navigation</h1>
+<p class="lead">Identify the part of an NPC?s behavior to change and verify how it interacts with the city.</p>
+<h2 id="behavior">Find the owner of the behavior</h2>
+<p>Start by separating an NPC definition from the actor's current state and its navigation path. An issue like walking through a curb can come from route generation, geometry, or a stale navigation region. A conversation that closes incorrectly can involve interface state even when the NPC's behavior is correct.</p>
+<h2 id="debug">Use repeatable scenes</h2>
+<ol><li>Reproduce with one NPC in a known location and compare the base game.</li><li>Check the spawn, initial destination, and approach to the target.</li><li>Test if a door, parked vehicle, player, or another NPC blocks the path.</li><li>Leave the area and return. Verify that NPC jobs or posts do not duplicate.</li></ol>
+<h2 id="traffic-interaction">Pedestrians and vehicles</h2>
+<p>Test city crossings during calm traffic and traffic congestion. Road edits can change the walkable surface and traffic paths independently. If public navigation helpers don?t expose the behavior, inspect the base rules before choosing a narrow script patch.</p>
+<p><a href="pck-reference.html?q=scripts%2Fnpc%2Fnpc_nav.gd">NPC navigation</a> ? <a href="pck-reference.html?q=scripts%2Fnpc%2Fvendor_guard.gd">Vendor posts</a> ? <a href="pck-reference.html?q=scenes%2Fnpc">NPC scenes</a></p>
+<!-- detailed-notes:start -->
+<h2 id="inspect-nav-or-ai">Distinguish navigation loss from a failed task</h2>
+<p>Compare a target slightly off the curb with one well inside the walkway. If movement fails only near the edge, inspect support, path validation, and nav bake. If the NPC stays still with reachable targets, check role state, task assignment, and the condition required to resume movement.</p>
+<p>See <a href="npc-interactions.html">NPC interaction and vendor checks</a> for dialogue exit, return posts, and session reload.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

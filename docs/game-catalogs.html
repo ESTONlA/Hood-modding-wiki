@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game data catalogs | HOOD Modding Wiki</title>
+  <meta name="description" content="Search the IDs and values loaded by HOOD with mods disabled.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+<script src="../assets/data/game-catalogs.js" defer></script>
+<script src="../assets/js/game-catalogs.js" defer></script>
+</head>
+<body data-page="game-catalogs" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Game data catalogs</h1>
+<p class="lead">Search the IDs and values loaded by HOOD with mods disabled.</p>
+<h2 id="browse">Browse the catalogs</h2>
+<p>The snapshot covers 292 items, 46 crafting recipes, six dealer vehicles, eight job templates, and 13 quests from HOOD 0.14.38. Search for <code>soda_can</code>, <code>crafting_table</code>, or <code>sedan</code>. Select a column heading to sort it.</p>
+<div class="reference-controls">
+<label>Search<input type="search" id="catalog-query" placeholder="ID, name, or ingredient"></label>
+<label>Catalog<select id="catalog-collection"><option value="items">Items</option><option value="recipes">Recipes</option><option value="vehicles">Dealer vehicles</option><option value="jobs">Job templates</option><option value="quests">Quests</option></select></label>
+<label><span id="catalog-category-label">Category</span><select id="catalog-category"><option value="">All</option></select></label>
+</div>
+<div class="reference-pagination"><button id="catalog-back" type="button">Previous</button><button id="catalog-forward" type="button">Next</button><span id="catalog-status" role="status"></span></div>
+<div class="reference-results" id="catalog-results"></div>
+<h2 id="meaning">Read the values in context</h2>
+<ul><li><strong>Items:</strong> Buy and sell fields are base values. Check shop stock and transaction logic for actual availability and price.</li><li><strong>Recipes:</strong> Ingredients combine both standard slots and any additional inputs. Station and tier control what appears.</li><li><strong>Dealer vehicles:</strong> These entries are vehicles offered by the dealer. Browse the pack for other scenes.</li><li><strong>Jobs and quests:</strong> Rows are built-in catalog definitions. Base pay is a template field, and objective count is the number of declared steps.</li></ul>
+<h2 id="provenance">Snapshot and related references</h2>
+<p>Exported from <code>ItemDB</code>, <code>CarDealerCatalog</code>, <code>JobsCatalog</code>, and <code>QuestCatalog</code> in a headless, mod-free run. See the <a href="source-atlas.html">source atlas</a> for code and the <a href="pck-reference.html">PCK browser</a> for every packed file.</p>
+<noscript><p>Enable JavaScript to filter the tables, or open the <a href="../assets/data/game-catalogs.js">generated data</a>.</p></noscript>
+<!-- detailed-notes:start -->
+<h2 id="trace-a-result">Use a result in your mod</h2>
+<ol><li>Copy the ID from the relevant stock catalog.</li><li>For items, recipes, and vehicles, open <strong>View path</strong> to inspect the logical resource or its remap in the PCK browser.</li><li>Open the matching <a href="source-atlas.html">source atlas</a> section to find the registry or action that consumes the definition.</li><li>Compare prices, slots, stack size, or tier with the original game before applying an override.</li></ol>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

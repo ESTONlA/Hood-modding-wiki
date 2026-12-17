@@ -17,10 +17,37 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const id = document.body.dataset.page;
   const page = pages.find(p => p[0] === id) || pages[0];
-  const nav = () => [...new Set(pages.map(p => p[2]))].map(group => `<details class="nav-group"${group === page[2] || group === 'Start here' ? ' open' : ''}><summary>${group}${icon('down')}</summary>${pages.filter(p => p[2] === group).map(p => `<a href="${p[0]}.html"${p[0] === id ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('')}</details>`).join('');
+  const sections = new Map();
+  for (const [slug, title, group] of pages) {
+    if (!sections.has(group)) sections.set(group, []);
+    sections.get(group).push([slug, title]);
+  }
+  function links(entries) {
+    return entries.map(([slug, title]) =>
+      `<a href="${slug}.html"${slug === id ? ' aria-current="page"' : ''}>${esc(title)}</a>`).join('');
+  }
+  function sectionLinks(group, entries) {
+    const subdivisions = window.WIKI_SUBGROUPS?.[group];
+    if (!subdivisions) return links(entries);
+    const byId = new Map(entries);
+    return subdivisions.map(([heading, ids]) => `<div class="nav-subgroup">
+      <p class="nav-subgroup-title">${esc(heading)}</p>
+      ${links(ids.map(slug => [slug, byId.get(slug)]))}
+    </div>`).join('');
+  }
+  const quickLinks = `<nav class="quick-links" aria-label="Quick links">
+    <a href="first-mod.html">${icon('book')} First mod</a>
+    <a href="pck-reference.html">${icon('search')} Browse game files</a>
+  </nav>`;
+  const nav = () => `${quickLinks}<div class="nav-filter">
+    <input class="sidebar-filter" type="search" aria-label="Filter guide titles" placeholder="Find a guide">
+  </div><nav class="nav-sections" aria-label="Guide categories">${[...sections].map(([group, entries]) =>
+    `<details class="nav-group"${group === page[2] || group === 'Start here' ? ' open' : ''}>
+      <summary><span>${esc(group)}</span>${icon('down')}</summary><div class="nav-items">${sectionLinks(group, entries)}</div>
+    </details>`).join('')}</nav><p class="nav-empty" role="status" hidden>No matching guides.</p>`;
   const footer = '<div class="sidebar-footer">HOOD modding documentation<br><a href="tools.html">Sources and maintenance</a></div>';
   document.getElementById('site-header').innerHTML = `<header class="site-header"><button class="icon-button menu-toggle" aria-label="Open navigation">${icon('menu')}</button><a class="brand" href="introduction.html"><span class="brand-mark">${icon('book')}</span>HOOD Modding Wiki</a><nav class="top-nav" aria-label="Main"><a class="active" href="introduction.html">Documentation</a><a href="tools.html">Resources</a></nav><div class="header-tools"><button class="search-trigger" aria-label="Search documentation">${icon('search')}<span>Search documentation</span><kbd>Ctrl K</kbd></button><button class="icon-button theme-toggle" aria-label="Switch color theme"></button><a class="external-header" href="https://store.steampowered.com/app/5165390/" target="_blank" rel="noreferrer">Steam ${icon('external')}</a></div></header>`;
-  document.getElementById('sidebar').innerHTML = `<aside class="sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Documentation</p><input class="sidebar-filter" type="search" aria-label="Filter navigation" placeholder="Filter pages…">${nav()}<p class="nav-empty" hidden>No matching pages.</p>${footer}</aside>`;
+  document.getElementById('sidebar').innerHTML = `<aside class="sidebar" aria-label="Documentation navigation">${nav()}${footer}</aside>`;
   document.getElementById('breadcrumb').innerHTML = `<a href="introduction.html">Docs</a>${icon('right')}<span>${esc(page[2])}</span>${icon('right')}<span>${esc(page[1])}</span>`;
   const article = document.querySelector('article');
   const h1 = article.querySelector('h1');
@@ -74,16 +101,35 @@
   mobileMenu.querySelector('button').addEventListener('click',() => mobileMenu.close());
   mobileMenu.addEventListener('click',e => { if(e.target === mobileMenu && e.clientX > mobileMenu.getBoundingClientRect().right) mobileMenu.close(); });
   window.addEventListener('resize',() => { if(innerWidth > 760 && mobileMenu.open) mobileMenu.close(); });
-  const filter = document.querySelector('.sidebar-filter');
-  filter.addEventListener('input',() => {
-    let matches = 0;
-    document.querySelectorAll('.sidebar .nav-group').forEach(group => {
-      let groupMatches = 0;
-      group.querySelectorAll('a').forEach(a => { a.hidden = !a.textContent.toLowerCase().includes(filter.value.toLowerCase()); if(!a.hidden) groupMatches++; });
-      group.hidden = !groupMatches; if(filter.value) group.open = true; matches += groupMatches;
+  for (const menu of [document.querySelector('.sidebar'), mobileMenu]) {
+    const filter = menu.querySelector('.sidebar-filter');
+    let openBeforeFilter = null;
+    filter.addEventListener('input', () => {
+      const words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const groups = [...menu.querySelectorAll('.nav-group')];
+      if (words.length && !openBeforeFilter) openBeforeFilter = groups.map(group => group.open);
+      let matches = 0;
+      groups.forEach((group, index) => {
+        const category = group.querySelector('summary').textContent.toLowerCase();
+        let visible = 0;
+        group.querySelectorAll('.nav-items a').forEach(link => {
+          const heading = link.closest('.nav-subgroup')?.querySelector('.nav-subgroup-title')?.textContent || '';
+          const label = link.textContent.toLowerCase() + ' ' + category + ' ' + heading.toLowerCase();
+          link.hidden = !words.every(word => label.includes(word));
+          if (!link.hidden) visible++;
+        });
+        for (const subsection of group.querySelectorAll('.nav-subgroup')) {
+          subsection.hidden = !subsection.querySelector('a:not([hidden])');
+        }
+        group.hidden = visible === 0;
+        if (words.length) group.open = visible > 0;
+        else if (openBeforeFilter) group.open = openBeforeFilter[index];
+        matches += visible;
+      });
+      if (!words.length) openBeforeFilter = null;
+      menu.querySelector('.nav-empty').hidden = matches > 0;
     });
-    document.querySelector('.nav-empty').hidden = matches > 0;
-  });
+  }
   const search = document.createElement('dialog'); search.className = 'search-dialog'; search.setAttribute('aria-label','Search documentation');
   search.innerHTML = `<div class="search-head">${icon('search')}<input type="search" placeholder="Search the documentation…" aria-label="Search all pages" autocomplete="off"><button class="icon-button" aria-label="Close search">${icon('close')}</button></div><div class="search-results" role="listbox" aria-label="Search results"></div><p class="search-caption">↑ ↓ to navigate · Enter to open · Esc to close</p>`;
   document.body.append(search);

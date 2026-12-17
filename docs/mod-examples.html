@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloadable mod examples | HOOD Modding Wiki</title>
+  <meta name="description" content="Native modding documentation for HOOD.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="mod-examples" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Downloadable mod examples</h1>
+<p class="lead">Eight small mods you can open, copy, and test separately. The examples target HOOD 0.14.38.</p>
+<p><a href="../assets/downloads/hood-mod-examples.zip">Download all example projects</a>. Extract the archive and place individual project folders inside your local <code>mods</code> folder. The recipe and phone examples depend on My First Mod.</p>
+<p>The cola, recipe, car, quest, phone, and map examples are based on SirWise's tutorial, published here with permission.</p>
+<h2 id="my_first_mod">My First Mod</h2>
+<p>My very first HOOD mod.</p>
+<ul><li><a href="../assets/examples/my_first_mod/mod.json">mod.json</a></li><li><a href="../assets/examples/my_first_mod/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.player_ready.connect(func(_player: Node) -&gt; void:
+        hood.ui.toast(&quot;My First Mod is running!&quot;, 1))
+    hood.items.derive(&amp;&quot;soda_can&quot;, &amp;&quot;my_first_mod_cola&quot;, {
+        &quot;display_name&quot;: &quot;Brookhatten Cola&quot;,
+        &quot;description&quot;: &quot;Tastes like the river.&quot;,
+        &quot;buy_price&quot;: 15,
+        &quot;hunger_restore&quot;: &quot;*3&quot;,
+        &quot;health_restore&quot;: 40.0,
+    }, mod[&quot;id&quot;])</code></pre>
+<h2 id="example_cola_recipe">Cola Recipe</h2>
+<p>Craft two colas from water and a candy bar.</p>
+<ul><li><a href="../assets/examples/example_cola_recipe/mod.json">mod.json</a></li><li><a href="../assets/examples/example_cola_recipe/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    var recipe := RecipeData.new()
+    recipe.id = &amp;&quot;example_cola_recipe&quot;
+    recipe.display_name = &quot;Brookhatten Cola&quot;
+    recipe.input_a_id = &amp;&quot;water_bottle&quot;
+    recipe.input_a_count = 1
+    recipe.input_b_id = &amp;&quot;snack_candy_bar&quot;
+    recipe.input_b_count = 1
+    recipe.output_id = &amp;&quot;my_first_mod_cola&quot;
+    recipe.output_count = 2
+    hood.items.add_recipe(recipe, mod[&quot;id&quot;])</code></pre>
+<h2 id="example_street_rocket">Street Rocket</h2>
+<p>Adds a sedan variant to the vehicle dealer.</p>
+<ul><li><a href="../assets/examples/example_street_rocket/mod.json">mod.json</a></li><li><a href="../assets/examples/example_street_rocket/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    var scene: String = hood.vehicles.derive(&quot;example_street_rocket&quot;, &quot;res://scenes/vehicles/sedan.tscn&quot;, {
+        &quot;display_name&quot;: &quot;Street Rocket&quot;,
+        &quot;max_speed&quot;: &quot;*1.6&quot;,
+        &quot;engine_power&quot;: &quot;*2&quot;,
+    }, mod[&quot;id&quot;])
+    if scene.is_empty():
+        hood.log_error(&quot;Could not derive the Street Rocket.&quot;, mod[&quot;id&quot;])
+        return
+    hood.vehicles.add_to_dealer({
+        &quot;id&quot;: &amp;&quot;example_street_rocket&quot;,
+        &quot;scene&quot;: scene,
+        &quot;name&quot;: &quot;Street Rocket&quot;,
+        &quot;price&quot;: 15000,
+        &quot;glyph&quot;: &amp;&quot;car&quot;,
+        &quot;blurb&quot;: &quot;A sedan with a bad attitude.&quot;,
+    }, mod[&quot;id&quot;])</code></pre>
+<h2 id="example_cola_phone">Cola Phone App</h2>
+<p>Adds a phone page and a two-step quest. Enable My First Mod first.</p>
+<ul><li><a href="../assets/examples/example_cola_phone/mod.json">mod.json</a></li><li><a href="../assets/examples/example_cola_phone/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.phone.add_app({
+        &quot;id&quot;: &quot;example_cola_phone&quot;,
+        &quot;label&quot;: &quot;Cola&quot;,
+        &quot;glyph&quot;: &amp;&quot;cash&quot;,
+        &quot;build&quot;: func(page: VBoxContainer, ui) -&gt; void:
+            page.add_child(ui.title(&quot;COLA CO&quot;))
+            page.add_child(ui.button(&quot;What is this?&quot;, func() -&gt; void:
+                hood.ui.toast(&quot;Look for Brookhatten Cola in food shops.&quot;, 0)))
+            page.add_child(ui.back_hint()),
+    }, mod[&quot;id&quot;])
+    hood.quests.add({
+        &quot;id&quot;: &quot;example_cola_quest&quot;,
+        &quot;title&quot;: &quot;Stay Hydrated&quot;,
+        &quot;respect&quot;: 10,
+        &quot;objectives&quot;: [
+            {&quot;id&quot;: &quot;example_cola_carry&quot;, &quot;text&quot;: &quot;Carry 3 Brookhatten Colas&quot;,
+                &quot;when&quot;: {&quot;kind&quot;: &quot;has_item&quot;, &quot;item&quot;: &quot;my_first_mod_cola&quot;, &quot;count&quot;: 3}},
+            {&quot;id&quot;: &quot;example_cola_bank&quot;, &quot;text&quot;: &quot;Have $500 in the bank&quot;,
+                &quot;show_if&quot;: [&quot;example_cola_carry&quot;],
+                &quot;when&quot;: {&quot;kind&quot;: &quot;bank_at_least&quot;, &quot;amount&quot;: 500}},
+        ],
+    }, mod[&quot;id&quot;])</code></pre>
+<h2 id="example_world_block">Map Block and Coordinates</h2>
+<p>Adds an orange platform. Press F6 to print your coordinates.</p>
+<ul><li><a href="../assets/examples/example_world_block/mod.json">mod.json</a></li><li><a href="../assets/examples/example_world_block/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+var _hood
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    _hood = hood
+    hood.world.add_block(Vector3(6, 0.4, 6), Transform3D(Basis(), Vector3(12, 0.2, 58)),
+        Color.ORANGE, mod[&quot;id&quot;])
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    var key := event as InputEventKey
+    if key == null or not key.pressed or key.echo or key.keycode != KEY_F6:
+        return
+    if UIManager.gameplay_has_focus():
+        print(&quot;World position: &quot;, _hood.world.player_position())</code></pre>
+<h2 id="example_mod_settings">Mod Settings</h2>
+<p>Adds a local setting and stores it in user://.</p>
+<ul><li><a href="../assets/examples/example_mod_settings/mod.json">mod.json</a></li><li><a href="../assets/examples/example_mod_settings/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+const SETTINGS_PATH := &quot;user://example_mod_settings.cfg&quot;
+var show_message := true
+
+
+func _mod_init(hood, _mod: Dictionary) -&gt; void:
+    var saved := ConfigFile.new()
+    if saved.load(SETTINGS_PATH) == OK:
+        show_message = bool(saved.get_value(&quot;display&quot;, &quot;show_message&quot;, true))
+    hood.player_ready.connect(func(_player: Node) -&gt; void:
+        if show_message:
+            hood.ui.toast(&quot;Settings example is enabled.&quot;, 0))
+
+
+func _mod_settings(box, _hood) -&gt; void:
+    var toggle := CheckButton.new()
+    toggle.text = &quot;Show a message when the player loads&quot;
+    toggle.button_pressed = show_message
+    toggle.toggled.connect(func(enabled: bool) -&gt; void:
+        show_message = enabled
+        var saved := ConfigFile.new()
+        saved.set_value(&quot;display&quot;, &quot;show_message&quot;, enabled)
+        var error := saved.save(SETTINGS_PATH)
+        if error != OK:
+            push_warning(&quot;Could not save mod settings: %s&quot; % error))
+    box.add_child(toggle)</code></pre>
+<h2 id="example_script_patch">Script Patch Example</h2>
+<p>Adds an unused helper to show where a script patch goes.</p>
+<ul><li><a href="../assets/examples/example_script_patch/mod.json">mod.json</a></li><li><a href="../assets/examples/example_script_patch/main.gd">main.gd</a></li><li><a href="../assets/examples/example_script_patch/patches.json">patches.json</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.log_info(&quot;Patch example started. Check the loader&#x27;s applied patch summary.&quot;, mod[&quot;id&quot;])</code></pre>
+<h2 id="example_host_ping">Host Message Example</h2>
+<p>Press F7 in a co-op session to send a request to the host without changing game state.</p>
+<ul><li><a href="../assets/examples/example_host_ping/mod.json">mod.json</a></li><li><a href="../assets/examples/example_host_ping/main.gd">main.gd</a></li></ul><pre data-language="gdscript"><code>extends Node
+
+const MOD_ID := &quot;example_host_ping&quot;
+var _hood
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    _hood = hood
+    hood.net.on(MOD_ID, &quot;ping&quot;, func(peer: int, data: Variant) -&gt; void:
+        if not hood.net.is_host() or not data is String or data != &quot;hello&quot;:
+            return
+        hood.log_info(&quot;Ping from peer %s&quot; % peer, mod[&quot;id&quot;]))
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    var key := event as InputEventKey
+    if key != null and key.pressed and not key.echo and key.keycode == KEY_F7:
+        if UIManager.gameplay_has_focus() and _hood.net.is_online():
+            _hood.net.send_to_host(MOD_ID, &quot;ping&quot;, &quot;hello&quot;)</code></pre><h2 id="test-them">Test them</h2><p>Check startup in <code>mods_log.txt</code>, then load a new test save. Verify the gameplay effect where it appears, such as the food shop, garage dealer, or phone. For Host Message Example, check the host log after pressing F7 from a connected client.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

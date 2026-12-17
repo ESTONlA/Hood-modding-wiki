@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exported resource and vehicle fields | HOOD Modding Wiki</title>
+  <meta name="description" content="Look up declared fields on ItemData, RecipeData, and the base Vehicle script.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="resource-fields" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Exported resource and vehicle fields</h1>
+<p class="lead">Look up declared fields on ItemData, RecipeData, and the base Vehicle script.</p>
+<h2 id="read-fields">Read a declaration before changing it</h2>
+<p>A field name is useful in a <code>props</code> dictionary only if the underlying resource or script supports it. The generated tables list declarations from the installed pack, including exported groups, declared types, scalar defaults, and annotation arguments. Asset-specific values can differ from script defaults.</p>
+<p>The <strong>Line</strong> column refers to the original GDScript. An export annotation can guide the inspector, but a separate game rule may clamp the value again or depend on other fields. Use <a href="game-catalogs.html">the live stock catalogs</a> when comparing actual base items and recipes.</p>
+<h2 id="schemas">Declared fields by script</h2>
+<!-- schema:start -->
+<h3 id="item_data">item_data</h3>
+<p><code>res://scripts/core/item_data.gd</code> · 81 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>Identity</td><td><code>StringName</code></td><td>—</td><td>—</td><td>32</td></tr>
+<tr><td><code>display_name</code></td><td>Identity</td><td><code>String</code></td><td>—</td><td>—</td><td>33</td></tr>
+<tr><td><code>description</code></td><td>Identity</td><td><code>String</code></td><td>—</td><td>—</td><td>34</td></tr>
+<tr><td><code>category</code></td><td>Identity</td><td><code>Category</code></td><td>—</td><td>—</td><td>35</td></tr>
+<tr><td><code>max_stack</code></td><td>Stacking &amp; Economy</td><td><code>int</code></td><td>20</td><td>1, 10000</td><td>38</td></tr>
+<tr><td><code>sell_value</code></td><td>Stacking &amp; Economy</td><td><code>int</code></td><td>1</td><td>—</td><td>40</td></tr>
+<tr><td><code>buy_price</code></td><td>Stacking &amp; Economy</td><td><code>int</code></td><td>0</td><td>—</td><td>43</td></tr>
+<tr><td><code>unlock_tier</code></td><td>Stacking &amp; Economy</td><td><code>int</code></td><td>0</td><td>0, 10</td><td>45</td></tr>
+<tr><td><code>illegal</code></td><td>Stacking &amp; Economy</td><td><code>bool</code></td><td>false</td><td>—</td><td>47</td></tr>
+<tr><td><code>carry_only</code></td><td>Stacking &amp; Economy</td><td><code>bool</code></td><td>false</td><td>—</td><td>50</td></tr>
+<tr><td><code>bulky</code></td><td>Stacking &amp; Economy</td><td><code>bool</code></td><td>false</td><td>—</td><td>54</td></tr>
+<tr><td><code>boxed</code></td><td>Stacking &amp; Economy</td><td><code>bool</code></td><td>false</td><td>—</td><td>61</td></tr>
+<tr><td><code>icon</code></td><td>Visuals - optional overrides</td><td><code>Texture2D</code></td><td>—</td><td>—</td><td>66</td></tr>
+<tr><td><code>world_scene</code></td><td>Visuals - optional overrides</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>68</td></tr>
+<tr><td><code>hand_scene</code></td><td>Visuals - optional overrides</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>70</td></tr>
+<tr><td><code>hand_scale</code></td><td>Visuals - optional overrides</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>72</td></tr>
+<tr><td><code>hand_offset</code></td><td>Visuals - optional overrides</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>74</td></tr>
+<tr><td><code>tp_hold_offset</code></td><td>Visuals - optional overrides</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>78</td></tr>
+<tr><td><code>tp_hold_rotation</code></td><td>Visuals - optional overrides</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>82</td></tr>
+<tr><td><code>tp_hold_scale</code></td><td>Visuals - optional overrides</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>85</td></tr>
+<tr><td><code>tint</code></td><td>Visuals - placeholder generation</td><td><code>Color</code></td><td>—</td><td>—</td><td>88</td></tr>
+<tr><td><code>icon_shape</code></td><td>Visuals - placeholder generation</td><td><code>IconShape</code></td><td>—</td><td>—</td><td>89</td></tr>
+<tr><td><code>mesh_kind</code></td><td>Visuals - placeholder generation</td><td><code>MeshKind</code></td><td>—</td><td>—</td><td>90</td></tr>
+<tr><td><code>mesh_size</code></td><td>Visuals - placeholder generation</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>91</td></tr>
+<tr><td><code>use_action</code></td><td>Usage</td><td><code>UseAction</code></td><td>—</td><td>—</td><td>94</td></tr>
+<tr><td><code>hunger_restore</code></td><td>Usage</td><td><code>float</code></td><td>0.0</td><td>—</td><td>96</td></tr>
+<tr><td><code>health_restore</code></td><td>Usage</td><td><code>float</code></td><td>0.0</td><td>—</td><td>100</td></tr>
+<tr><td><code>drink</code></td><td>Usage</td><td><code>bool</code></td><td>false</td><td>—</td><td>102</td></tr>
+<tr><td><code>money_on_use</code></td><td>Usage</td><td><code>int</code></td><td>0</td><td>—</td><td>103</td></tr>
+<tr><td><code>board</code></td><td>Usage</td><td><code>SkateBoardStats</code></td><td>—</td><td>—</td><td>106</td></tr>
+<tr><td><code>cook_into</code></td><td>Cooking</td><td><code>StringName</code></td><td>—</td><td>—</td><td>111</td></tr>
+<tr><td><code>cook_seconds</code></td><td>Cooking</td><td><code>float</code></td><td>20.0</td><td>1.0, 600.0, 0.5</td><td>112</td></tr>
+<tr><td><code>cook_shade</code></td><td>Cooking</td><td><code>float</code></td><td>0.0</td><td>0.0, 1.0, 0.01</td><td>114</td></tr>
+<tr><td><code>makes_sick</code></td><td>Cooking</td><td><code>bool</code></td><td>false</td><td>—</td><td>117</td></tr>
+<tr><td><code>microwave_into</code></td><td>Cooking</td><td><code>StringName</code></td><td>—</td><td>—</td><td>119</td></tr>
+<tr><td><code>lockpick_tier</code></td><td>Lockpick</td><td><code>int</code></td><td>0</td><td>0, 3</td><td>123</td></tr>
+<tr><td><code>lockpick_car_hits</code></td><td>Lockpick</td><td><code>int</code></td><td>6</td><td>1, 16</td><td>124</td></tr>
+<tr><td><code>lockpick_atm_hits</code></td><td>Lockpick</td><td><code>int</code></td><td>6</td><td>1, 16</td><td>125</td></tr>
+<tr><td><code>lockpick_door_hits</code></td><td>Lockpick</td><td><code>int</code></td><td>6</td><td>1, 16</td><td>126</td></tr>
+<tr><td><code>is_drill</code></td><td>Lockpick</td><td><code>bool</code></td><td>false</td><td>—</td><td>129</td></tr>
+<tr><td><code>drill_jobs</code></td><td>Lockpick</td><td><code>int</code></td><td>2</td><td>1, 8</td><td>131</td></tr>
+<tr><td><code>weapon_kind</code></td><td>Weapon</td><td><code>WeaponKind</code></td><td>—</td><td>—</td><td>134</td></tr>
+<tr><td><code>damage</code></td><td>Weapon</td><td><code>float</code></td><td>0.0</td><td>0.0, 200.0, 0.5</td><td>135</td></tr>
+<tr><td><code>attack_range</code></td><td>Weapon</td><td><code>float</code></td><td>2.0</td><td>0.4, 80.0, 0.05</td><td>136</td></tr>
+<tr><td><code>attack_cooldown</code></td><td>Weapon</td><td><code>float</code></td><td>0.45</td><td>0.05, 4.0, 0.01</td><td>137</td></tr>
+<tr><td><code>knockback</code></td><td>Weapon</td><td><code>float</code></td><td>4.0</td><td>0.0, 40.0, 0.1</td><td>138</td></tr>
+<tr><td><code>dismember</code></td><td>Weapon</td><td><code>float</code></td><td>0.0</td><td>0.0, 1.0, 0.05</td><td>141</td></tr>
+<tr><td><code>dismember_range</code></td><td>Weapon</td><td><code>float</code></td><td>0.0</td><td>0.0, 80.0, 0.5</td><td>144</td></tr>
+<tr><td><code>ammo_item_id</code></td><td>Weapon</td><td><code>StringName</code></td><td>—</td><td>—</td><td>146</td></tr>
+<tr><td><code>ammo_per_shot</code></td><td>Weapon</td><td><code>int</code></td><td>1</td><td>0, 8</td><td>147</td></tr>
+<tr><td><code>magazine_size</code></td><td>Weapon</td><td><code>int</code></td><td>0</td><td>0, 40</td><td>149</td></tr>
+<tr><td><code>pellet_count</code></td><td>Weapon</td><td><code>int</code></td><td>1</td><td>1, 16</td><td>151</td></tr>
+<tr><td><code>spread_degrees</code></td><td>Weapon</td><td><code>float</code></td><td>0.0</td><td>0.0, 30.0, 0.01</td><td>155</td></tr>
+<tr><td><code>projectile_speed</code></td><td>Weapon</td><td><code>float</code></td><td>0.0</td><td>0.0, 120.0, 1.0</td><td>157</td></tr>
+<tr><td><code>automatic</code></td><td>Weapon</td><td><code>bool</code></td><td>false</td><td>—</td><td>159</td></tr>
+<tr><td><code>long_gun</code></td><td>Weapon</td><td><code>bool</code></td><td>false</td><td>—</td><td>161</td></tr>
+<tr><td><code>reload_sound</code></td><td>Weapon</td><td><code>StringName</code></td><td>—</td><td>—</td><td>164</td></tr>
+<tr><td><code>blast_radius</code></td><td>Explosive</td><td><code>float</code></td><td>0.0</td><td>0.0, 30.0, 0.1</td><td>168</td></tr>
+<tr><td><code>fuse_seconds</code></td><td>Explosive</td><td><code>float</code></td><td>3.0</td><td>0.2, 12.0, 0.1</td><td>170</td></tr>
+<tr><td><code>is_scrappable</code></td><td>Garbage Grinder</td><td><code>bool</code></td><td>false</td><td>—</td><td>174</td></tr>
+<tr><td><code>scrap_output_id</code></td><td>Garbage Grinder</td><td><code>StringName</code></td><td>—</td><td>—</td><td>176</td></tr>
+<tr><td><code>scrap_output_count</code></td><td>Garbage Grinder</td><td><code>int</code></td><td>1</td><td>1, 20</td><td>177</td></tr>
+<tr><td><code>armor_slot</code></td><td>Armor</td><td><code>ArmorSlot</code></td><td>—</td><td>—</td><td>181</td></tr>
+<tr><td><code>damage_reduction</code></td><td>Armor</td><td><code>float</code></td><td>0.0</td><td>0.0, 0.95, 0.01</td><td>183</td></tr>
+<tr><td><code>max_durability</code></td><td>Armor</td><td><code>float</code></td><td>0.0</td><td>0.0, 1000.0, 1.0</td><td>188</td></tr>
+<tr><td><code>armor_bone</code></td><td>Armor</td><td><code>StringName</code></td><td>—</td><td>—</td><td>190</td></tr>
+<tr><td><code>armor_scene</code></td><td>Armor</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>192</td></tr>
+<tr><td><code>placeable_scene</code></td><td>Placement</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>196</td></tr>
+<tr><td><code>placement_size</code></td><td>Placement</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>198</td></tr>
+<tr><td><code>placement_grid</code></td><td>Placement</td><td><code>float</code></td><td>0.25</td><td>—</td><td>202</td></tr>
+<tr><td><code>allow_walls</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>206</td></tr>
+<tr><td><code>wall_forward_z</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>208</td></tr>
+<tr><td><code>wall_only</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>210</td></tr>
+<tr><td><code>place_anywhere</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>212</td></tr>
+<tr><td><code>ground_only</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>215</td></tr>
+<tr><td><code>floor_cover</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>219</td></tr>
+<tr><td><code>stands_over</code></td><td>Placement</td><td><code>StringName</code></td><td>—</td><td>—</td><td>223</td></tr>
+<tr><td><code>sits_under</code></td><td>Placement</td><td><code>StringName</code></td><td>—</td><td>—</td><td>227</td></tr>
+<tr><td><code>rim_of</code></td><td>Placement</td><td><code>StringName</code></td><td>—</td><td>—</td><td>233</td></tr>
+<tr><td><code>held_while_placing</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>238</td></tr>
+<tr><td><code>quick_pickup</code></td><td>Placement</td><td><code>bool</code></td><td>false</td><td>—</td><td>243</td></tr>
+</tbody></table></div>
+<h3 id="recipe_data">recipe_data</h3>
+<p><code>res://scripts/core/recipe_data.gd</code> · 13 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>Identity</td><td><code>StringName</code></td><td>—</td><td>—</td><td>9</td></tr>
+<tr><td><code>display_name</code></td><td>Identity</td><td><code>String</code></td><td>—</td><td>—</td><td>10</td></tr>
+<tr><td><code>description</code></td><td>Identity</td><td><code>String</code></td><td>—</td><td>—</td><td>11</td></tr>
+<tr><td><code>input_a_id</code></td><td>Inputs</td><td><code>StringName</code></td><td>—</td><td>—</td><td>14</td></tr>
+<tr><td><code>input_a_count</code></td><td>Inputs</td><td><code>int</code></td><td>1</td><td>1, 99</td><td>15</td></tr>
+<tr><td><code>input_b_id</code></td><td>Inputs</td><td><code>StringName</code></td><td>—</td><td>—</td><td>16</td></tr>
+<tr><td><code>input_b_count</code></td><td>Inputs</td><td><code>int</code></td><td>1</td><td>1, 99</td><td>17</td></tr>
+<tr><td><code>extra_inputs</code></td><td>Inputs</td><td><code>Dictionary</code></td><td>—</td><td>—</td><td>19</td></tr>
+<tr><td><code>output_id</code></td><td>Output</td><td><code>StringName</code></td><td>—</td><td>—</td><td>22</td></tr>
+<tr><td><code>output_count</code></td><td>Output</td><td><code>int</code></td><td>1</td><td>1, 99</td><td>23</td></tr>
+<tr><td><code>unlock_tier</code></td><td>Gating</td><td><code>int</code></td><td>0</td><td>0, 10</td><td>27</td></tr>
+<tr><td><code>craft_time</code></td><td>Gating</td><td><code>float</code></td><td>1.2</td><td>—</td><td>29</td></tr>
+<tr><td><code>station</code></td><td>Gating</td><td><code>StringName</code></td><td>—</td><td>—</td><td>31</td></tr>
+</tbody></table></div>
+<h3 id="vehicle">vehicle</h3>
+<p><code>res://scripts/vehicles/vehicle.gd</code> · 51 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>model_scene</code></td><td>General</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>97</td></tr>
+<tr><td><code>display_name</code></td><td>General</td><td><code>String</code></td><td>—</td><td>—</td><td>98</td></tr>
+<tr><td><code>tutorial_van</code></td><td>General</td><td><code>bool</code></td><td>false</td><td>—</td><td>100</td></tr>
+<tr><td><code>paint_path</code></td><td>General</td><td><code>String</code></td><td>—</td><td>&quot;*.png&quot;</td><td>103</td></tr>
+<tr><td><code>max_speed</code></td><td>Motion</td><td><code>float</code></td><td>24.0</td><td>—</td><td>107</td></tr>
+<tr><td><code>reverse_speed</code></td><td>Motion</td><td><code>float</code></td><td>9.0</td><td>—</td><td>108</td></tr>
+<tr><td><code>engine_power</code></td><td>Motion</td><td><code>float</code></td><td>980.0</td><td>—</td><td>110</td></tr>
+<tr><td><code>reverse_power</code></td><td>Motion</td><td><code>float</code></td><td>360.0</td><td>—</td><td>111</td></tr>
+<tr><td><code>brake_force</code></td><td>Motion</td><td><code>float</code></td><td>18.0</td><td>—</td><td>112</td></tr>
+<tr><td><code>handbrake_force</code></td><td>Motion</td><td><code>float</code></td><td>26.0</td><td>—</td><td>113</td></tr>
+<tr><td><code>steer_degrees</code></td><td>Motion</td><td><code>float</code></td><td>28.0</td><td>—</td><td>114</td></tr>
+<tr><td><code>steer_speed</code></td><td>Motion</td><td><code>float</code></td><td>3.2</td><td>—</td><td>115</td></tr>
+<tr><td><code>player_steer_boost</code></td><td>Motion</td><td><code>float</code></td><td>1.2</td><td>1.0, 1.5, 0.01</td><td>120</td></tr>
+<tr><td><code>player_steer_rate</code></td><td>Motion</td><td><code>float</code></td><td>1.25</td><td>1.0, 2.0, 0.01</td><td>122</td></tr>
+<tr><td><code>wheel_grip</code></td><td>Motion</td><td><code>float</code></td><td>10.5</td><td>—</td><td>123</td></tr>
+<tr><td><code>all_wheel_drive</code></td><td>Motion</td><td><code>bool</code></td><td>false</td><td>—</td><td>124</td></tr>
+<tr><td><code>center_of_mass_at</code></td><td>Motion</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>130</td></tr>
+<tr><td><code>drift_min_speed</code></td><td>Drift</td><td><code>float</code></td><td>5.5</td><td>—</td><td>138</td></tr>
+<tr><td><code>drift_handbrake_grip</code></td><td>Drift</td><td><code>float</code></td><td>0.8</td><td>—</td><td>141</td></tr>
+<tr><td><code>drift_slow_grip</code></td><td>Drift</td><td><code>float</code></td><td>0.3</td><td>—</td><td>146</td></tr>
+<tr><td><code>drift_kick_yaw</code></td><td>Drift</td><td><code>float</code></td><td>1.7</td><td>—</td><td>153</td></tr>
+<tr><td><code>drift_hold_grip</code></td><td>Drift</td><td><code>float</code></td><td>1.0</td><td>—</td><td>155</td></tr>
+<tr><td><code>drift_power_grip</code></td><td>Drift</td><td><code>float</code></td><td>6.0</td><td>—</td><td>157</td></tr>
+<tr><td><code>drift_recover_seconds</code></td><td>Drift</td><td><code>float</code></td><td>0.45</td><td>—</td><td>159</td></tr>
+<tr><td><code>drift_front_brake</code></td><td>Drift</td><td><code>float</code></td><td>0.1</td><td>0.0, 1.0</td><td>161</td></tr>
+<tr><td><code>drift_steer_assist</code></td><td>Drift</td><td><code>float</code></td><td>0.35</td><td>0.0, 1.0</td><td>163</td></tr>
+<tr><td><code>drift_max_angle</code></td><td>Drift</td><td><code>float</code></td><td>55.0</td><td>—</td><td>165</td></tr>
+<tr><td><code>drift_max_yaw</code></td><td>Drift</td><td><code>float</code></td><td>2.6</td><td>—</td><td>167</td></tr>
+<tr><td><code>drift_looseness</code></td><td>Drift</td><td><code>float</code></td><td>-1.0</td><td>-1.0, 1.0</td><td>170</td></tr>
+<tr><td><code>door_open_degrees</code></td><td>Panels</td><td><code>float</code></td><td>60.0</td><td>—</td><td>173</td></tr>
+<tr><td><code>trunk_open_degrees</code></td><td>Panels</td><td><code>float</code></td><td>75.0</td><td>—</td><td>174</td></tr>
+<tr><td><code>panel_seconds</code></td><td>Panels</td><td><code>float</code></td><td>0.32</td><td>—</td><td>175</td></tr>
+<tr><td><code>chase_offset</code></td><td>Camera</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>179</td></tr>
+<tr><td><code>chase_look</code></td><td>Camera</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>182</td></tr>
+<tr><td><code>chase_pivot_at_center</code></td><td>Camera</td><td><code>bool</code></td><td>true</td><td>—</td><td>187</td></tr>
+<tr><td><code>chase_clip_radius</code></td><td>Camera</td><td><code>float</code></td><td>0.28</td><td>—</td><td>188</td></tr>
+<tr><td><code>chase_min_distance</code></td><td>Camera</td><td><code>float</code></td><td>1.2</td><td>—</td><td>189</td></tr>
+<tr><td><code>seat_offset</code></td><td>Seat</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>192</td></tr>
+<tr><td><code>cabin_size</code></td><td>Seat</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>193</td></tr>
+<tr><td><code>cabin_offset</code></td><td>Seat</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>194</td></tr>
+<tr><td><code>max_occupants</code></td><td>Seat</td><td><code>int</code></td><td>2</td><td>1, 4, 1</td><td>196</td></tr>
+<tr><td><code>hit_speed</code></td><td>Impact</td><td><code>float</code></td><td>2.0</td><td>—</td><td>199</td></tr>
+<tr><td><code>hit_ragdoll_seconds</code></td><td>Impact</td><td><code>float</code></td><td>4.0</td><td>—</td><td>201</td></tr>
+<tr><td><code>player_hit_ragdoll_seconds</code></td><td>Impact</td><td><code>float</code></td><td>3.2</td><td>—</td><td>205</td></tr>
+<tr><td><code>car_knock_min</code></td><td>Impact</td><td><code>float</code></td><td>180.0</td><td>—</td><td>206</td></tr>
+<tr><td><code>car_knock_max</code></td><td>Impact</td><td><code>float</code></td><td>620.0</td><td>—</td><td>207</td></tr>
+<tr><td><code>trunk_slots</code></td><td>Trunk</td><td><code>int</code></td><td>8</td><td>—</td><td>210</td></tr>
+<tr><td><code>storage_label</code></td><td>Trunk</td><td><code>String</code></td><td>—</td><td>—</td><td>211</td></tr>
+<tr><td><code>mesh_cull_range</code></td><td>Culling</td><td><code>float</code></td><td>58.0</td><td>—</td><td>214</td></tr>
+<tr><td><code>sleep_speed</code></td><td>Culling</td><td><code>float</code></td><td>0.18</td><td>—</td><td>215</td></tr>
+<tr><td><code>start_unlocked</code></td><td>Culling</td><td><code>bool</code></td><td>false</td><td>—</td><td>217</td></tr>
+</tbody></table></div>
+<!-- schema:end -->
+<h2 id="after-copying">After copying a field name</h2>
+<ul><li>Pick an existing base and verify its current value.</li><li>Set only that field in a local test mod.</li><li>Check the loader log for unknown field warnings and then verify the visible result in-game.</li><li>Test the relevant inventory, world, and save behavior before shipping.</li></ul>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

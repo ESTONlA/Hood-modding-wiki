@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script patch cookbook | HOOD Modding Wiki</title>
+  <meta name="description" content="Choose a minimal patch, check the exact match, and diagnose conflicts on the current game build.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="patch-cookbook" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Script patch cookbook</h1>
+<p class="lead">Choose a minimal patch, check the exact match, and diagnose conflicts on the current game build.</p>
+<h2 id="pick-a-patch">Pick the smallest change that fits</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">Patch form</th><th scope="col">What to check</th></tr></thead><tbody><tr><td>Replace one constant or expression</td><td><code>find</code> + <code>replace</code></td><td>Unique match in the current script source</td></tr><tr><td>Add a guard at the top of a function</td><td><code>func</code> + <code>prepend</code></td><td>Target method still exists and local context is valid</td></tr><tr><td>Add an unused helper while testing the loader</td><td><code>append</code></td><td>Unique method name and correct GDScript indentation</td></tr><tr><td>Match a narrow pattern</td><td><code>regex</code> + <code>replace</code></td><td>Pattern matches what you expect and only where intended</td></tr></tbody></table></div>
+<h2 id="from-symptom-to-patch">Trace the behavior before editing</h2>
+<ol><li>Locate the exact source file and inspect the current installed build.</li><li>Follow the caller from the menu or interaction to the authoritative method. Changing a displayed value may leave the action unchanged.</li><li>Copy the smallest unique text span. Preserve the surrounding code's type, indentation, and return contract.</li><li>Start with just your mod enabled. Verify the patch summary and reproduce the affected action.</li><li>Enable mods touching the same target, then repeat. Compare error logs and load order.</li></ol>
+<h2 id="json-escaping">Review the JSON separately</h2>
+<p>Use a JSON editor or validator. <code>\n</code> and <code>\t</code> represent newlines and tabs within JSON strings. A backslash accidentally omitted from a quoted GDScript string can make the manifest fail before any patch runs. Open the <a href="mod-examples.html#example_script_patch">downloadable append example</a> for a known loader test.</p>
+<h2 id="recover">Recover a failed build</h2>
+<p>If the text was not found, compare the exact source and preceding mod edits. If text applied but the script failed validation, fix the first script error and restart. For a test with overlays off, start with <code>--no-mods</code>. Keep any run used for baseline comparison on a backup save.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

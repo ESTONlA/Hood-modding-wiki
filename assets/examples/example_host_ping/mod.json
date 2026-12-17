@@ -1,0 +1,11 @@
+{
+  "id": "example_host_ping",
+  "name": "Host Message Example",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Press F7 in a co-op session to send a request to the host without changing game state.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

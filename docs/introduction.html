@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HOOD modding | HOOD Modding Wiki</title>
-  <meta name="description" content="Native modding documentation for HOOD.">
+  <title>HOOD Modding Wiki | HOOD Modding Wiki</title>
+  <meta name="description" content="Start a native GDScript mod, find the right game data, or track a change from source to a tested build.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -21,12 +22,18 @@
     <main class="page-main" id="content" tabindex="-1">
       <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
       <article>
-<h1>HOOD modding</h1>
-<p class="lead">Build mods for HOOD with the built-in mod loader, GDScript, and the game&rsquo;s modding API.</p>
+<h1>HOOD Modding Wiki</h1>
+<p class="lead">Start a native GDScript mod, find the right game data, or track a change from source to a tested build.</p>
 <h2 id="start">Start here</h2>
-<ol><li><a href="installation.html">Install a local mod</a> and find it in the Mods menu.</li><li><a href="first-mod.html">Write your first mod</a> and confirm it started in the log.</li><li>Use the <a href="api-overview.html">API reference</a> for game features or read <a href="patches.html">Script patches</a> when there is no suitable API.</li></ol>
+<div class="topic-grid"><a class="topic-card" href="sirwise-tutorial.html"><strong>Learn with SirWise</strong><span>Make a first mod from the beginner tutorial shared with permission.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="first-mod.html"><strong>Write your first mod</strong><span>Use a two-file sample and confirm that the loader starts it.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="mod-examples.html"><strong>Download working examples</strong><span>Open runnable projects for items, vehicles, UI, quests, patches, and more.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="installation.html"><strong>Install and enable mods</strong><span>Find the correct local folder, manage approval, and check duplicate IDs.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a></div>
+<h2 id="references">Find game information</h2>
+<p>New to testing? Use <a href="first-session.html">your first test session</a>, then learn to <a href="find-the-right-id.html">find the right ID or resource path</a> and <a href="reading-the-logs.html">read the loader logs</a>.</p>
+<div class="topic-grid"><a class="topic-card" href="game-catalogs.html"><strong>Game data catalogs</strong><span>Search registered items, recipes, dealer cars, jobs, and quests.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="source-atlas.html"><strong>Game source atlas</strong><span>Find the scripts and resources behind a system.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="pck-reference.html"><strong>PCK file and symbol browser</strong><span>Filter the full pack directory by file type, folder, and symbol.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="api-overview.html"><strong>Native API reference</strong><span>Browse services, method signatures, and line numbers.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a></div>
+<h2 id="workflows">Build a feature</h2>
+<p>Start with a detailed walkthrough for <a href="banking-and-atms.html">ATM limits</a>, <a href="businesses-and-laundering.html">laundering and business upgrades</a>, <a href="vehicle-upgrades.html">vehicle upgrades</a>, or <a href="pedestrian-and-road-tests.html">road placement and props</a>. The <a href="resource-fields.html">exported field tables</a> help you verify a tuning field before editing it.</p>
+<div class="topic-grid"><a class="topic-card" href="items-and-crafting.html"><strong>Items and crafting</strong><span>Choose IDs, register resources, and test recipes and shop stock.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="phone-and-hud.html"><strong>Phone and HUD</strong><span>Choose a native UI surface and connect clicks to gameplay.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="world-building.html"><strong>City and world objects</strong><span>Add props and check transforms, collision, and reloads.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="vehicles-and-traffic.html"><strong>Vehicles and traffic</strong><span>Derive a dealer car and test traffic-related changes.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="shops-and-economy.html"><strong>Shops and economy</strong><span>Trace price, availability, ATM behavior, and business upgrades.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="coop-testing.html"><strong>Co-op testing</strong><span>Test authority, reconnects, and progress on different peers.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a></div>
 <h2 id="version">Version and sources</h2>
-<p>This guide describes the Windows Steam build of HOOD 0.14.38 and native mod API 1. The reference is based on the installed game&rsquo;s loader, manifest parser, and API scripts. Private game methods and exact patch text can change with a game update.</p>
+<p>The guides target HOOD 0.14.38 and native Mod API 1. The file browser comes from the installed PCK, and the gameplay catalogs come from the game running with mods disabled. Private game methods and exact patch text can change with a game update.</p>
 </article>
       <div id="page-end"></div>
     </main>

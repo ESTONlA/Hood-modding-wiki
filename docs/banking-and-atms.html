@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banking and ATM changes | HOOD Modding Wiki</title>
+  <meta name="description" content="Trace a deposit from the ATM screen to the host balance and the saved weekly counter.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="banking-and-atms" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Banking and ATM changes</h1>
+<p class="lead">Trace a deposit from the ATM screen to the host balance and the saved weekly counter.</p>
+<h2 id="flow">Follow the deposit flow</h2>
+<ol><li>The ATM sends <code>request_deposit(amount)</code>. On a client it routes to the host RPC.</li><li>The host resolves the requesting peer to a player and runs <code>_server_deposit</code>.</li><li>The ATM checks reachability, broken state, cash on hand, and weekly allowance.</li><li><code>GameState.deposit_to_bank</code> returns the amount moved. The ATM shows feedback based on that result.</li></ol>
+<h2 id="limit">Change the weekly limit as a single rule</h2>
+<p>Inspect <code>GameState.ATM_WEEK_CAP</code>, <code>atm_week_remaining</code>, and <code>deposit_to_bank</code> together. If the limit changes, the display, allowance check, and transaction amount should agree. Search every reference to the constant before choosing a patch. Keep the actual balance update in the host transaction.</p>
+<h2 id="edge-cases">Verify the money deltas</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Starting situation</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Request exceeds the remaining allowance</td><td>Only the accepted deposit moves, and the allowance decreases by that amount.</td></tr><tr><td>No cash or a broken ATM</td><td>Cash, bank balance, and weekly total stay the same.</td></tr><tr><td>Player walks away before the host receives the request</td><td>The host reach check still controls the action.</td></tr><tr><td>Withdrawal exceeds free inventory capacity</td><td>Only the amount that fits leaves the bank.</td></tr><tr><td>Save and reload during the same week</td><td>Weekly tracking survives and uses the same limit.</td></tr><tr><td>Week rolls over</td><td>The counter follows the game week.</td></tr></tbody></table></div>
+<h2 id="trace">Source paths</h2>
+<p><a href="pck-reference.html?q=scripts%2Fprops%2Fatm.gd">ATM request and feedback</a> ? <a href="pck-reference.html?q=scripts%2Fautoload%2Fgame_state.gd">GameState balance and allowance</a> ? <a href="pck-reference.html?q=scripts%2Fautoload%2Fsave_game.gd">SaveGame persistence</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

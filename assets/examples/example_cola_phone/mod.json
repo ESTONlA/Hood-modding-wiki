@@ -1,0 +1,14 @@
+{
+  "id": "example_cola_phone",
+  "name": "Cola Phone App",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds a phone page and a two-step quest. Enable My First Mod first.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "dependencies": [
+    "my_first_mod"
+  ]
+}

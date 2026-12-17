@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printers, racks, and recycling | HOOD Modding Wiki</title>
+  <meta name="description" content="Find which rules govern printer output, rack compatibility, and salvage yields.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="printers-and-recycling" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Printers, racks, and recycling</h1>
+<p class="lead">Find which rules govern printer output, rack compatibility, and salvage yields.</p>
+<h2 id="identity">Separate printer definitions from placed instances</h2>
+<p><code>MoneyPrinterCatalog</code> exposes printer IDs, size, daily cap, power usage, scene paths, and rack layout. The placed printer script owns interaction, output handling, and visual effects. Use the <a href="game-catalogs.html?table=items&q=money_printer">registered printer items</a> to find the inventory IDs that lead into the rest of the system.</p>
+<h2 id="printer-changes">Follow the chain for a new variant</h2>
+<ol><li>Check the inventory item and the placeable scene it uses.</li><li>Verify its printer size, world footprint, and the rack bay it can occupy.</li><li>Check the cap and power usage under expected operating conditions.</li><li>Test cash collection, damage or loss of power, and save and reload of a filled printer.</li></ol>
+<h2 id="printer-effects">Tune presentation separately</h2>
+<p>If the issue is the green text produced by a printer, trace <code>_spawn_print_floater</code> in the placed printer script and measure the result with multiple printers. Compare output totals over the same period so a visual optimization does not change earnings.</p>
+<h2 id="recycle">Check what the recycler accepts</h2>
+<p>Inspect <code>RecyclerCatalog.outputs_for</code>, <code>blocked</code>, and <code>printer_outputs</code>. A new output entry needs to resolve to a registered item, with a coherent quantity when recycling more than one object. Test an accepted item, a refused item, and a full output inventory.</p>
+<p><a href="pck-reference.html?q=scripts%2Fprops%2Fmoney_printer_catalog.gd">Printer catalog</a> ? <a href="pck-reference.html?q=scripts%2Fprops%2Fmoney_printer.gd">Placed printer</a> ? <a href="pck-reference.html?q=scripts%2Fprops%2Frecycler_catalog.gd">Recycler catalog</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

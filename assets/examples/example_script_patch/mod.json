@@ -1,0 +1,12 @@
+{
+  "id": "example_script_patch",
+  "name": "Script Patch Example",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds an unused helper to show where a script patch goes.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "patches": "patches.json"
+}

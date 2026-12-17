@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone apps and HUD | HOOD Modding Wiki</title>
+  <meta name="description" content="Build interface panels, and keep gameplay actions separate from the button that requests them.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="phone-and-hud" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Phone apps and HUD</h1>
+<p class="lead">Build interface panels, and keep gameplay actions separate from the button that requests them.</p>
+<h2 id="phone">Use the phone app builder</h2>
+<p>Register a stable app ID, label, glyph, and build callback with <code>hood.phone.add_app</code>. Use the supplied <code>ui</code> helpers so buttons, headings, lists, and the back hint fit the native phone layout. The <a href="mod-examples.html#example_cola_phone">Cola Phone App</a> includes a basic panel.</p>
+<h2 id="choose-ui">Choose a UI surface</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Surface</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Phone app</td><td>An in-world interface the player opens by choice</td></tr><tr><td>HUD</td><td>Small information the player needs while playing</td></tr><tr><td>Settings card</td><td>Mod preferences from the Mods menu</td></tr><tr><td>Toast</td><td>Brief feedback, such as a saved preference or result</td></tr></tbody></table></div>
+<h2 id="input">Test focus and repeat opens</h2>
+<p>When adding global hotkeys, use <code>UIManager.gameplay_has_focus()</code> where gameplay input is intended. Test phone open, chat open, menu open, and repeated app opens. If a button performs a shared action, route it through a validated host request and render the returned result.</p>
+<p><a href="api-overview.html#api-phone">Phone declarations</a> ? <a href="api-overview.html#api-ui">UI declarations</a> ? <a href="coop-testing.html">Co-op testing</a></p>
+<!-- detailed-notes:start -->
+<h2 id="app-fields">What belongs in the definition</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Key</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>id</code></td><td>Stable app ID. Prefer your mod prefix.</td></tr><tr><td><code>label</code></td><td>Visible name. Use text your translation files can match.</td></tr><tr><td><code>glyph</code> or <code>icon</code></td><td>Native glyph or texture. Verify the icon in the phone grid.</td></tr><tr><td><code>build</code></td><td>Creates controls in the supplied page container.</td></tr><tr><td><code>on_open</code>, <code>on_close</code>, <code>on_back</code></td><td>Optional lifecycle callbacks. Use them to handle visibility or clear transient state.</td></tr></tbody></table></div>
+<h2 id="refresh-controls">Refresh without duplicating controls</h2>
+<p>Keep the current view and authoritative state separate. Build the page in its callback, then update existing controls on shared-state changes. Verify that opening and closing the app five times does not add five copies of the same network or player signal handler. A disappearing world or phone window should invalidate any cached view reference.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

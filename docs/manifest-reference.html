@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manifest field reference | HOOD Modding Wiki</title>
+  <meta name="description" content="Know which mod.json fields identify a release, declare dependencies, and change loader behavior.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="manifest-reference" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Manifest field reference</h1>
+<p class="lead">Know which mod.json fields identify a release, declare dependencies, and change loader behavior.</p>
+<h2 id="example">Put the manifest at the mod root</h2>
+<pre data-language="json"><code>{
+  &quot;id&quot;: &quot;brookhatten_ui&quot;,
+  &quot;name&quot;: &quot;Brookhatten UI&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;Your name&quot;,
+  &quot;description&quot;: &quot;Adds a local interface panel.&quot;,
+  &quot;kind&quot;: &quot;client&quot;,
+  &quot;mod_api&quot;: 1,
+  &quot;game_version&quot;: &quot;0.14.38&quot;,
+  &quot;entry&quot;: &quot;main.gd&quot;,
+  &quot;requires_features&quot;: [&quot;phone&quot;]
+}</code></pre>
+<h2 id="identity">Identity and startup fields</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Format</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>String</td><td>Normalized identifier used for discovery and mounting. Keep this stable once published.</td></tr><tr><td><code>name</code>, <code>author</code>, <code>description</code></td><td>Strings</td><td>Display metadata. The loader supplies a fallback name when it is omitted.</td></tr><tr><td><code>version</code></td><td>Version string</td><td>Release identifier used by mod matching. Use a version bump for a new build.</td></tr><tr><td><code>entry</code></td><td>Relative <code>.gd</code> path</td><td>Native entry. When omitted, the loader looks for <code>main.gd</code>.</td></tr><tr><td><code>mod_api</code></td><td>Whole number</td><td>API level the mod expects. Use <code>1</code> for the current API.</td></tr><tr><td><code>game_version</code></td><td>Version string</td><td>Minimum HOOD version accepted by the manifest.</td></tr></tbody></table></div>
+<h2 id="mod-relations">Kinds, ordering, and dependencies</h2>
+<p><code>kind</code> accepts <code>client</code> or <code>gameplay</code>. A gameplay mod changes shared rules or content. The loader also inspects code features and can classify mods with networking, patches, or code replacements as gameplay. <code>dependencies</code> lists mod IDs. <code>requires_features</code> lists loader capabilities, such as <code>phone</code>. <code>priority</code> is a loader ordering input, not a way to resolve two mods that replace the same content incompatibly.</p>
+<h2 id="updates">Patches and Workshop</h2>
+<p><code>patches</code> can be an array or a relative JSON filename. <code>workshop_id</code> points to the published item to update. Keep it when editing a release manifest. <code>tags</code> are recognized Workshop content tags. <code>permissions</code> declares permissions for loader review and does not bypass Mod Guard or a player's approval.</p>
+<p>See <a href="pck-reference.html?q=scripts%2Fcore%2Fhood_mods.gd">the manifest parser</a> for the current input checks and <a href="compatibility.html">compatibility</a> for duplicate IDs and order conflicts.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

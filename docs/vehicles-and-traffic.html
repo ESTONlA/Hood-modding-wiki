@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicles and traffic | HOOD Modding Wiki</title>
+  <meta name="description" content="Add a dealer vehicle, tune supported properties, and test shared driving behavior.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="vehicles-and-traffic" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Vehicles and traffic</h1>
+<p class="lead">Add a dealer vehicle, tune supported properties, and test shared driving behavior.</p>
+<h2 id="start-with-scene">Pick a scene and dealer ID</h2>
+<p>The <a href="game-catalogs.html?table=vehicles">dealer catalog</a> links each dealer entry to its native vehicle scene. Derive a vehicle with a new ID, check the scene path returned by <code>hood.vehicles.derive</code>, then pass that path to <code>add_to_dealer</code>. The <a href="mod-examples.html#example_street_rocket">Street Rocket project</a> does both.</p>
+<h2 id="tune">Tune one property at a time</h2>
+<p>Start with a change to <code>max_speed</code> or <code>engine_power</code>. Compare the spawned vehicle against its base using the same road, load, and weather. If the dealer UI shows a different number than expected, inspect how its stats are calculated from scene properties.</p>
+<h2 id="traffic">Follow the path system</h2>
+<p>For traffic, inspect <a href="pck-reference.html?q=scripts%2Fvehicles%2Fmavs_traffic_path.gd">MavsTrafficPath</a> and <a href="pck-reference.html?q=scripts%2Fvehicles%2Fvehicle.gd">Vehicle</a>. A wider road can keep the same scenery yet change steering room, lane placement, and braking at junctions. Check intersections and parked cars separately from player-controlled cars.</p>
+<h2 id="vehicle-matrix">Test purchase to reload</h2>
+<p>Verify dealer registration, purchase, ownership, seating on host and client, reconnecting, and vehicle persistence. For towing or handling map changes, include collision with curbs and service bays. See <a href="coop-testing.html">Co-op test matrix</a>.</p>
+<!-- detailed-notes:start -->
+<h2 id="vehicle-debug">Diagnose a vehicle change in order</h2>
+<p>Check whether derivation produced a scene before looking at the dealer. A dealer row can point to the wrong variant. Once the actual spawned scene is confirmed, test the modified field under the same conditions as the stock car. When testing traffic, use an ambient driver as well as a manually controlled vehicle because they follow different paths into simulation.</p>
+<p>For buying parts rather than adding a dealership vehicle, use <a href="vehicle-upgrades.html">vehicle upgrades and fuel</a>. Exported native fields appear in <a href="resource-fields.html#vehicle">Vehicle's field table</a>.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

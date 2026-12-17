@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co-op test matrix | HOOD Modding Wiki</title>
+  <meta name="description" content="Reproduce state bugs with a host, a client, a late join, and a reload.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="coop-testing" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Co-op test matrix</h1>
+<p class="lead">Reproduce state bugs with a host, a client, a late join, and a reload.</p>
+<h2 id="matrix">Run these cases for gameplay changes</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Case</th><th scope="col">What to check</th></tr></thead><tbody><tr><td>Solo</td><td>The feature works using the local authoritative state</td></tr><tr><td>Host with one client</td><td>Both players see the same result and the transaction happens once</td></tr><tr><td>Client repeats the request</td><td>A repeated action cannot grant unintended extra rewards</td></tr><tr><td>Late join</td><td>Current shared state arrives when the new player joins</td></tr><tr><td>Leave and reconnect</td><td>The UI matches current host state and does not repeat one-time actions</td></tr><tr><td>Save and load</td><td>Persistent state resumes from the intended checkpoint</td></tr><tr><td>Version mismatch</td><td>The Mods UI and log explain why the session refuses the join</td></tr></tbody></table></div>
+<h2 id="logging">Read both logs</h2>
+<p>Log the mod ID, action, result, and a request identifier on both sides while testing. Compare sender, host receipt, and result. Keep sensitive save data and private identifiers out of reports.</p>
+<h2 id="examples">Start with a harmless request</h2>
+<p>The <a href="mod-examples.html#example_host_ping">host message project</a> sends a test ping. Verify the host receives it first, then adapt the shape to your feature. See <a href="multiplayer.html">Co-op compatibility</a> for manifest classification and host authority.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

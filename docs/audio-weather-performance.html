@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio, weather, and performance | HOOD Modding Wiki</title>
+  <meta name="description" content="Trace presentation effects and measure the cost of a mod before tuning it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="audio-weather-performance" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Audio, weather, and performance</h1>
+<p class="lead">Trace presentation effects and measure the cost of a mod before tuning it.</p>
+<h2 id="audio">Find one sound and its call site</h2>
+<p>Search <code>assets/Audio/</code> for the sound file and use <a href="sirwise-tutorial.html#sounds-and-replacements">SirWise's sound example</a> for a mod-owned sound. Use a unique registered ID. Confirm whether the sound should be local UI feedback or a world effect heard by multiple players.</p>
+<h2 id="weather">Separate state from presentation</h2>
+<p>Weather can change a shared game state and also update local sky, rain, materials, and audio. First test which layer correlates with the issue. Run the same view in clear weather and rain, then keep the camera fixed while you compare the mod.</p>
+<h2 id="measure">Measure with a repeatable comparison</h2>
+<p>Record the same location, camera direction, graphics settings, and route in base and modded builds. Compare frame times and stutters instead of one FPS reading. In co-op, compare host alone, players nearby, and players far apart. Change one variable per run so the outcome points to the right system.</p>
+<p><a href="pck-reference.html?q=scripts%2Fautoload%2Fweather.gd">Weather script</a> ? <a href="pck-reference.html?q=shaders%2F">Shaders</a> ? <a href="pck-reference.html?q=assets%2FAudio%2F">Audio assets</a></p>
+<!-- detailed-notes:start -->
+<h2 id="profiling-record">Record enough to rerun the comparison</h2>
+<p>Record game build, mod set, save, camera position, graphics preset, current weather, and player separation. Compare multiple runs of the same action and note both typical frame time and spikes. A cue that only starts behind a closed door should be tested separately from an outdoor render hitch.</p>
+<p>See <a href="weather-profiling.html">the weather profiling plan</a> for transition tests and host/client comparisons.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

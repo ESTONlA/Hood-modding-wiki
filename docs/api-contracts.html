@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API behavior and return values | HOOD Modding Wiki</title>
+  <meta name="description" content="Use the API signature with the operation?s actual lifecycle, failure behavior, and side effects.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="api-contracts" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>API behavior and return values</h1>
+<p class="lead">Use the API signature with the operation?s actual lifecycle, failure behavior, and side effects.</p>
+<h2 id="registration">Registration and return values</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Operation</th><th scope="col">What to check</th></tr></thead><tbody><tr><td><code>hood.items.derive</code></td><td>Returns a new item definition, or null when the base ID does not exist. Unknown override fields are logged and skipped. A value like <code>"*1.5"</code> scales the inherited value and rounds integer fields.</td></tr><tr><td><code>hood.items.give</code></td><td>Returns the number of items that did not fit. The whole count is returned on a client or when there is no player. Record the amount actually added.</td></tr><tr><td><code>hood.vehicles.derive</code></td><td>Returns the registered variant scene path. Use that result for the dealer row. An empty path should stop the registration flow.</td></tr><tr><td><code>hood.phone.add_app</code></td><td>Returns a success flag. Pass an ID and a build callable that receives the page and the native UI helper. Test repeated opens.</td></tr><tr><td><code>hood.quests.add</code></td><td>Requires an ID and objective array. The implementation replaces an existing quest with the same ID. Prefix your ID to avoid removing someone else?s definition.</td></tr></tbody></table></div>
+<h2 id="lifecycle">World and UI lifecycle</h2>
+<p><code>on_ready</code> stores a world callback and can call it immediately if a world is already active. <code>add_node</code> registers a factory for this and future sessions, so register persistent factories once from the mod entry. A world callback is a better home for looking up nodes made by that session. Build UI controls inside their builders and avoid keeping stale references to a previous world or phone window.</p>
+<h2 id="network">Messages and state</h2>
+<p><code>send_to_host</code> reports whether the message was accepted for delivery. It is not a purchase receipt. <code>broadcast</code> returns the count sent. <code>share</code> publishes a host-owned value and supports a later peer receiving the current value. Treat mod-owned save persistence as a separate task.</p>
+<h2 id="signature-links">Check declarations</h2>
+<p><a href="api-overview.html#api-items">Items</a> ? <a href="api-overview.html#api-vehicles">Vehicles</a> ? <a href="api-overview.html#api-world">World</a> ? <a href="api-overview.html#api-phone">Phone</a> ? <a href="api-overview.html#api-net">Networking</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

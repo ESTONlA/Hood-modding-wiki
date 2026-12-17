@@ -1,0 +1,7 @@
+[
+  {
+    "script": "res://scripts/vehicles/vehicle.gd",
+    "desc": "Add a sample helper to the vehicle script",
+    "append": "func _example_script_patch_label() -> String:\n\treturn \"Example patch\""
+  }
+]

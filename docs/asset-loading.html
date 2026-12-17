@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -26,6 +27,11 @@
 <p>Use the helper that matches your file. To load a loose PNG beside your entry, use <code>hood.assets.texture("icon.png", get_script().resource_path.get_base_dir())</code>. Use <code>hood.assets.sound</code> for audio and <code>hood.assets.scene</code> for a scene or model. Keep file names and paths consistent across nested folders.</p>
 <h2 id="replace">Replace a game resource</h2>
 <p>Mirror the original resource path under <code>replace/</code>. The loader builds an overlay on startup and handles supported raw media and Godot resource remaps. Test with only your mod enabled first. When two mods replace the same file, the loader reports the overlap and uses the first replacement in load order.</p>
+<!-- detailed-notes:start -->
+<h2 id="asset-recipes">Asset type and verification</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">Load or replace</th><th scope="col">Check in game</th></tr></thead><tbody><tr><td>PNG icon</td><td><code>hood.assets.texture</code> or matching <code>replace/</code> path</td><td>Inventory, phone grid or context where that image is actually used</td></tr><tr><td>GLB model</td><td><code>hood.assets.scene</code> for a scene instance</td><td>Scale, rotation, materials, and collision if supplied separately</td></tr><tr><td>OGG/WAV sound</td><td><code>hood.assets.sound</code></td><td>Playback, volume, looping, and the correct local or world playback path</td></tr><tr><td>Native Godot scene</td><td>Logical <code>res://</code> path</td><td>Dependent resources, script loading, and node hierarchy</td></tr></tbody></table></div>
+<p>Follow the <a href="asset-replacement-walkthrough.html">item icon walkthrough</a> to test one overlay. Use <a href="pck-path-reference.html">the path reference</a> to distinguish logical resources from import and remap sidecars.</p>
+<!-- detailed-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

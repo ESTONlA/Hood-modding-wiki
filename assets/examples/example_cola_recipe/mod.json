@@ -1,0 +1,14 @@
+{
+  "id": "example_cola_recipe",
+  "name": "Cola Recipe",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Craft two colas from water and a candy bar.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "dependencies": [
+    "my_first_mod"
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather and frame-time profiling | HOOD Modding Wiki</title>
+  <meta name="description" content="Diagnose rain, sky, fog, and audio without confusing them with traffic or co-op load.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="weather-profiling" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Weather and frame-time profiling</h1>
+<p class="lead">Diagnose rain, sky, fog, and audio without confusing them with traffic or co-op load.</p>
+<h2 id="split-state">Separate host weather from local effects</h2>
+<p>HOOD's weather states include clear, fog, and rain. The host chooses and replicates state. The local presentation blends sky, lighting, fog, particles, and audio. Inspect which code chooses state and which code runs during visuals before reducing an update frequency.</p>
+<h2 id="controlled">Capture a controlled comparison</h2>
+<ol><li>Use one save slot, the same time of day, the same camera direction and graphics settings.</li><li>Record a clear baseline with mods disabled, then repeat in rain. Use the debug weather control to reproduce the same state on the host.</li><li>Enable just the mod and repeat. Note when stutters happen during the transition versus after the weather settles.</li><li>For co-op, compare host alone, both players in one street, and both players far apart. Repeat in clear weather so rain is isolated from session load.</li></ol>
+<h2 id="intervals">Choose update intervals based on what changes</h2>
+<p>Static targets or slow sky parameters can often update less frequently than camera-follow effects. Check the visual transition over several seconds and at low frame rates. Measure frame time and consistency across repeated runs. A stable average can still hide a large periodic hitch.</p>
+<h2 id="paths">Where to inspect</h2>
+<p><a href="pck-reference.html?q=scripts%2Fautoload%2Fweather.gd">Weather state and local updates</a> ? <a href="pck-reference.html?q=scenes%2Fworld%2Fvfx%2Frain.tscn">Rain particle scene</a> ? <a href="pck-reference.html?q=assets%2FAudio%2FSFX%2FWeather%2F">Weather audio</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

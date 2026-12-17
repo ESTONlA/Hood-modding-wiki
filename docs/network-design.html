@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design a host-owned feature | HOOD Modding Wiki</title>
+  <meta name="description" content="Plan requests, authoritative state, reconnects, and session teardown before connecting the UI.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="network-design" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Design a host-owned feature</h1>
+<p class="lead">Plan requests, authoritative state, reconnects, and session teardown before connecting the UI.</p>
+<h2 id="message-design">Design the message first</h2>
+<p>A client should describe what it wants to do, such as buying a particular item. The host resolves the sender, validates the requested ID, and checks current price, distance, and ownership. Keep the payload small and use plain values. Never let a client-supplied total decide the price or reward.</p>
+<h2 id="requests-and-state">Requests, results, and shared state</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Need</th><th scope="col">API</th><th scope="col">Lifecycle</th></tr></thead><tbody><tr><td>Client requests an action</td><td><code>send_to_host</code> + <code>on</code></td><td>Validate in the handler before mutating state. The host can deliver a request locally too.</td></tr><tr><td>Host responds to one caller</td><td><code>send_to</code></td><td>Send a small result for specific feedback.</td></tr><tr><td>Host sends an event to other peers</td><td><code>broadcast</code></td><td>Use for a transient notification.</td></tr><tr><td>Host exposes current state</td><td><code>share</code> + <code>shared</code></td><td>Use for a snapshot that should also reach late joiners.</td></tr><tr><td>Client refreshes UI from state</td><td><code>on_shared</code></td><td>Use one render path for initial and updated state.</td></tr></tbody></table></div>
+<h2 id="dedup">Design for retries and disconnects</h2>
+<p>Give a retriable transaction a request ID scoped to the sender and session. A repeat with the same ID should receive the recorded result rather than running the purchase twice. Keep the host's recent results bounded. Clear world-specific state when the session changes, and persist data explicitly if the feature must outlive the session.</p>
+<h2 id="check">Prove the message path</h2>
+<p>Start with the <a href="mod-examples.html#example_host_ping">host ping project</a> before adding gameplay changes. Test solo, a remote client, two rapid requests, insufficient funds, a late join, and reconnecting from a save. Use the <a href="coop-testing.html">co-op test matrix</a> and <a href="api-overview.html#api-net">net API declarations</a>.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

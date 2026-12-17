@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -35,6 +36,12 @@
 <p>The loader scans the installation&rsquo;s <code>mods</code> folder, <code>user://mods</code>, folders added with <code>--mods-dir=</code>, and installed Workshop subscriptions in that order. The first copy of an ID takes precedence. Remove or move an older local copy when testing an update from Workshop.</p>
 <h2 id="formats">Supported formats</h2>
 <p>For new projects, start with a native <code>mod.json</code> folder. The loader also handles ZIP and PCK packs and supports specific older formats, including classic <code>override.cfg</code> mods and Godot Mod Loader projects with <code>manifest.json</code> and <code>mod_main.gd</code>. Their entry points differ from native HOOD mods.</p>
+<!-- detailed-notes:start -->
+<h2 id="folder-examples">Recognize the two common folder mistakes</h2>
+<ul><li>The outer download directory can contain the real mod directory. Find the folder that actually contains <code>mod.json</code> and keep its scripts and assets together.</li><li>Two copies can have different folder names but the same manifest ID. The loader chooses by ID and source order. If a folder in the game directory shadows your Workshop copy, move that local copy out of the scan in order to test the subscribed version.</li></ul>
+<h2 id="starting-over">Reset a test cleanly</h2>
+<p>Use a dedicated save slot and check the loader log at each restart. If a previous run crashed, <code>--no-mods</code> gives you a baseline launch. Remove the flag when testing the enabled mod again. See <a href="reading-the-logs.html">how to read the two game logs</a>.</p>
+<!-- detailed-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

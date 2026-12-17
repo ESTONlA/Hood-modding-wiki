@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game systems and modding paths | HOOD Modding Wiki</title>
+  <meta name="description" content="Native modding documentation for HOOD.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="game-systems" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Game systems and modding paths</h1>
+<p class="lead">Use this map to find the scripts, data, and scenes behind what you want to change.</p>
+<h2 id="loader">Loader and API</h2>
+<p>Start at <code>scripts/autoload/mod_loader.gd</code>, <code>scripts/core/hood_mods.gd</code>, <code>scripts/core/mod_patcher.gd</code>, and <code>scripts/modding/hood_api.gd</code>. Read the <a href="api-overview.html">API guide</a>, then inspect a service under <code>scripts/modding/api/</code>. Mods, Workshop staging, and game scripts have different lifecycles.</p>
+<h2 id="items">Items, recipes, and weapons</h2>
+<p>Look under <code>resources/items/</code> for item definitions and <code>assets/UI/Item_Icons/</code> for icons. Search the catalog for <code>ItemData</code>, <code>RecipeData</code>, and <code>ItemDB</code> to find the data types and registration code. Use <code>hood.items.derive</code> for a variant. For a first-person weapon, check its item ID and viewmodel together. SirWise's <a href="sirwise-tutorial.html#gun">gun example</a> shows the link.</p>
+<h2 id="interactions">Jobs, quests, economy, and NPCs</h2>
+<p>Use <code>hood.jobs</code> to adjust a job template and <code>hood.quests</code> to add a quest. Search the pack for <code>scripts/npc/</code>, <code>jobs</code>, <code>quests</code>, <code>shop</code>, and <code>atm</code>. Confirm whether a store builds its inventory from registered items or a hard-coded list before changing a catalog or adding a patch.</p>
+<h2 id="city">World, map, terrain, and props</h2>
+<p>Start with <code>scenes/world/</code>, <code>scripts/world/</code>, <code>scenes/props/</code>, and <code>addons/city_builder/</code>. Look up <code>brookhatten_world.tscn</code> in the browser for the city entry and its exported scene. Register custom map additions with <code>hood.world</code>. Capture world coordinates after the world is ready and verify collision, terrain height, and save restoration.</p>
+<h2 id="vehicles">Vehicles, roads, and traffic</h2>
+<p>Look in <code>scenes/vehicles/</code> and <code>scripts/vehicles/</code> for the base vehicles, handling code, and traffic. Use <code>hood.vehicles.derive</code> and register the result in the dealer for a new car. When changing a street, check its sidewalk geometry, traffic paths, pedestrian navigation, and landmark positions together.</p>
+<h2 id="presentation">Phone, HUD, graphics, and audio</h2>
+<p>Start at <code>scripts/modding/api/phone.gd</code> or <code>scripts/modding/api/ui.gd</code> for registration. Search the catalog for <code>phone</code>, <code>hud</code>, <code>weather</code>, or <code>rain</code> for the original systems. Use <code>shaders/</code>, <code>assets/Audio/</code>, <code>fonts/</code>, and <code>localization/</code> for presentation assets. Check case and the logical import path before overriding a resource.</p>
+<h2 id="runtime">Networking, save state, and tuning</h2>
+<p>Check <code>scripts/autoload/save_game.gd</code> for save serialization and <code>scripts/modding/api/net.gd</code> for mod messages. Compare solo, host, client, and late-join behavior. Put new mod-owned state in a namespaced <code>user://</code> file, and test the base game with that mod switched off. See <a href="multiplayer.html">Co-op compatibility</a> and <a href="debugging.html">Testing and troubleshooting</a>.</p>
+<h2 id="explore">Explore every packed entry</h2>
+<p>Use the <a href="pck-reference.html">PCK browser</a> for all paths, including Godot-generated entries, localization data, shaders, addons, and binary resources. The catalog is exhaustive for directory entries. These guides describe workflows and representative systems, with private engine details and asset behavior available for local inspection.</p>
+<!-- detailed-notes:start -->
+<h2 id="deep-dives">Read a system end to end</h2>
+<div class="topic-grid"><a class="topic-card" href="banking-and-atms.html"><strong>Banking and ATMs</strong><span>Trace weekly allowance, the host-side transaction, and save tests.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="businesses-and-laundering.html"><strong>Laundering</strong><span>Compare the original limits and prepare a safe queue.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="vehicle-upgrades.html"><strong>Vehicle upgrades</strong><span>Trace price, selection, and live performance.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="pedestrian-and-road-tests.html"><strong>Roads and props</strong><span>Compare attachments and routes before and after a city edit.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="quest-condition-contracts.html"><strong>Quest objectives</strong><span>Use built-in condition dictionaries and custom predicates.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a><a class="topic-card" href="resource-fields.html"><strong>Exported fields</strong><span>Look up declared names and types before tuning a resource.</span><span class="topic-arrow" aria-hidden="true">&rarr;</span></a></div>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quests and jobs | HOOD Modding Wiki</title>
+  <meta name="description" content="Add objective conditions and update the data that controls existing jobs.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="quests-and-jobs" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Quests and jobs</h1>
+<p class="lead">Add objective conditions and update the data that controls existing jobs.</p>
+<h2 id="quests">Build objectives from stable IDs</h2>
+<p>Give your quest and every objective a unique ID. Use <code>when</code> to define completion and <code>show_if</code> for prerequisites. Use the <a href="mod-examples.html#example_cola_phone">Stay Hydrated example</a> to test a carried-item objective followed by a bank requirement. Check quest state after reloading.</p>
+<h2 id="jobs">Adjust an existing template</h2>
+<p>The <a href="game-catalogs.html?table=jobs">job template catalog</a> gives the registered IDs and base fields. Read the current template with <code>hood.jobs.template</code>, edit the relevant fields, and register it with <code>add_template</code>. A new template ID is useful only when some offer logic can select it and the job flow knows what to do with it.</p>
+<h2 id="test-paths">Test the beginning and the end</h2>
+<p>Test whether each objective appears at the right moment, which player can complete it, and how the job or quest handles interruption. Test completion after reconnecting and check that the reward is applied once.</p>
+<h2 id="references">Game sources</h2>
+<p><a href="pck-reference.html?q=scripts%2Fjobs%2Fjobs_catalog.gd">JobsCatalog</a> ? <a href="pck-reference.html?q=scripts%2Fquests%2Fquest_catalog.gd">QuestCatalog</a> ? <a href="game-catalogs.html?table=quests">Quest ID catalog</a> ? <a href="api-overview.html#api-quests">Quest API</a></p>
+<!-- detailed-notes:start -->
+<h2 id="same-id">Use IDs deliberately</h2>
+<p>The quest service replaces an existing quest with the same ID. Prefix your new quest and objective IDs, and update prerequisites to use those same IDs. The job API uses a different template registry. A quest objective condition cannot create a new job path by itself.</p>
+<p>For conditions and progress callbacks, use the <a href="quest-condition-contracts.html">quest objective reference</a>. Test item and bank thresholds at the boundary, and verify completed flags on reload.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

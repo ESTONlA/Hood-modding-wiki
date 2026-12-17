@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practical GDScript patterns | HOOD Modding Wiki</title>
+  <meta name="description" content="Small patterns for entry scripts, callbacks, dictionary data, and debugging.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="gdscript-patterns" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Practical GDScript patterns</h1>
+<p class="lead">Small patterns for entry scripts, callbacks, dictionary data, and debugging.</p>
+<h2 id="types">Use the right variable declaration</h2>
+<p>When <code>hood</code> is an untyped argument, <code>var result = hood.player()</code> keeps the return dynamic, while <code>var player: Node = hood.player()</code> states the expected type. Use <code>:=</code> for a value the compiler can infer. Use <code>StringName</code> literals such as <code>&amp;"soda_can"</code> for IDs.</p>
+<h2 id="validate">Validate config before applying it</h2>
+<pre data-language="gdscript"><code>func read_price(config: Dictionary, fallback: int) -&gt; int:
+    var value = config.get(&quot;price&quot;, fallback)
+    if value is int or value is float:
+        return clampi(int(value), 0, 100000)
+    return fallback</code></pre>
+<p>Choose ranges to suit your feature. For save files and network messages, treat a missing key or wrong data type as an ordinary input case. Put stable IDs in one place so typos cannot create a second object.</p>
+<h2 id="frames">Keep work out of every frame</h2>
+<p>Use signals when changes have an event. Use a timer for periodic updates such as a HUD indicator, and keep expensive scene-tree scans out of frame callbacks. Look up or connect to a node when the world loads and check that any cached reference is still valid when you use it.</p>
+<h2 id="failures">Log boundaries</h2>
+<p>For a registration failure, log the operation and relevant ID through <code>hood.log_error</code>. For an interaction that never fires, first log registration, then callback execution, then the state change. This distinguishes a missing hook from a bad result.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

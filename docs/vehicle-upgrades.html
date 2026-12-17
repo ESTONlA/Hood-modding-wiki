@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle upgrades and fuel | HOOD Modding Wiki</title>
+  <meta name="description" content="Trace upgrade selections from the garage display through cost, physics, and save restoration.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="vehicle-upgrades" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Vehicle upgrades and fuel</h1>
+<p class="lead">Trace upgrade selections from the garage display through cost, physics, and save restoration.</p>
+<h2 id="catalog">Follow a selection through the catalog</h2>
+<p><code>CarModCatalog</code> maps a vehicle model to available categories and slot IDs. Each option belongs to a particular slot. The catalog cleans a proposed selection, calculates changes between current and wanted options, and totals the change prices. A saved option ID must continue to resolve after an update.</p>
+<h2 id="add-tier">Add a performance tier coherently</h2>
+<ol><li>Choose an existing stat category such as acceleration, speed, or steering and find the tier data used by that model.</li><li>Keep the option ID stable and distinguish the display name, price, and multiplier.</li><li>Follow <code>multiplier</code> into the live vehicle behavior before changing UI numbers.</li><li>Test the old selection, the new selection, and switching back to default. Check the garage quote, actual payment, and restored selection after a reload.</li></ol>
+<h2 id="cosmetics">Check cosmetic assets per model</h2>
+<p>Paint and underglow selections can share the garage UI with performance parts, but their realization depends on model textures, parts, or glow color. Test the same option on every applicable model. Compare daylight and night for cosmetic changes.</p>
+<h2 id="fuel">Fuel changes need a complete round trip</h2>
+<p>Trace the consumption and host refuel paths in <code>Vehicle</code>. A bigger tank should agree with the gauge, how much fuel a payment buys, and the saved state. Test an existing partially filled car, an empty tank, a full tank, and a host/client refuel. Verify that missing or older save selections fall back safely.</p>
+<p><a href="pck-reference.html?q=scripts%2Fvehicles%2Fcar_mod_catalog.gd">Upgrade slots and prices</a> ? <a href="pck-reference.html?q=scripts%2Fvehicles%2Fvehicle.gd">Vehicle fuel, simulation, and state</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
   <script src="../assets/js/search-index.js" defer></script>
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/outline.js" defer></script>
@@ -42,6 +43,12 @@ func _mod_init(hood, mod: Dictionary) -&gt; void:
 <h2 id="verify">Verify the mod started</h2>
 <p>Enable <strong>Hello HOOD</strong> in the Mods menu. Search <code>user://mods_log.txt</code> for <code>Hello HOOD loaded</code>. HOOD starts the entry after its autoloads are in the tree. The <code>mod</code> argument carries the mod record and <code>hood</code> gives access to the native API.</p>
 <p>The same entry can define <code>_mod_settings(box, hood)</code> to populate a settings card in the Mods menu. Register world-specific work with <code>hood.world.on_ready(callback)</code>.</p>
+<!-- detailed-notes:start -->
+<h2 id="what-you-should-see">What you should see after each step</h2>
+<ol><li><strong>Folder detected:</strong> Hello HOOD appears by its manifest name in MODS.</li><li><strong>Code approved:</strong> The loader can mount the enabled folder. Review the current code prompt if the file changed.</li><li><strong>Entry called:</strong> The log contains <code>Hello HOOD loaded</code> under <code>hello_hood</code>. This example only writes a log message.</li><li><strong>Change verified:</strong> Edit the message, restart, and confirm the revised line in a fresh run.</li></ol>
+<h2 id="first-mod-next">Take the next step</h2>
+<p>When the message works, use the <a href="first-session.html">first test session checklist</a> and add <a href="sirwise-tutorial.html#first-mod">SirWise's cola item</a>. If you only see the manifest but no startup message, follow <a href="reading-the-logs.html#order">the log sequence</a> before changing the sample.</p>
+<!-- detailed-notes:end -->
 </article>
       <div id="page-end"></div>
     </main>

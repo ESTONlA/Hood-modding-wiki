@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business upgrades and laundering | HOOD Modding Wiki</title>
+  <meta name="description" content="Change batch sizes, timers, or upgrade tiers without mixing display, transaction, and save state.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="businesses-and-laundering" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Business upgrades and laundering</h1>
+<p class="lead">Change batch sizes, timers, or upgrade tiers without mixing display, transaction, and save state.</p>
+<h2 id="baseline">Measure the native laundromat</h2>
+<p>In HOOD 0.14.38, the dedicated laundering front uses a base capacity of $2,000 and fifteen real minutes per batch. Its limit tiers are $3,000, $4,000, $5,500, $7,500, and $10,000. The speed perk subtracts one minute per level. Ordinary owned shops use a smaller side batch of $1,000 and thirty minutes.</p>
+<h2 id="tier-consistency">Add a tier without leaving the UI out of step</h2>
+<p><code>StoreCatalog</code> contains the number of perk levels, the cost for each level, and the formula or array used for its effect. For a new limit tier, keep all three aligned. Confirm the card price, effect preview, limit accepted by the host, and speed shown for the next batch. Also test a save already at the prior maximum tier.</p>
+<h2 id="queue-design">If you add a queue</h2>
+<ol><li>On the host, reserve the agreed amount once when the batch is accepted, and assign a stable batch ID.</li><li>Store pending, active, finished, and collected state explicitly. Save the active timing reference and queued amounts with the intended business or save identity.</li><li>On load, restore the active batch before starting a new one. Decide how time away from the save should affect progress and document that behavior.</li><li>Check repeat collection, owner changes, an interrupted save, and queues restored from previous mod versions. A finished batch should never pay out twice.</li></ol>
+<h2 id="batch-tests">Test both business types</h2>
+<p>Check the laundering front and an ordinary shop. Try zero, one less than the limit, the limit, and one above it. For speed upgrades, start a batch before purchase and another after purchase to document how your change handles in-flight work. Review <a href="pck-reference.html?q=scripts%2Fstores%2Fstore_catalog.gd">StoreCatalog batch and perk definitions</a>.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCK file and symbol browser | HOOD Modding Wiki</title>
+  <meta name="description" content="Native modding documentation for HOOD.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+<script src="../assets/data/pck-index.js" defer></script>
+<script src="../assets/js/pack-browser.js" defer></script>
+</head>
+<body data-page="pck-reference" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>PCK file and symbol browser</h1>
+<p class="lead">Search the complete directory of the installed HOOD game pack. Inspect resource paths, remaps, and top-level GDScript symbols.</p>
+<h2 id="search-pack">Search the pack</h2>
+<p id="pack-snapshot"></p>
+<div class="reference-controls">
+<label>Path or symbol <input type="search" id="pack-search" placeholder="soda_can, Vehicle, func derive"></label>
+<label>Folder <select id="pack-group"><option value="">All folders</option></select></label>
+<label>File type <select id="pack-type"><option value="">All file types</option></select></label>
+</div>
+<div class="reference-pagination"><button type="button" id="pack-previous">Previous</button> <button type="button" id="pack-next">Next</button> <span id="pack-status" role="status"></span></div>
+<div class="reference-results" id="pack-results"></div>
+<h2 id="how-to-read">Read the results</h2>
+<p>Looking for registered item IDs, recipes, dealer cars, jobs, or quests? Open the <a href="game-catalogs.html">game data catalogs</a>. For a system-by-system list of source paths, see the <a href="source-atlas.html">game source atlas</a>.</p>
+<p>A logical path like <code>res://scenes/vehicles/sedan.tscn</code> can appear as a <code>.remap</code> that points to an exported scene. Use the logical game path in mods. Imported textures, models, and sounds may also have sidecar entries whose target is in <code>.godot/</code>.</p>
+<p>Symbol names and line numbers are indexed from readable GDScript. An entry can expose several symbols, including implementation details. Use the <a href="api-overview.html">native API reference</a> for stable entry points. Search metadata is also available as the <a href="../assets/data/pck-index.js">generated catalog</a>.</p>
+<h2 id="provenance">Snapshot</h2>
+<p>The index includes exactly one result per pack directory entry. File size and remap information come from the local pack. It publishes metadata only. For deeper inspection, use the local source-reading instructions in <a href="sirwise-tutorial.html#read-game-source">SirWise's tutorial</a>.</p>
+<p>Pack SHA-256 <code id="pack-digest"></code></p>
+<noscript><p>Enable JavaScript for the file browser or download the generated catalog linked above.</p></noscript>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

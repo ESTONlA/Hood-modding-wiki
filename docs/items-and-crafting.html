@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Items and crafting | HOOD Modding Wiki</title>
+  <meta name="description" content="Find an item ID, derive a variant, register recipes, and verify how the result reaches players.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="items-and-crafting" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Items and crafting</h1>
+<p class="lead">Find an item ID, derive a variant, register recipes, and verify how the result reaches players.</p>
+<h2 id="identity">Start with the item catalog</h2>
+<p>Use the <a href="game-catalogs.html?table=items">item database</a> to find the registered ID and resource path. The display name is for players. Recipes, shops, and saves use IDs. Give a new item a stable ID prefixed with the mod name.</p>
+<h2 id="recipe-flow">Register inputs and outputs</h2>
+<ol><li>Register the output item with <code>hood.items.derive</code> or another suited registration method.</li><li>Set the input IDs, quantities, output ID, and station on a <code>RecipeData</code> resource. Use <code>extra_inputs</code> when two standard inputs are insufficient.</li><li>Set unlock tier and time where they matter, then call <code>hood.items.add_recipe</code>.</li><li>Test the intended station with and without the required items. Check its tier gate and the output stack after crafting.</li></ol>
+<p>Start with the <a href="mod-examples.html#my_first_mod">cola</a> and <a href="mod-examples.html#example_cola_recipe">recipe</a> examples. The <a href="game-catalogs.html?table=recipes">recipe catalog</a> shows resolved ingredient quantities.</p>
+<h2 id="item-appearance">Check more than the icon</h2>
+<p><code>icon</code> is for the interface, <code>world_scene</code> is for a world representation, and <code>hand_scene</code> is for the held representation. For a first-person weapon, check its viewmodel ID separately. Test selection, stacking, dropping, pickup, and the intended use action.</p>
+<h2 id="files">Game sources</h2>
+<p><a href="pck-reference.html?q=scripts%2Fcore%2Fitem_data.gd">ItemData</a> ? <a href="pck-reference.html?q=scripts%2Fcore%2Frecipe_data.gd">RecipeData</a> ? <a href="pck-reference.html?q=scripts%2Fautoload%2Fitem_db.gd">ItemDB</a> ? <a href="api-overview.html#api-items">Item API</a></p>
+<!-- detailed-notes:start -->
+<h2 id="derived-value">Know what a derived property does</h2>
+<p><code>derive</code> duplicates the base item, assigns a new ID, and applies the supplied fields. Plain values replace the field. A string such as <code>"*3"</code> multiplies a numeric base value and rounds integer fields. Unknown keys are logged and skipped, so a partially working item can still have a typo in one field.</p>
+<h2 id="ingredient-flow">Verify the recipe one layer at a time</h2>
+<ol><li>Confirm the input and output definitions are present in the item database.</li><li>Confirm the recipe ID, station, tier, and merged ingredient counts.</li><li>Try crafting with insufficient materials, the exact quantity, and a nearly full output inventory.</li><li>Save and reload, verify the item ID resolves, and check that changing the display name does not change the stored ID.</li></ol>
+<p>See <a href="resource-fields.html#item_data">ItemData</a>, <a href="resource-fields.html#recipe_data">RecipeData</a>, and <a href="item-reward-walkthrough.html">item rewards and inventory capacity</a>.</p>
+<!-- detailed-notes:end -->
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

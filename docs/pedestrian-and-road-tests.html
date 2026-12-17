@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road edits, paths, and attached props | HOOD Modding Wiki</title>
+  <meta name="description" content="Plan a city edit that keeps roads, sidewalks, props, and navigation in agreement.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="pedestrian-and-road-tests" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Road edits, paths, and attached props</h1>
+<p class="lead">Plan a city edit that keeps roads, sidewalks, props, and navigation in agreement.</p>
+<h2 id="capture">Capture the authored layout before moving anything</h2>
+<p>For each affected location, record road points, sidewalk widths, nearby building transforms, and any small props with a meaningful wall or floor offset. Check whether a fence is mounted to a roof, a fire escape is attached to a facade, or a store prop sits on an independent pavement piece.</p>
+<h2 id="transform">Move attachments with their support</h2>
+<p>When a whole building moves, keep directly attached details relative to it. When a road changes shape, inspect the actual curb and side slopes before choosing where roadside fixtures should land. A simple nearest-center check can pick the wrong wall at a corner or the wrong floor at a raised garage.</p>
+<h2 id="routes">Recheck routes and rebuild timing</h2>
+<p>Follow native road pieces and <code>MavsTrafficPath</code> for cars, then pedestrian paths and <code>NpcNav</code> for foot routes. Moving scenery alone leaves old route anchors behind. Some geometry rebuilds deferred, so measure placement after collision has updated.</p>
+<h2 id="route-test">Walk and drive the same route twice</h2>
+<ul><li>Check matching road seams, crosswalks, and sidewalk clearances.</li><li>Try loading an existing save with a player or parked car near a moved building.</li><li>Check small props near building ends, low walls, and behind garages from the same view in both builds.</li><li>Follow a car and a pedestrian through the edited junction and watch what happens when the block is occupied.</li></ul>
+<p><a href="pck-reference.html?q=addons%2Fcity_builder">City Builder</a> ? <a href="pck-reference.html?q=scripts%2Fvehicles%2Fmavs_traffic_path.gd">Traffic path script</a> ? <a href="pck-reference.html?q=scripts%2Fnpc%2Fnpc_nav.gd">NPC navigation</a></p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

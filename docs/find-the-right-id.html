@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find the right ID or resource path | HOOD Modding Wiki</title>
+  <meta name="description" content="Translate a visible name into the exact identifier that a mod can use.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="find-the-right-id" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Find the right ID or resource path</h1>
+<p class="lead">Translate a visible name into the exact identifier that a mod can use.</p>
+<h2 id="distinguish">Identify what you found</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Example</th><th scope="col">What it is</th><th scope="col">Where to use it</th></tr></thead><tbody><tr><td><code>Brookhatten Cola</code></td><td>Display label</td><td>Menus and player-facing text</td></tr><tr><td><code>my_first_mod_cola</code></td><td>Registered item ID</td><td>Crafting inputs and outputs, inventory checks, and shop lists</td></tr><tr><td><code>res://resources/items/soda_can.tres</code></td><td>Logical game resource path</td><td>Godot resource loading and overlays</td></tr><tr><td><code>res://mods/my_first_mod/main.gd</code></td><td>Mounted mod path</td><td>Entry errors and references from another script</td></tr><tr><td><code>resources/items/soda_can.tres.remap</code></td><td>File inside the exported PCK</td><td>Reference browsing and tracing the export target</td></tr></tbody></table></div>
+<h2 id="lookup">Trace a stock item</h2>
+<ol><li>Search <code>soda_can</code> in the <a href="game-catalogs.html?table=items&q=soda_can">item catalog</a>. Copy the ID for <code>hood.items.get_item</code> or <code>derive</code>.</li><li>Use <strong>View path</strong> to open the corresponding results in the PCK browser. The remap is a packaging entry. The logical <code>res://</code> path is the one normally used by a mod.</li><li>If you need the implementation that consumes the item, look up <code>ItemData</code> and <code>ItemDB</code> in the <a href="source-atlas.html#items">source atlas</a>.</li><li>Check the type and exact spelling when an item loads in one place but fails as a patch literal elsewhere.</li></ol>
+<h2 id="trace-a-vehicle">Trace a vehicle</h2>
+<p>Search <code>sedan</code> in the <a href="game-catalogs.html?table=vehicles&q=sedan">dealer catalog</a>. The dealer ID and scene path occupy different fields in a dealer record. For NPCs, marker nodes, and resources not included in the live catalogs, start with the PCK browser and verify the actual authored ID or node path in local source.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

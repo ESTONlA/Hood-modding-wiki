@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to mod HOOD for beginners | HOOD Modding Wiki</title>
+  <meta name="description" content="Native modding documentation for HOOD.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="sirwise-tutorial" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>How to mod HOOD for beginners</h1>
+<p class="lead">By <strong>SirWise</strong>. Written for HOOD 0.14.38. Published here with permission.</p>
+<p>You don't need to know how to code. If you can make a folder and copy and paste text, you can have a mod running in about ten minutes. This is the short guide shared in the official HOOD Discord, formatted for the wiki.</p>
+<h2 id="what-a-mod-is">What a mod actually is</h2>
+<p>A mod is a folder with a couple of text files. <code>mod.json</code> is the ID card. <code>main.gd</code> is your code. Add whatever models, pictures, and sounds you need. HOOD's built-in loader reads your mods and runs the ones you've enabled. GDScript is the language from Godot, and a text editor is enough for these examples.</p>
+<p>If switching from the old community loader, move its <code>override.cfg</code> and <code>hood_modloader</code> folder out of the installation before using the built-in Mods page. Keep a backup of anything you want to restore.</p>
+<h2 id="setup">Get your stuff set up</h2>
+<ol>
+<li>Turn on Windows file extensions in <strong>File Explorer &rarr; View &rarr; Show &rarr; File name extensions</strong>. Check that the manifest is <code>mod.json</code>.</li>
+<li>Use a text editor such as <a href="https://code.visualstudio.com/">VS Code</a>. The godot-tools extension helps with GDScript.</li>
+<li>Copy your saves somewhere safe and make a test slot.</li>
+<li>Enable <strong>Settings &rarr; Debug Tools</strong>, then press <strong>F3</strong> in game for spawn, time, and weather controls. The <strong>Wipe Save</strong> button deletes the save.</li>
+<li>For custom assets, use Blender to export <code>.glb</code> models and an audio editor such as Audacity for sound files.</li>
+</ol>
+
+<pre data-language="text"><code>Local mods    C:\Program Files (x86)\Steam\steamapps\common\HOOD\mods
+User data     %APPDATA%\Godot\app_userdata\HOOD
+Workshop      C:\Program Files (x86)\Steam\steamapps\workshop\content\5165390</code></pre>
+
+<p>These paths assume Steam's default library. Create the <code>mods</code> folder if it's missing.</p>
+<h2 id="first-mod">Your first mod</h2>
+<p>Make a folder called <code>my_first_mod</code> under <code>mods</code> and put these two files inside it.</p>
+<h3 id="cola-manifest">mod.json</h3>
+
+<pre data-language="json"><code>{
+  &quot;id&quot;: &quot;my_first_mod&quot;,
+  &quot;name&quot;: &quot;My First Mod&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;YourName&quot;,
+  &quot;description&quot;: &quot;My very first HOOD mod.&quot;,
+  &quot;entry&quot;: &quot;main.gd&quot;,
+  &quot;kind&quot;: &quot;gameplay&quot;,
+  &quot;mod_api&quot;: 1,
+  &quot;game_version&quot;: &quot;0.14.38&quot;
+}</code></pre>
+<h3 id="cola-entry">main.gd</h3>
+<pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.player_ready.connect(func(_player: Node) -&gt; void:
+        hood.ui.toast(&quot;My First Mod is running!&quot;, 1))
+    hood.items.derive(&amp;&quot;soda_can&quot;, &amp;&quot;my_first_mod_cola&quot;, {
+        &quot;display_name&quot;: &quot;Brookhatten Cola&quot;,
+        &quot;description&quot;: &quot;Tastes like the river.&quot;,
+        &quot;buy_price&quot;: 15,
+        &quot;hunger_restore&quot;: &quot;*3&quot;,
+        &quot;health_restore&quot;: 40.0,
+    }, mod[&quot;id&quot;])</code></pre>
+
+<p><code>_mod_init</code> is what the game calls when the mod starts. <code>hood</code> is your toolbox. <code>derive</code> copies an existing item and changes the fields you give it. <code>"*3"</code> means three times the old value. Look for Brookhatten Cola in the gas station and grocery store or spawn one with F3.</p>
+<h3 id="enable">Turn it on</h3>
+<ol><li>Open <strong>MODS</strong> from the title screen.</li><li>Flip the switch on your mod and approve the code prompt.</li><li>Load your test save. Look for the toast, then buy or spawn a cola.</li></ol>
+<h3 id="iteration">The loop you'll do a thousand times</h3>
+<p>Save a change, fully close and relaunch the game, and check the MODS page. File changes can require fresh approval. Re-enable the mod if needed, restart when prompted for patches, and test again. Change one thing at a time.</p>
+<h2 id="gdscript">Just enough code to get by</h2>
+
+<pre data-language="gdscript"><code>const PRICE := 50
+var cans_sold := 0
+
+func sell(amount: int) -&gt; void:
+    cans_sold += amount
+    if cans_sold &gt; 10:
+        print(&quot;we&#x27;re rich&quot;)</code></pre>
+
+<ul><li>Indent inside functions. Use tabs or spaces consistently.</li><li><code>#</code> starts a comment. <code>"text"</code> is a string and <code>&amp;"soda_can"</code> is a <code>StringName</code>.</li><li><code>[1, 2]</code> is an array and <code>{"price": 15}</code> is a dictionary. Capitalization matters.</li><li>When a method is reached through the untyped <code>hood</code> parameter, write <code>var car = ...</code> or <code>var car: String = ...</code>. <code>:=</code> needs a type GDScript can infer.</li></ul>
+<h2 id="manifest">mod.json, the important bits</h2>
+<ul><li><code>id</code> is the stable identifier. Use lowercase letters, digits, and underscores. Keep it after publishing.</li><li><code>version</code> identifies the release. Bump it on updates.</li><li><code>kind</code> is <code>client</code> for local-only changes or <code>gameplay</code> for shared changes.</li><li><code>game_version</code> is the minimum HOOD version the loader accepts for the mod.</li><li><code>patches</code> lists edits to game scripts. Keep the assigned <code>workshop_id</code> when updating a published item.</li></ul>
+<h2 id="items">Make an item</h2>
+<p>Use a prefix based on your mod ID. This snippet goes inside <code>_mod_init</code>.</p>
+
+<pre data-language="gdscript"><code>hood.items.derive(&amp;&quot;knife&quot;, &amp;&quot;my_first_mod_machete&quot;, {
+    &quot;display_name&quot;: &quot;Machete&quot;,
+    &quot;buy_price&quot;: 120,
+    &quot;damage&quot;: &quot;*2&quot;,
+    &quot;attack_cooldown&quot;: 0.5,
+    &quot;hand_scale&quot;: Vector3(1.5, 1.5, 1.5),
+}, mod[&quot;id&quot;])</code></pre>
+
+<p>Common fields include <code>display_name</code>, <code>description</code>, <code>buy_price</code>, <code>sell_value</code>, <code>max_stack</code>, <code>illegal</code>, <code>hunger_restore</code>, <code>health_restore</code>, <code>damage</code>, <code>attack_cooldown</code>, <code>attack_range</code>, <code>magazine_size</code>, <code>automatic</code>, <code>icon</code>, <code>world_scene</code>, and <code>hand_scene</code>.</p>
+<h3 id="model-and-icon">Use your own model and icon</h3>
+
+<pre data-language="gdscript"><code>var model: PackedScene = hood.assets.scene(&quot;models/bat.glb&quot;, mod[&quot;_dir&quot;])
+var icon: Texture2D = hood.assets.texture(&quot;bat.png&quot;, mod[&quot;_dir&quot;])</code></pre>
+
+<p>Pass them as values for <code>world_scene</code>, <code>hand_scene</code>, and <code>icon</code> as appropriate.</p>
+<h3 id="recipe">Make a recipe</h3>
+
+<pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    var recipe := RecipeData.new()
+    recipe.id = &amp;&quot;example_cola_recipe&quot;
+    recipe.display_name = &quot;Brookhatten Cola&quot;
+    recipe.input_a_id = &amp;&quot;water_bottle&quot;
+    recipe.input_a_count = 1
+    recipe.input_b_id = &amp;&quot;snack_candy_bar&quot;
+    recipe.input_b_count = 1
+    recipe.output_id = &amp;&quot;my_first_mod_cola&quot;
+    recipe.output_count = 2
+    hood.items.add_recipe(recipe, mod[&quot;id&quot;])</code></pre>
+
+<h2 id="gun">Make a gun</h2>
+<p>First-person arms use the weapon item ID. A pistol variant needs its own view tied to the new ID. Put the inner class below <code>extends Node</code>. Add the derive call and the hook inside <code>_mod_init</code>.</p>
+
+<pre data-language="gdscript"><code>class HandCannonView extends PistolViewmodel:
+    func _weapon_id() -&gt; StringName:
+        return &amp;&quot;my_first_mod_hand_cannon&quot;</code></pre>
+<pre data-language="gdscript"><code>hood.items.derive(&amp;&quot;pistol&quot;, &amp;&quot;my_first_mod_hand_cannon&quot;, {
+    &quot;display_name&quot;: &quot;Hand Cannon&quot;,
+    &quot;damage&quot;: &quot;*2&quot;,
+    &quot;magazine_size&quot;: 6,
+    &quot;attack_cooldown&quot;: 0.4,
+}, mod[&quot;id&quot;])
+Player.ready_hooks.append(func(player: Player) -&gt; void:
+    if not player.is_local:
+        return
+    var view := HandCannonView.new()
+    view.name = &quot;HandCannonView&quot;
+    view.transform = player.pistol_view.transform
+    player.add_gun_view(view)
+    var from := player.pistol_view.get_node(&quot;Model&quot;) as Node3D
+    (view.get_node(&quot;Model&quot;) as Node3D).transform = from.transform)</code></pre>
+
+<p>For a rifle or shotgun, see <code>RifleViewmodel</code> and <code>player.rifle_view</code>, or <code>ShotgunViewmodel</code> and <code>player.shotgun_view</code>. These are game implementation details, so recheck the hooks on a new build.</p>
+<h2 id="car">Make a car</h2>
+
+<pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    var scene: String = hood.vehicles.derive(&quot;example_street_rocket&quot;, &quot;res://scenes/vehicles/sedan.tscn&quot;, {
+        &quot;display_name&quot;: &quot;Street Rocket&quot;,
+        &quot;max_speed&quot;: &quot;*1.6&quot;,
+        &quot;engine_power&quot;: &quot;*2&quot;,
+    }, mod[&quot;id&quot;])
+    if scene.is_empty():
+        hood.log_error(&quot;Could not derive the Street Rocket.&quot;, mod[&quot;id&quot;])
+        return
+    hood.vehicles.add_to_dealer({
+        &quot;id&quot;: &amp;&quot;example_street_rocket&quot;,
+        &quot;scene&quot;: scene,
+        &quot;name&quot;: &quot;Street Rocket&quot;,
+        &quot;price&quot;: 15000,
+        &quot;glyph&quot;: &amp;&quot;car&quot;,
+        &quot;blurb&quot;: &quot;A sedan with a bad attitude.&quot;,
+    }, mod[&quot;id&quot;])</code></pre>
+
+<p>Other bases include <code>basic_car</code>, <code>hatchback</code>, <code>usps_van</code>, <code>sedan2</code>, and <code>base_van</code>. Check the exact scene path in the <a href="pck-reference.html">PCK browser</a>.</p>
+<h2 id="phone-and-quest">Make a phone app and quest</h2>
+
+<pre data-language="gdscript"><code>extends Node
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.phone.add_app({
+        &quot;id&quot;: &quot;example_cola_phone&quot;,
+        &quot;label&quot;: &quot;Cola&quot;,
+        &quot;glyph&quot;: &amp;&quot;cash&quot;,
+        &quot;build&quot;: func(page: VBoxContainer, ui) -&gt; void:
+            page.add_child(ui.title(&quot;COLA CO&quot;))
+            page.add_child(ui.button(&quot;What is this?&quot;, func() -&gt; void:
+                hood.ui.toast(&quot;Look for Brookhatten Cola in food shops.&quot;, 0)))
+            page.add_child(ui.back_hint()),
+    }, mod[&quot;id&quot;])
+    hood.quests.add({
+        &quot;id&quot;: &quot;example_cola_quest&quot;,
+        &quot;title&quot;: &quot;Stay Hydrated&quot;,
+        &quot;respect&quot;: 10,
+        &quot;objectives&quot;: [
+            {&quot;id&quot;: &quot;example_cola_carry&quot;, &quot;text&quot;: &quot;Carry 3 Brookhatten Colas&quot;,
+                &quot;when&quot;: {&quot;kind&quot;: &quot;has_item&quot;, &quot;item&quot;: &quot;my_first_mod_cola&quot;, &quot;count&quot;: 3}},
+            {&quot;id&quot;: &quot;example_cola_bank&quot;, &quot;text&quot;: &quot;Have $500 in the bank&quot;,
+                &quot;show_if&quot;: [&quot;example_cola_carry&quot;],
+                &quot;when&quot;: {&quot;kind&quot;: &quot;bank_at_least&quot;, &quot;amount&quot;: 500}},
+        ],
+    }, mod[&quot;id&quot;])</code></pre>
+
+<p><code>glyph</code> sets the icon. Try <code>ui.label</code>, <code>ui.big</code>, and <code>ui.list</code> for different content. In a quest, <code>when</code> defines completion and <code>show_if</code> controls when another step becomes visible. To give out items from a button in co-op, send a request to the host.</p>
+<h2 id="jobs">Change a phone job</h2>
+<p>Adjust a template used by an existing job. Templates supply data, while the built-in job logic defines what the board offers and what the steps do.</p>
+
+<pre data-language="gdscript"><code>var job: Dictionary = hood.jobs.template(&amp;&quot;courier&quot;)
+job[&quot;title&quot;] = &quot;Midnight Courier&quot;
+job[&quot;base&quot;] = 400
+hood.jobs.add_template(&quot;courier&quot;, job, mod[&quot;id&quot;])</code></pre>
+
+<h2 id="map-and-hotkeys">Put something on the map and find your coordinates</h2>
+<p>The first vector sets the size. The vector inside <code>Transform3D</code> sets its position. Call <code>hood.world.add_scene(model, where, mod["id"])</code> for your own scene. Press F6 in the example and look in <code>godot.log</code>. The game already uses F1, F3, and F4.</p>
+
+<pre data-language="gdscript"><code>extends Node
+
+var _hood
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    _hood = hood
+    hood.world.add_block(Vector3(6, 0.4, 6), Transform3D(Basis(), Vector3(12, 0.2, 58)),
+        Color.ORANGE, mod[&quot;id&quot;])
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    var key := event as InputEventKey
+    if key == null or not key.pressed or key.echo or key.keycode != KEY_F6:
+        return
+    if UIManager.gameplay_has_focus():
+        print(&quot;World position: &quot;, _hood.world.player_position())</code></pre>
+
+<h2 id="sounds-and-replacements">Sounds and simple replacements</h2>
+
+<pre data-language="gdscript"><code>Sfx.register(&amp;&quot;my_first_mod_burp&quot;, hood.assets.sound(&quot;burp.ogg&quot;, mod[&quot;_dir&quot;]))
+Sfx.play_ui(&amp;&quot;my_first_mod_burp&quot;)</code></pre>
+
+<p>To swap an existing icon, put your PNG at <code>my_first_mod/replace/assets/UI/Item_Icons/soda_can.png</code>. A media-only replacement can use <code>"kind": "client"</code> and omit the entry script. Keep the directory after <code>replace/</code> identical to the game's path.</p>
+<h2 id="saving">Save settings</h2>
+<p>Keep mod-owned settings in a unique <code>user://</code> file. A write to the installed mod directory can change its fingerprint and trigger another approval. Define <code>_mod_settings(box, hood)</code> to provide a settings panel. See the <a href="mod-examples.html#example_mod_settings">downloadable settings example</a>.</p>
+<h2 id="patches">Change game code with a patch</h2>
+<p>Set <code>"patches": "patches.json"</code> in the manifest and add this file next to it. This patch goes with the machete example above.</p>
+
+<pre data-language="json"><code>[
+  {
+    &quot;script&quot;: &quot;res://scripts/npc/npc.gd&quot;,
+    &quot;desc&quot;: &quot;Hardware store sells the machete&quot;,
+    &quot;find&quot;: &quot;const HARDWARE_STOCK: Array[StringName] = [&quot;,
+    &quot;replace&quot;: &quot;const HARDWARE_STOCK: Array[StringName] = [\n\t&amp;\&quot;my_first_mod_machete\&quot;,&quot;
+  }
+]</code></pre>
+
+<ul><li><code>find</code> and <code>replace</code> swap exact source text. The default targets the first match.</li><li><code>func</code> and <code>prepend</code> add lines to the start of a named function.</li><li><code>append</code> adds code at the end of the script.</li><li><code>regex</code> and <code>replace</code> match a pattern.</li></ul>
+<p>In JSON, use <code>\n</code>, <code>\t</code>, and <code>\"</code> for a newline, tab, and quote. Target a small, unique span of text and check the exact match again after a game update. If a resulting script fails to compile, the loader can disable that script's patch set on the next start. Test with other mods that touch it.</p>
+<h2 id="read-game-source">Read the game's code locally</h2>
+<p>Make a local <code>dump_source</code> mod with a unique ID and the same manifest format as the first mod. Disable other mods and restart before dumping if you want to inspect original scripts. The output belongs under your own <code>user://hood_source</code> folder. Keep the game's copied source local.</p>
+
+<pre data-language="gdscript"><code>extends Node
+
+const OUT := &quot;user://hood_source&quot;
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+    hood.log_info(&quot;copied %d scripts&quot; % _copy_folder(&quot;res://scripts&quot;, hood), mod[&quot;id&quot;])
+
+
+func _copy_folder(folder: String, hood) -&gt; int:
+    var count := 0
+    for file: String in DirAccess.get_files_at(folder):
+        if file.get_extension() != &quot;gd&quot;:
+            continue
+        var path := folder.path_join(file)
+        var source: String = hood.game_source(path)
+        if source.is_empty():
+            continue
+        var target := OUT.path_join(path.trim_prefix(&quot;res://&quot;))
+        if DirAccess.make_dir_recursive_absolute(target.get_base_dir()) != OK:
+            continue
+        var copy := FileAccess.open(target, FileAccess.WRITE)
+        if copy == null:
+            continue
+        copy.store_string(source)
+        count += 1
+    for sub: String in DirAccess.get_directories_at(folder):
+        count += _copy_folder(folder.path_join(sub), hood)
+    return count</code></pre>
+
+<p>Open <code>%APPDATA%\Godot\app_userdata\HOOD\hood_source</code> in VS Code and use Ctrl+Shift+F. Start with <code>scripts/modding/api/</code>. The site also offers a <a href="pck-reference.html">complete pack path and symbol index</a>.</p>
+<h2 id="coop">Co-op</h2>
+<p>Gameplay mods belong on the host and all clients, using matching mod IDs and versions. Client mods should only change local presentation. Treat money, items, and shared spawning as host-controlled. Give the host a request with <code>hood.net.send_to_host</code> and handle it with <code>hood.net.on</code>.</p>
+
+<pre data-language="gdscript"><code># Inside _mod_init on every peer.
+hood.net.on(mod[&quot;id&quot;], &quot;want_cola&quot;, func(from_id: int, _data: Variant) -&gt; void:
+    if not hood.net.is_host():
+        return
+    var player := NetUtil.player_for_peer(from_id)
+    if not is_instance_valid(player):
+        return
+    # Check price, distance, and request frequency here before calling give.
+)
+# Run from the client button.
+hood.net.send_to_host(&quot;my_first_mod&quot;, &quot;want_cola&quot;)</code></pre>
+
+<p>See <a href="mod-examples.html#example_host_ping">Host Message Example</a> for a connection test without a gameplay reward.</p>
+<h2 id="mod-guard">Mod Guard</h2>
+<p>The loader scans the files before running a mod. Files such as <code>.exe</code>, <code>.dll</code>, <code>.bat</code>, <code>.ps1</code>, <code>.py</code>, and <code>.js</code> are refused inside a mod. Network access, launching external programs, access outside the game's directories, and nested archives can trigger warnings or refusal depending on the finding. Keep a root <code>preview.png</code> at or below 1 MiB.</p>
+<h2 id="broken">It's broken, now what?</h2>
+<p>Look at <code>mods_log.txt</code> for discovery, approvals, and patches. Look in <code>logs\godot.log</code> for script errors and <code>print()</code>. A path like <code>res://mods/my_first_mod/main.gd:12</code> points to line 12. Start with the first error.</p>
+<ul><li>Missing from MODS? Check for <code>mod.json.txt</code> or extra folder nesting.</li><li>Bad JSON? Look for a missing or extra comma near the line reported.</li><li>Duplicate ID? Move backup folders out of the scanned locations and check Workshop.</li><li>Patch text missing? Compare with the exact source for your game build.</li><li>Can't join? Compare the host and client gameplay mod sets and versions.</li><li>Crash on startup? Use Steam launch option <code>--no-mods</code>, then re-enable mods one at a time.</li></ul>
+<h2 id="workshop">Put it on the Workshop</h2>
+<ol><li>Bump the version and test your mod alone and with the mods you support. Clear test assets and backups out of the mod folder and add a preview.</li><li>Open <strong>MODS &rarr; your mod &rarr; PUBLISH TO WORKSHOP</strong>. Set title, description, tags, and visibility. <strong>Only Me</strong> is useful for checking the page first.</li><li>Accept the Workshop agreement if Steam prompts you. Follow any approval requirements shown for your item.</li><li>For updates, retain <code>workshop_id</code>, check that the update dialog targets the existing page, review visibility, and enter the change notes.</li></ol>
+<p>Keep your full Workshop description in a separate file so you can paste it back when updating. Search for <code># TESTING</code> before shipping. Keep per-frame work in <code>_process</code> light. Check asset licenses and credit contributors as required.</p>
+<h2 id="api-cheat-sheet">Cheat sheet for hood</h2>
+
+<pre data-language="text"><code>hood.items.derive(base, new_id, changes, id)
+hood.items.add_recipe(recipe, id)
+hood.items.give(item, count)
+hood.items.spawn_pickup(item, count, position)
+hood.vehicles.derive(car_id, scene, changes, id)
+hood.vehicles.add_to_dealer(row, id)
+hood.vehicles.spawn_near_player(scene)
+hood.phone.add_app(app, id)
+hood.quests.add(quest, id)
+hood.quests.add_condition(kind, check)
+hood.world.add_block(size, where, color, id)
+hood.world.add_scene(scene, where, id)
+hood.world.on_ready(callback)
+hood.world.player_position()
+hood.ui.toast(text, kind)  # 0 info, 1 good, 2 warn, 3 error
+hood.ui.window(window_id, title, build)
+hood.ui.open(window_id)
+hood.ui.add_menu_button(text, callback, id)
+hood.ui.add_hud(callback, id)
+hood.ui.on_node(&quot;Npc&quot;, callback)
+hood.assets.scene / texture / sound(file, mod[&quot;_dir&quot;])
+hood.player()
+hood.is_mod_loaded(&quot;crew&quot;)
+hood.log_info(text, id)</code></pre>
+
+<p>Pass <code>mod["id"]</code> where the cheat sheet uses <code>id</code>. Give, spawn, and economy changes should run on the host. A few useful game calls and fields to look up:</p>
+
+<pre data-language="gdscript"><code>GameState.add_money(500)
+GameState.bank_add(500)
+GameState.day
+GameState.clock_hour()
+UIManager.local_player
+UIManager.gameplay_has_focus()
+Sfx.play_ui(&amp;&quot;purchase&quot;)
+WorldRuntime.spawn_npc(&amp;&quot;wanderer&quot;, position)
+Weather.server_force(Weather.State.RAIN)
+ItemDB.get_item(&amp;&quot;pistol&quot;)
+NetUtil.is_host()</code></pre>
+
+<h2 id="ids">Cheat sheet for IDs</h2>
+<dl>
+<dt>Food</dt><dd><code>burger hotdog fries pizza_slice pizza_whole donut steak_cooked instant_noodles canned_beans snack_candy_bar snack_cookies soda_can energy_drink coffee water_bottle whisky champagne</code></dd>
+<dt>Weapons and ammo</dt><dd><code>knife police_baton pistol shotgun rifle grenade trap_bomb pistol_ammo shotgun_shell rifle_ammo</code></dd>
+<dt>Tools and parts</dt><dd><code>lockpick advanced_lockpick drill gas_can skateboard metal_scrap plastic_shard screw_bag gear glass_pane battery electrical_component sheet_metal circuit_wire circuit_board power_cell</code></dd>
+<dt>Money</dt><dd><code>dlloral money_bag money_printer_small money_printer_medium money_printer_large</code></dd>
+<dt>People</dt><dd><code>wanderer resident homeless base_cop gas_vendor grocery_vendor hardware_vendor gun_vendor blackmarket_vendor pawn_vendor car_vendor casino_dealer</code></dd>
+<dt>Glyphs</dt><dd><code>gun cash card bank crew house garage shop jobs map car truck leaf key lock star gear wrench music phone skull pizza</code></dd>
+<dt>Sounds</dt><dd><code>ui_click ui_error money purchase item_pickup mission_completed phone_ring door_open gunshot explosion car_horn</code></dd>
+</dl>
+<p>Print <code>hood.items.all_ids()</code> and check <code>godot.log</code> for registered item IDs. Then try changing the cola price in your test save and see how it shows up in the shop.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

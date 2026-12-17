@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resource paths and export markers | HOOD Modding Wiki</title>
+  <meta name="description" content="Read a PCK entry correctly and find the path to use in GDScript, overlays, and troubleshooting.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="pck-path-reference" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Resource paths and export markers</h1>
+<p class="lead">Read a PCK entry correctly and find the path to use in GDScript, overlays, and troubleshooting.</p>
+<h2 id="path-types">Choose the right kind of path</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Path family</th><th scope="col">Use</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>res://</code></td><td>Game resources and mounted mod files</td><td><code>res://scenes/vehicles/sedan.tscn</code></td></tr><tr><td><code>user://</code></td><td>User data and mod settings</td><td><code>user://example_mod_settings.cfg</code></td></tr><tr><td><code>res://mods/&lt;id&gt;/</code></td><td>Files owned by a native mod</td><td><code>res://mods/my_first_mod/main.gd</code></td></tr><tr><td><code>replace/</code> under your mod</td><td>Overlay files copied to a matching game path</td><td><code>replace/assets/UI/Item_Icons/soda_can.png</code></td></tr></tbody></table></div>
+<h2 id="remaps-and-imports">Read .remap and .import files in the browser</h2>
+<p>A PCK inventory row can be a remap rather than the scene or texture itself. The row tells you how a logical source path points to an exported resource. Search for <code>sedan.tscn</code> in the <a href="pck-reference.html?q=scenes%2Fvehicles%2Fsedan.tscn">PCK browser</a>, then open the remap details. Use the logical path in your mod, without the sidecar suffix.</p>
+<h2 id="case">Debug paths one component at a time</h2>
+<p>Keep exact spelling and case for in-pack resource paths. A working OS path does not prove that the matching <code>res://</code> resource was mounted. For a raw mod asset, use the asset helper and the mod's base path. For a native Godot resource, check <code>ResourceLoader.exists</code> when diagnosing a missing file.</p>
+<h2 id="index">Know what each index answers</h2>
+<p>The <a href="pck-reference.html">PCK browser</a> lists every file entry. The <a href="game-catalogs.html">runtime catalogs</a> answer which item, recipe, dealer, job, or quest entries the base game registered. The <a href="source-atlas.html">source atlas</a> points from gameplay features to their code owners.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "example_street_rocket",
+  "name": "Street Rocket",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds a sedan variant to the vehicle dealer.",
+  "entry": "main.gd",
+  "kind": "gameplay",
+  "mod_api": 1,
+  "game_version": "0.14.38"
+}

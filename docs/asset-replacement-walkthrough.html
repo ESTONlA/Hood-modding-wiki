@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replace an item icon and add an asset | HOOD Modding Wiki</title>
+  <meta name="description" content="Copy a mod folder layout for a media-only overlay, then load a new icon from code.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="asset-replacement-walkthrough" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Replace an item icon and add an asset</h1>
+<p class="lead">Copy a mod folder layout for a media-only overlay, then load a new icon from code.</p>
+<h2 id="replace">Replace a stock soda icon</h2>
+<ol><li>Find the icon's logical path in the <a href="pck-reference.html?q=assets%2FUI%2FItem_Icons%2Fsoda_can.png">PCK browser</a>.</li><li>Prepare your own PNG, then save it as <code>replace/assets/UI/Item_Icons/soda_can.png</code> inside your mod.</li><li>Use a manifest with a unique ID and <code>"kind": "client"</code>. A media-only override folder needs no entry script.</li><li>Enable the mod, restart as requested, and check the same soda item in your inventory. Disable it and restore the base icon for comparison.</li></ol>
+<h2 id="add">Add an icon belonging to a new item</h2>
+<p>Keep the file outside the <code>replace/</code> directory when your item owns it. Load it relative to the mounted mod directory. Check for a null result before registering an override that uses it.</p>
+<pre data-language="gdscript"><code>var icon: Texture2D = hood.assets.texture(&quot;icons/cola.png&quot;, mod[&quot;_dir&quot;])
+if icon == null:
+    hood.log_error(&quot;Could not load icons/cola.png&quot;, mod[&quot;id&quot;])
+    return
+hood.items.derive(&amp;&quot;soda_can&quot;, &amp;&quot;my_mod_cola&quot;, {
+    &quot;display_name&quot;: &quot;Brookhatten Cola&quot;,
+    &quot;icon&quot;: icon,
+}, mod[&quot;id&quot;])</code></pre>
+<h2 id="diagnose">Diagnose the wrong appearance</h2>
+<p>If the stock icon persists, check the exact overlay path, restart, and temporarily disable other replacements. If an icon is missing only from a new item, check the loaded PNG and inventory resource separately. A texture is not a world mesh. Test the held and dropped representations when the mod adds models.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

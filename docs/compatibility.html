@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility and game updates | HOOD Modding Wiki</title>
+  <meta name="description" content="Keep a working baseline, check what the build changed, and isolate mod conflicts.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="compatibility" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Compatibility and game updates</h1>
+<p class="lead">Keep a working baseline, check what the build changed, and isolate mod conflicts.</p>
+<h2 id="update">After a HOOD update</h2>
+<ol><li>Record the version from the loader log and keep a copy of the old working mod.</li><li>Compare the GDScript path and method names you depend on with the current game pack index.</li><li>For each patch, verify the exact match, local indentation, and resulting script. Test with your mod alone.</li><li>Re-enable other mods that touch the same system and compare load order and resulting behavior.</li></ol>
+<h2 id="triage">Triage by symptom</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th></tr></thead><tbody><tr><td>Entry missing</td><td>Manifest path, file extension, duplicate ID, and approval</td></tr><tr><td>Patch text not found</td><td>Target build and exact source text before this mod applies</td></tr><tr><td>Patched script fails</td><td>First GDScript error and other patches to that script</td></tr><tr><td>Feature changes twice</td><td>Multiple callbacks, duplicate placement, or applying on both host and client</td></tr><tr><td>Subscribed mod looks old</td><td>Local duplicate taking precedence over the installed Workshop copy</td></tr></tbody></table></div>
+<h2 id="report">Write a reproducible report</h2>
+<p>Include game version, mod versions, host or client, expected behavior, actual behavior, a location or save state when relevant, and the first matching error. Use a copied test save for destructive reproduction steps.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>
