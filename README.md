@@ -3,15 +3,15 @@
 <!-- wiki-badges:start -->
 [![HOOD 0.14.38](https://img.shields.io/badge/HOOD-0.14.38-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#version)
 [![Native Mod API 1](https://img.shields.io/badge/Native_Mod_API-1-5b8def?style=for-the-badge&labelColor=20232a)](docs/api-overview.html)
-[![56 guides and reference chapters](https://img.shields.io/badge/Guides_%26_references-56-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#start)
-[![Wiki v1.0.0](https://img.shields.io/badge/Wiki-v1.0.0-5b8def?style=for-the-badge&labelColor=20232a)](docs/changelog.html#v1-0-0)
+[![61 guides and reference chapters](https://img.shields.io/badge/Guides_%26_references-61-5b8def?style=for-the-badge&labelColor=20232a)](docs/introduction.html#start)
+[![Wiki v1.5.0](https://img.shields.io/badge/Wiki-v1.5.0-5b8def?style=for-the-badge&labelColor=20232a)](docs/changelog.html#v1-5-0)
 [![7,898 PCK entries](https://img.shields.io/badge/PCK_entries-7898-5b8def?style=for-the-badge&labelColor=20232a)](docs/pck-reference.html)
 <!-- wiki-badges:end -->
 
 Setup notes, GDScript guides and game references for modding HOOD.
 
 <!-- wiki-count:start -->
-There are 56 guides and reference chapters covering HOOD 0.14.38 and native Mod API 1. The [PCK browser](docs/pck-reference.html) indexes all 7,898 directory entries from the installed game pack. The [game data catalogs](docs/game-catalogs.html) show IDs and values loaded by the unmodded game. The [source atlas](docs/source-atlas.html) and [exported field tables](docs/resource-fields.html) connect those values to scripts, declarations, and line numbers.
+There are 61 guides and reference chapters covering HOOD 0.14.38 and native Mod API 1. The [PCK browser](docs/pck-reference.html) indexes all 7,898 directory entries and 4,742 resource references from the installed game pack. The [game data catalogs](docs/game-catalogs.html) show IDs and values loaded by the unmodded game. The [source atlas](docs/source-atlas.html) and [344 exported fields](docs/resource-fields.html) connect those values to scripts, declarations, and line numbers.
 <!-- wiki-count:end -->
 
 Start with [SirWise's beginner tutorial](docs/sirwise-tutorial.html), shared here with permission, or follow [your first mod](docs/first-mod.html) and confirm it started in the log. The [eight downloadable example projects](docs/mod-examples.html) cover item variants, crafting, vehicles, phone apps, quests, world additions, settings, script patches, and host messages.
@@ -20,7 +20,7 @@ The [manifest guide](docs/project-structure.html) explains the files a mod needs
 
 The [wiki changelog](docs/changelog.html) tracks documentation releases. Download a [starter or checklist](docs/mod-templates.html) for your own project.
 
-For a complete walkthrough, start with [your first test session](docs/first-session.html). Then use the detailed guides for [ATM limits](docs/banking-and-atms.html), [laundering batches](docs/businesses-and-laundering.html), [vehicle upgrades](docs/vehicle-upgrades.html), or [road and prop placement](docs/pedestrian-and-road-tests.html) to trace a change from source to a repeatable test.
+For a complete walkthrough, start with [your first test session](docs/first-session.html). The [Godot scene workshop](docs/godot-scene-setup.html) goes from an empty project to a custom prop in HOOD. The [dealer vehicle tutorial](docs/vehicle-variant-walkthrough.html) takes a car from the stock scene through purchase and save tests. Other walkthroughs cover [ATM limits](docs/banking-and-atms.html), [laundering batches](docs/businesses-and-laundering.html), [vehicle upgrades](docs/vehicle-upgrades.html), and [road placement](docs/pedestrian-and-road-tests.html).
 
 Use the sidebar to move from setup and example mods to individual gameplay systems, reference tables, and testing. Site search ranks guide titles and section headings. Use the PCK browser to search resource paths and source symbols, or the game data catalogs for exact item and recipe IDs.
 

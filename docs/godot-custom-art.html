@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use your own 3D art in a HOOD scene | HOOD Modding Wiki</title>
+  <meta name="description" content="Use your own 3D art in a HOOD scene. A step-by-step HOOD modding walkthrough.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="godot-custom-art" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Use your own 3D art in a HOOD scene</h1>
+<p class="lead">Replace the starter crate's orange box with your own low-poly model. Check pivots and scale in a controlled editor scene, load the raw GLB through HOOD, and ship the few files that the game actually needs.</p>
+<p>This is Part 3 of the series. <a href="godot-scene-setup.html">Part 1 builds an editor test room</a> and <a href="godot-scene-in-hood.html">Part 2 runs a static scene in HOOD</a>. Keep those two checkpoints available while adding new dependencies.</p>
+<h2 id="design-the-test-model">Choose a model you can measure</h2>
+<p>For the first custom asset, model a wooden equipment crate with a diagonal brace across one face. Keep it roughly <code>1.2</code> wide, <code>0.8</code> tall, and <code>0.8</code> deep in the target scene. The brace gives it a front you can recognize after export. An asymmetrical detail is easier to diagnose than a perfectly symmetrical box when you want to tell a mirror from a half-turn. Use one opaque material color plus one accent. Blend shapes, animation, texture atlases, and destructible parts can wait until you have a known-good import and placement.</p>
+<p>In Blender, place the object origin at the base center, arrange the geometry so the bottom sits on the modeling floor, and apply rotation and scale when the dimensions are set. Save the original <code>.blend</code> in your authoring folder. The source file is useful for retaining your modifier stack, license notes, UV work, and editable shape. Export only the intended model as <strong>glTF Binary (.glb)</strong>. In the export dialog use the selected objects option after selecting the model pieces you intend to export. Review which material images are packed or included. Save it as <code>training_crate.glb</code> and keep the first export small enough that you can re-export it repeatedly without guessing which file is newest.</p>
+<p>Keep the model's bottom centered under the editable pivot. If you have five mesh parts selected and the export moves each by its own rotation or assigns them unexpected local transforms, inspect the imported tree rather than adding arbitrary offsets individually. For a first fixed prop, an empty root with the body panels underneath and shared scale is often enough. Export one identifiable test object again when you need to distinguish a broken hierarchy from an axis conversion problem.</p>
+<h2 id="import-and-compare">Import it into the preview project</h2>
+<p>Copy the GLB to the editor project's directory and switch back to Godot. Wait for the import to finish. You should see the file in the FileSystem dock with a model or scene icon. In the preview room, drag the GLB into the node tree next to the crate temporarily. Move the new instance sideways by about two units so you can see both models from the camera. Keep the floor, camera, and lighting fixed. Compare the height, front face, and contact with the floor from the live preview, then switch to an orthographic side view in the editor and confirm the footprint.</p>
+<p>The imported scene can contain a wrapper <code>Node3D</code> and several children, even if you expected a single mesh. Inspect their local transforms and geometry. If the crate is 100 times too big, fix units in the export or apply a documented correction on a visual wrapper. Keep the collision body at a sensible scale and adjust collision dimensions directly. If it is on its side, correct the source axes or rotate the visual wrapper once and compare it with the original export. A correction scattered across five child nodes is harder to undo when you re-export.</p>
+<p>Double-click the GLB in the FileSystem dock to inspect importer options in the editor. These options can affect how Godot's project editor turns a model source into a resource for that particular project, including settings for materials and animations. HOOD's runtime file loader handles a loose GLB through its own asset API. Treat the editor preview as a comparison aid, and check runtime behavior before relying on a choice that only exists in your local import settings. If a collision shape was generated by an editor import setting, create the shape you need explicitly in the reusable crate scene or runtime wrapper.</p>
+<p>If the two models appear the same size, compare the point where they rest on the floor. Keep the origin of the reusable prop at the base, even if a visual child needs a centimeter of correction. The placement data you surveyed in Part 2 should keep working if the geometry changes within that contract. A new pivot is a placement change and should be tested like one. After the sanity check, delete the side-by-side instance from the preview or keep a separate comparison scene in the authoring project.</p>
+<h2 id="load-glb-in-hood">Load the loose GLB in HOOD</h2>
+<p>Copy <code>training_crate.glb</code> beside <code>mod.json</code> and <code>main.gd</code>. Preserve the original <code>training_crate.tscn</code> with its built-in collision body. At runtime, load the model using <code>hood.assets.scene</code> and the mod record's <code>_dir</code>. This resolves the actual installed folder that supplied the mod, including paths you may never have in the editor. Create the known crate body in a factory, hide the orange visual, and insert the GLB's instance at the body origin. Use the same dimensions and transform you measured. If the GLB fails, use the primitive as an explicit fallback during development so you can still verify placement.</p>
+<pre data-language="gdscript"><code>extends Node
+
+const CRATE: PackedScene = preload("training_crate.tscn")
+const CRATE_POSITION := Vector3(12.0, 0.0, 58.0)
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+	var model: PackedScene = hood.assets.scene("training_crate.glb", mod["_dir"])
+	if model == null:
+		hood.log_info("GLB unavailable; placing primitive crate", mod["id"])
+		hood.world.add_scene(CRATE, Transform3D(Basis.IDENTITY, CRATE_POSITION), mod["id"])
+		return
+
+	hood.world.add_node(func() -&gt; Node3D:
+		var body := CRATE.instantiate() as StaticBody3D
+		body.position = CRATE_POSITION
+		var art := model.instantiate() as Node3D
+		if art == null:
+			return body
+		(body.get_node("Mesh") as MeshInstance3D).hide()
+		body.add_child(art)
+		return body, mod["id"])</code></pre>
+<p>This variant uses <code>add_node</code> so it can compose a new body and visual each time the world is built. The callback closes over the loaded <code>PackedScene</code>, not an already-parented visual node. If you use one visual node for several factories, it can only have one parent. This may surface as an error during the second placement or as a missing object after moving between worlds. Each factory should create fresh nodes and apply its own placement while sharing immutable resources such as meshes and materials where appropriate.</p>
+<p>If you eventually expose crate customization, avoid modifying a shared material in place for one instance unless all its copies should change. Use a material override on the relevant visual, and duplicate the resource when you need each prop to own different values. Test the first two copies with two obvious colors in one preview room. That will show whether you are editing shared data, whether the override reached the intended mesh, and whether both versions still cast the shadows you expect.</p>
+<h2 id="diagnose-art">Diagnose the art independently of placement</h2>
+<dl><dt>Orange box remains</dt><dd>Look for the fallback message and the asset loader's error. Check that the exact file name exists under the installed directory, the file is a GLB, and the loader logged the current mod. A working orange crate narrows the issue to the custom visual path.</dd>
+<dt>Crate disappears, but collision remains</dt><dd>Look for gross scale, a child transform, backface culling, a transparent material, or a mesh under an unexpected root. Restore the editor comparison scene to show the GLB beside the built-in box. Check the original file itself in a separate clean authoring project if the imported scene has stale overrides.</dd>
+<dt>The game and editor colors differ</dt><dd>Compare several times of day and lighting directions in the game. Try a neutral test material before changing the source texture. If the neutral material behaves as expected, isolate color-space usage, opacity, and embedded texture assignment one at a time. Take both screenshots from the same side so you can see whether the light or the material is changing.</dd>
+<dt>Player bumps into air beside the model</dt><dd>Temporarily show both the primitive and custom model. Check from the top and side for a misaligned frame or footprint. If art extends beyond collision by design, make that choice predictable for players. If the shape protrudes into an alley or doorway, adjust the collider or use another site.</dd>
+<dt>A second copy looks identical after editing one variant</dt><dd>Check where the copied <code>PackedScene</code> came from and whether both instances still share the material resource. Test one deliberate override on only one prop, then restart with an untouched and edited version next to each other.</dd></dl>
+<h2 id="ship-and-compare">Ship exactly what you tested</h2>
+<p>For the GLB example the runtime folder needs the three original files and the new model. Keep the Blender file, export presets, preview room, and Godot project cache in your authoring folder. A ZIP test is especially useful here. Extract the archive in a clean location, compare the filenames, and run the installed copy from a fresh HOOD launch. Leave the working folder disabled during this test. If the package runs only when a second copy of the mod is present, it may be picking up a dependency by accident.</p>
+<p>Place one crate first. If you intend to scatter dozens around the city, add a small group after the single prop passes. Compare frame time while looking at the group, looking away from it, and walking across the area where it becomes visible. Keep test conditions as similar as possible. Inspect material count, unnecessary transparency, shadow settings, collision complexity, and per-prop scripts individually when performance changes. A mesh with few polygons can still be expensive if it introduces many material surfaces, transparent layers, or complex collision. Keep colliders simple where players will never notice a more exact shape.</p>
+<p>For co-op, do one host and client test at the same coordinate, then repeat when a client joins after the host already has the city open. Record who saw and collided with the model. If the host can move through an area the client cannot, compare mod fingerprints, whether both instances registered, and whether both game copies loaded the same scene and GLB. Keep a screenshot and the startup log from each machine. For a fixed prop, coast through an ordinary session transition and verify the prop still appears once where you put it.</p>
+<p>Try a second small exercise when that works: make a bollard with an unmistakable base stripe. Set a narrow collision shape and install two instances with different yaw values. Before launching, write down where you expect the stripe on each one. The exercise tests repeatable placement, axis conversion, and reuse of the source resource. If the results disagree, vary one yaw at a time while keeping position fixed. Once both match, move the bollard beside a curb and confirm it is visible under night lighting without placing it in a walking route.</p>
+<p>For engine details, see the Godot manuals on <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html">3D scene formats</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html">import settings</a>, and <a href="https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html">runtime file loading</a>. For HOOD paths, use the <a href="pck-resource-tracing.html">PCK resource tracing walkthrough</a> and the <a href="asset-loading.html">native asset guide</a>.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

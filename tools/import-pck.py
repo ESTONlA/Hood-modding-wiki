@@ -25,10 +25,21 @@ EXPORTED_FIELD = re.compile(
     r"(?:\s*:\s*([\w.\[\], ]+?)(?=\s*(?:=|$)))?\s*(?:=\s*(.*))?$"
 )
 SCHEMA_SCRIPTS = {
+    "scripts/characters/character_visual.gd",
     "scripts/core/item_data.gd",
     "scripts/core/recipe_data.gd",
+    "scripts/gameplay/interactable.gd",
+    "scripts/npc/hostile_npc.gd",
+    "scripts/npc/police_npc.gd",
+    "scripts/player/hand_holder.gd",
+    "scripts/player/player.gd",
+    "scripts/props/swing_door.gd",
+    "scripts/vehicles/mavs_traffic_path.gd",
     "scripts/vehicles/vehicle.gd",
+    "scripts/world/world_runtime.gd",
 }
+RESOURCE_LITERAL = re.compile(r"""(["'])res://([^"'\r\n]+)\1""")
+REFERENCE_TYPES = {".gd", ".gdshader", ".tscn", ".tres", ".json", ".import", ".remap", ".cfg"}
 
 
 def exported_fields(source):
@@ -64,6 +75,7 @@ def inspect_pack(filename):
         cursor = directory + 4
         entries = []
         seen = set()
+        references = {}
         for _ in range(count):
             length = struct.unpack_from("<I", pack, cursor)[0]
             cursor += 4
@@ -80,6 +92,9 @@ def inspect_pack(filename):
             row = {"path": name, "bytes": size, "group": group, "type": extension or "(none)"}
             if entry_flags:
                 row["flags"] = entry_flags
+            if extension in REFERENCE_TYPES and not entry_flags:
+                source = pack[base + offset:base + offset + size].decode("utf-8-sig")
+                references[name] = {match[2] for match in RESOURCE_LITERAL.finditer(source)}
             if extension in {".gd", ".json", ".import", ".remap"} and not entry_flags:
                 payload = pack[base + offset:base + offset + size]
                 if extension == ".gd":
@@ -112,6 +127,20 @@ def inspect_pack(filename):
             entries.append(row)
         if len(entries) != count:
             raise ValueError("Directory count does not match the catalog")
+        aliases = {
+            name.rsplit(".", 1)[0]: name
+            for name in sorted(seen)
+            if name.endswith((".import", ".remap"))
+        }
+        for row in entries:
+            path = row["path"]
+            targets = set()
+            for literal in references.get(path, ()):
+                target = literal if literal in seen else aliases.get(literal)
+                if target and target != path:
+                    targets.add(target)
+            if targets:
+                row["references"] = sorted(targets)
         return {
             "engine": f"{major}.{minor}.{patch}",
             "sha256": hashlib.sha256(pack).hexdigest(),

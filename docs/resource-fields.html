@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exported resource and vehicle fields | HOOD Modding Wiki</title>
-  <meta name="description" content="Look up declared fields on ItemData, RecipeData, and the base Vehicle script.">
+  <meta name="description" content="Look up exported fields from HOOD's items, vehicles, doors, characters, traffic, and world scripts.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -23,12 +23,43 @@
       <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
       <article>
 <h1>Exported resource and vehicle fields</h1>
-<p class="lead">Look up declared fields on ItemData, RecipeData, and the base Vehicle script.</p>
+<p class="lead">Look up 344 exported fields across 12 scripts in the HOOD 0.14.38 pack, with types, scalar defaults, and declaration lines.</p>
 <h2 id="read-fields">Read a declaration before changing it</h2>
 <p>A field name is useful in a <code>props</code> dictionary only if the underlying resource or script supports it. The generated tables list declarations from the installed pack, including exported groups, declared types, scalar defaults, and annotation arguments. Asset-specific values can differ from script defaults.</p>
 <p>The <strong>Line</strong> column refers to the original GDScript. An export annotation can guide the inspector, but a separate game rule may clamp the value again or depend on other fields. Use <a href="game-catalogs.html">the live stock catalogs</a> when comparing actual base items and recipes.</p>
+<p>For scene work, compare <a href="#interactable">Interactable</a> prompt and interaction fields with <a href="#swing_door">SwingDoor</a> motion, locking, and model fields. For street changes, <a href="#mavs_traffic_path">traffic paths</a> define spawn and route settings separately from the <a href="#vehicle">vehicle</a> tuning fields. For visuals, look up <a href="#character_visual">character animation and pose settings</a> or <a href="#world_runtime">world lighting and cloud controls</a>. These are Inspector declarations. An existing packed scene can override their defaults, and some values are read only at specific points in a node's lifecycle.</p>
 <h2 id="schemas">Declared fields by script</h2>
 <!-- schema:start -->
+<h3 id="character_visual">character_visual</h3>
+<p><code>res://scripts/characters/character_visual.gd</code> · 26 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>model_scene</code></td><td>Model</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>257</td></tr>
+<tr><td><code>idle_override</code></td><td>Anim playback</td><td><code>StringName</code></td><td>—</td><td>—</td><td>265</td></tr>
+<tr><td><code>idle_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>274</td></tr>
+<tr><td><code>walk_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>275</td></tr>
+<tr><td><code>jog_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>276</td></tr>
+<tr><td><code>crouch_idle_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>277</td></tr>
+<tr><td><code>crouch_walk_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>278</td></tr>
+<tr><td><code>fall_anim_speed</code></td><td>Anim playback</td><td><code>float</code></td><td>1.0</td><td>—</td><td>279</td></tr>
+<tr><td><code>blend_seconds</code></td><td>Blend times (seconds)</td><td><code>float</code></td><td>0.2</td><td>—</td><td>283</td></tr>
+<tr><td><code>gait_blend_seconds</code></td><td>Blend times (seconds)</td><td><code>float</code></td><td>0.25</td><td>—</td><td>285</td></tr>
+<tr><td><code>air_blend_seconds</code></td><td>Blend times (seconds)</td><td><code>float</code></td><td>0.15</td><td>—</td><td>287</td></tr>
+<tr><td><code>pose_blend_seconds</code></td><td>Blend times (seconds)</td><td><code>float</code></td><td>0.3</td><td>—</td><td>289</td></tr>
+<tr><td><code>overlay_blend_seconds</code></td><td>Blend times (seconds)</td><td><code>float</code></td><td>0.12</td><td>—</td><td>291</td></tr>
+<tr><td><code>idle_below</code></td><td>Speed bands (m/s)</td><td><code>float</code></td><td>0.22</td><td>—</td><td>294</td></tr>
+<tr><td><code>walk_full_at</code></td><td>Speed bands (m/s)</td><td><code>float</code></td><td>1.4</td><td>—</td><td>296</td></tr>
+<tr><td><code>jog_at_or_above</code></td><td>Speed bands (m/s)</td><td><code>float</code></td><td>4.4</td><td>—</td><td>298</td></tr>
+<tr><td><code>jog_blend_width</code></td><td>Speed bands (m/s)</td><td><code>float</code></td><td>1.0</td><td>—</td><td>300</td></tr>
+<tr><td><code>sit_hip_lift</code></td><td>Sitting</td><td><code>float</code></td><td>0.04</td><td>—</td><td>307</td></tr>
+<tr><td><code>head_pitch_limit</code></td><td>Aim offset</td><td><code>float</code></td><td>—</td><td>—</td><td>311</td></tr>
+<tr><td><code>head_yaw_limit</code></td><td>Aim offset</td><td><code>float</code></td><td>—</td><td>—</td><td>313</td></tr>
+<tr><td><code>armed_body_pitch</code></td><td>Aim offset</td><td><code>float</code></td><td>0.4</td><td>0.0, 1.0, 0.05</td><td>315</td></tr>
+<tr><td><code>armed_body_yaw</code></td><td>Aim offset</td><td><code>float</code></td><td>0.45</td><td>0.0, 1.0, 0.05</td><td>317</td></tr>
+<tr><td><code>look_follow_idle</code></td><td>Aim offset</td><td><code>float</code></td><td>5.0</td><td>—</td><td>319</td></tr>
+<tr><td><code>look_follow_move</code></td><td>Aim offset</td><td><code>float</code></td><td>14.0</td><td>—</td><td>321</td></tr>
+<tr><td><code>pitch_sign</code></td><td>Aim offset</td><td><code>float</code></td><td>-1.0</td><td>—</td><td>323</td></tr>
+<tr><td><code>yaw_sign</code></td><td>Aim offset</td><td><code>float</code></td><td>1.0</td><td>—</td><td>325</td></tr>
+</tbody></table></div>
 <h3 id="item_data">item_data</h3>
 <p><code>res://scripts/core/item_data.gd</code> · 81 exported fields</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
@@ -131,6 +162,186 @@
 <tr><td><code>craft_time</code></td><td>Gating</td><td><code>float</code></td><td>1.2</td><td>—</td><td>29</td></tr>
 <tr><td><code>station</code></td><td>Gating</td><td><code>StringName</code></td><td>—</td><td>—</td><td>31</td></tr>
 </tbody></table></div>
+<h3 id="interactable">interactable</h3>
+<p><code>res://scripts/gameplay/interactable.gd</code> · 16 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>display_name</code></td><td>Prompt</td><td><code>String</code></td><td>—</td><td>—</td><td>18</td></tr>
+<tr><td><code>name_context</code></td><td>Prompt</td><td><code>StringName</code></td><td>—</td><td>—</td><td>22</td></tr>
+<tr><td><code>verb</code></td><td>Prompt</td><td><code>String</code></td><td>—</td><td>—</td><td>23</td></tr>
+<tr><td><code>enabled</code></td><td>Prompt</td><td><code>bool</code></td><td>true</td><td>—</td><td>24</td></tr>
+<tr><td><code>interact_priority</code></td><td>Prompt</td><td><code>int</code></td><td>0</td><td>—</td><td>27</td></tr>
+<tr><td><code>opens_window</code></td><td>Prompt</td><td><code>StringName</code></td><td>—</td><td>—</td><td>30</td></tr>
+<tr><td><code>max_distance</code></td><td>Prompt</td><td><code>float</code></td><td>2.8</td><td>—</td><td>32</td></tr>
+<tr><td><code>hold_time</code></td><td>Prompt</td><td><code>float</code></td><td>0.0</td><td>—</td><td>34</td></tr>
+<tr><td><code>prompt_height_offset</code></td><td>Prompt</td><td><code>float</code></td><td>0.0</td><td>—</td><td>37</td></tr>
+<tr><td><code>prompt_key</code></td><td>Prompt</td><td><code>String</code></td><td>—</td><td>—</td><td>40</td></tr>
+<tr><td><code>marker_hollow</code></td><td>Prompt</td><td><code>bool</code></td><td>false</td><td>—</td><td>43</td></tr>
+<tr><td><code>sound_on_interact</code></td><td>Feedback</td><td><code>StringName</code></td><td>—</td><td>—</td><td>46</td></tr>
+<tr><td><code>sound_db</code></td><td>Feedback</td><td><code>float</code></td><td>-8.0</td><td>—</td><td>49</td></tr>
+<tr><td><code>sound_max_db</code></td><td>Feedback</td><td><code>float</code></td><td>3.0</td><td>—</td><td>50</td></tr>
+<tr><td><code>punch_on_interact</code></td><td>Feedback</td><td><code>bool</code></td><td>true</td><td>—</td><td>52</td></tr>
+<tr><td><code>visual_root_path</code></td><td>Feedback</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>55</td></tr>
+</tbody></table></div>
+<h3 id="hostile_npc">hostile_npc</h3>
+<p><code>res://scripts/npc/hostile_npc.gd</code> · 18 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>lose_sight_seconds</code></td><td>General</td><td><code>float</code></td><td>18.0</td><td>—</td><td>26</td></tr>
+<tr><td><code>leash_range</code></td><td>General</td><td><code>float</code></td><td>36.0</td><td>—</td><td>29</td></tr>
+<tr><td><code>shoot_range</code></td><td>General</td><td><code>float</code></td><td>16.0</td><td>—</td><td>30</td></tr>
+<tr><td><code>resume_range</code></td><td>General</td><td><code>float</code></td><td>11.0</td><td>—</td><td>31</td></tr>
+<tr><td><code>chase_speed</code></td><td>General</td><td><code>float</code></td><td>4.2</td><td>—</td><td>32</td></tr>
+<tr><td><code>fire_interval</code></td><td>General</td><td><code>float</code></td><td>0.5</td><td>—</td><td>33</td></tr>
+<tr><td><code>shot_damage</code></td><td>General</td><td><code>float</code></td><td>20.0</td><td>—</td><td>34</td></tr>
+<tr><td><code>shot_knockback</code></td><td>General</td><td><code>float</code></td><td>2.8</td><td>—</td><td>35</td></tr>
+<tr><td><code>shot_speed</code></td><td>General</td><td><code>float</code></td><td>50.0</td><td>—</td><td>36</td></tr>
+<tr><td><code>melee_chance</code></td><td>General</td><td><code>float</code></td><td>0.45</td><td>0.0, 1.0, 0.01</td><td>37</td></tr>
+<tr><td><code>melee_range</code></td><td>General</td><td><code>float</code></td><td>1.8</td><td>—</td><td>38</td></tr>
+<tr><td><code>melee_interval</code></td><td>General</td><td><code>float</code></td><td>0.55</td><td>—</td><td>39</td></tr>
+<tr><td><code>melee_damage</code></td><td>General</td><td><code>float</code></td><td>20.0</td><td>—</td><td>40</td></tr>
+<tr><td><code>melee_knockback</code></td><td>General</td><td><code>float</code></td><td>5.0</td><td>—</td><td>44</td></tr>
+<tr><td><code>tactic_cover</code></td><td>Tactics</td><td><code>float</code></td><td>0.35</td><td>0.0, 1.0, 0.01</td><td>48</td></tr>
+<tr><td><code>tactic_crouch</code></td><td>Tactics</td><td><code>float</code></td><td>0.25</td><td>0.0, 1.0, 0.01</td><td>49</td></tr>
+<tr><td><code>tactic_hold</code></td><td>Tactics</td><td><code>float</code></td><td>0.4</td><td>0.0, 1.0, 0.01</td><td>50</td></tr>
+<tr><td><code>tactic_aggression</code></td><td>Tactics</td><td><code>float</code></td><td>0.6</td><td>0.0, 1.0, 0.01</td><td>52</td></tr>
+</tbody></table></div>
+<h3 id="police_npc">police_npc</h3>
+<p><code>res://scripts/npc/police_npc.gd</code> · 28 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>uniform</code></td><td>General</td><td><code>String</code></td><td>—</td><td>—</td><td>64</td></tr>
+<tr><td><code>vest_tint</code></td><td>General</td><td><code>Color</code></td><td>—</td><td>—</td><td>68</td></tr>
+<tr><td><code>notice_seconds</code></td><td>General</td><td><code>float</code></td><td>3.5</td><td>—</td><td>75</td></tr>
+<tr><td><code>notice_decay_seconds</code></td><td>General</td><td><code>float</code></td><td>9.0</td><td>—</td><td>77</td></tr>
+<tr><td><code>lose_sight_seconds</code></td><td>General</td><td><code>float</code></td><td>20.0</td><td>—</td><td>78</td></tr>
+<tr><td><code>leash_range</code></td><td>General</td><td><code>float</code></td><td>36.0</td><td>—</td><td>81</td></tr>
+<tr><td><code>sight_range</code></td><td>General</td><td><code>float</code></td><td>16.0</td><td>—</td><td>82</td></tr>
+<tr><td><code>sight_cone_degrees</code></td><td>General</td><td><code>float</code></td><td>68.0</td><td>—</td><td>83</td></tr>
+<tr><td><code>shoot_range</code></td><td>General</td><td><code>float</code></td><td>18.0</td><td>—</td><td>84</td></tr>
+<tr><td><code>resume_range</code></td><td>General</td><td><code>float</code></td><td>12.0</td><td>—</td><td>85</td></tr>
+<tr><td><code>chase_speed</code></td><td>General</td><td><code>float</code></td><td>4.6</td><td>—</td><td>86</td></tr>
+<tr><td><code>fire_interval</code></td><td>General</td><td><code>float</code></td><td>0.45</td><td>—</td><td>87</td></tr>
+<tr><td><code>shot_damage</code></td><td>General</td><td><code>float</code></td><td>24.0</td><td>—</td><td>88</td></tr>
+<tr><td><code>shot_knockback</code></td><td>General</td><td><code>float</code></td><td>3.0</td><td>—</td><td>89</td></tr>
+<tr><td><code>shot_speed</code></td><td>General</td><td><code>float</code></td><td>52.0</td><td>—</td><td>90</td></tr>
+<tr><td><code>melee_chance</code></td><td>General</td><td><code>float</code></td><td>0.4</td><td>0.0, 1.0, 0.01</td><td>92</td></tr>
+<tr><td><code>shotgun_chance</code></td><td>General</td><td><code>float</code></td><td>0.28</td><td>0.0, 1.0, 0.01</td><td>94</td></tr>
+<tr><td><code>melee_range</code></td><td>General</td><td><code>float</code></td><td>1.85</td><td>—</td><td>95</td></tr>
+<tr><td><code>melee_interval</code></td><td>General</td><td><code>float</code></td><td>0.55</td><td>—</td><td>96</td></tr>
+<tr><td><code>melee_damage</code></td><td>General</td><td><code>float</code></td><td>22.0</td><td>—</td><td>97</td></tr>
+<tr><td><code>melee_knockback</code></td><td>General</td><td><code>float</code></td><td>5.5</td><td>—</td><td>98</td></tr>
+<tr><td><code>tactic_cover</code></td><td>Tactics</td><td><code>float</code></td><td>0.55</td><td>0.0, 1.0, 0.01</td><td>102</td></tr>
+<tr><td><code>tactic_crouch</code></td><td>Tactics</td><td><code>float</code></td><td>0.3</td><td>0.0, 1.0, 0.01</td><td>103</td></tr>
+<tr><td><code>tactic_hold</code></td><td>Tactics</td><td><code>float</code></td><td>0.25</td><td>0.0, 1.0, 0.01</td><td>104</td></tr>
+<tr><td><code>tactic_aggression</code></td><td>Tactics</td><td><code>float</code></td><td>0.35</td><td>0.0, 1.0, 0.01</td><td>106</td></tr>
+<tr><td><code>post_zone_path</code></td><td>Post</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>112</td></tr>
+<tr><td><code>post_notice_seconds</code></td><td>Post</td><td><code>float</code></td><td>1.6</td><td>—</td><td>113</td></tr>
+<tr><td><code>post_sight_range</code></td><td>Post</td><td><code>float</code></td><td>18.0</td><td>—</td><td>115</td></tr>
+</tbody></table></div>
+<h3 id="hand_holder">hand_holder</h3>
+<p><code>res://scripts/player/hand_holder.gd</code> · 15 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>sway_amount</code></td><td>General</td><td><code>float</code></td><td>0.012</td><td>—</td><td>12</td></tr>
+<tr><td><code>sway_speed</code></td><td>General</td><td><code>float</code></td><td>6.0</td><td>—</td><td>13</td></tr>
+<tr><td><code>equip_drop</code></td><td>General</td><td><code>float</code></td><td>0.28</td><td>—</td><td>14</td></tr>
+<tr><td><code>aim_position</code></td><td>General</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>16</td></tr>
+<tr><td><code>aim_rotation_degrees</code></td><td>General</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>17</td></tr>
+<tr><td><code>aim_in_speed</code></td><td>General</td><td><code>float</code></td><td>14.0</td><td>—</td><td>18</td></tr>
+<tr><td><code>aim_out_speed</code></td><td>General</td><td><code>float</code></td><td>11.0</td><td>—</td><td>19</td></tr>
+<tr><td><code>aim_fov_narrow</code></td><td>General</td><td><code>float</code></td><td>9.0</td><td>—</td><td>21</td></tr>
+<tr><td><code>smoke_raise_seconds</code></td><td>Smoke</td><td><code>float</code></td><td>0.7</td><td>—</td><td>24</td></tr>
+<tr><td><code>smoke_hold_seconds</code></td><td>Smoke</td><td><code>float</code></td><td>0.85</td><td>—</td><td>25</td></tr>
+<tr><td><code>smoke_lower_seconds</code></td><td>Smoke</td><td><code>float</code></td><td>0.55</td><td>—</td><td>26</td></tr>
+<tr><td><code>smoke_to_mouth</code></td><td>Smoke</td><td><code>float</code></td><td>0.42</td><td>0.0, 1.0, 0.01</td><td>28</td></tr>
+<tr><td><code>smoke_hold_offset</code></td><td>Smoke</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>30</td></tr>
+<tr><td><code>smoke_hold_rotation_degrees</code></td><td>Smoke</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>31</td></tr>
+<tr><td><code>consume_sip_seconds</code></td><td>Consume</td><td><code>float</code></td><td>0.6</td><td>—</td><td>36</td></tr>
+</tbody></table></div>
+<h3 id="player">player</h3>
+<p><code>res://scripts/player/player.gd</code> · 21 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>walk_speed</code></td><td>Movement</td><td><code>float</code></td><td>3.7</td><td>—</td><td>39</td></tr>
+<tr><td><code>sprint_speed</code></td><td>Movement</td><td><code>float</code></td><td>5.9</td><td>—</td><td>40</td></tr>
+<tr><td><code>crouch_speed</code></td><td>Movement</td><td><code>float</code></td><td>1.9</td><td>—</td><td>41</td></tr>
+<tr><td><code>acceleration</code></td><td>Movement</td><td><code>float</code></td><td>13.0</td><td>—</td><td>42</td></tr>
+<tr><td><code>air_acceleration</code></td><td>Movement</td><td><code>float</code></td><td>3.0</td><td>—</td><td>43</td></tr>
+<tr><td><code>friction</code></td><td>Movement</td><td><code>float</code></td><td>15.0</td><td>—</td><td>44</td></tr>
+<tr><td><code>jump_velocity</code></td><td>Movement</td><td><code>float</code></td><td>4.5</td><td>—</td><td>45</td></tr>
+<tr><td><code>gravity_scale</code></td><td>Movement</td><td><code>float</code></td><td>1.0</td><td>—</td><td>46</td></tr>
+<tr><td><code>max_step_height</code></td><td>Movement</td><td><code>float</code></td><td>0.4</td><td>—</td><td>49</td></tr>
+<tr><td><code>pitch_limit_degrees</code></td><td>Camera</td><td><code>float</code></td><td>88.0</td><td>—</td><td>52</td></tr>
+<tr><td><code>stand_height</code></td><td>Camera</td><td><code>float</code></td><td>1.64</td><td>—</td><td>53</td></tr>
+<tr><td><code>crouch_height</code></td><td>Camera</td><td><code>float</code></td><td>1.05</td><td>—</td><td>54</td></tr>
+<tr><td><code>hunger_per_second</code></td><td>Survival</td><td><code>float</code></td><td>—</td><td>—</td><td>86</td></tr>
+<tr><td><code>max_health</code></td><td>Survival</td><td><code>float</code></td><td>100.0</td><td>—</td><td>87</td></tr>
+<tr><td><code>ragdoll_seconds</code></td><td>Survival</td><td><code>float</code></td><td>2.8</td><td>—</td><td>112</td></tr>
+<tr><td><code>death_ragdoll_seconds</code></td><td>Survival</td><td><code>float</code></td><td>3.6</td><td>—</td><td>113</td></tr>
+<tr><td><code>lose_inventory_on_death</code></td><td>Survival</td><td><code>bool</code></td><td>true</td><td>—</td><td>116</td></tr>
+<tr><td><code>keep_on_death</code></td><td>Survival</td><td><code>PackedStringArray</code></td><td>—</td><td>—</td><td>118</td></tr>
+<tr><td><code>death_cam_distance</code></td><td>Survival</td><td><code>float</code></td><td>2.55</td><td>—</td><td>153</td></tr>
+<tr><td><code>death_cam_height</code></td><td>Survival</td><td><code>float</code></td><td>1.25</td><td>—</td><td>154</td></tr>
+<tr><td><code>death_cam_rise_speed</code></td><td>Survival</td><td><code>float</code></td><td>0.32</td><td>—</td><td>155</td></tr>
+</tbody></table></div>
+<h3 id="swing_door">swing_door</h3>
+<p><code>res://scripts/props/swing_door.gd</code> · 38 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>display_name</code></td><td>General</td><td><code>String</code></td><td>—</td><td>—</td><td>52</td></tr>
+<tr><td><code>start_locked</code></td><td>General</td><td><code>bool</code></td><td>—</td><td>—</td><td>55</td></tr>
+<tr><td><code>open_degrees</code></td><td>General</td><td><code>float</code></td><td>90.0</td><td>—</td><td>61</td></tr>
+<tr><td><code>hinge_axis</code></td><td>General</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>62</td></tr>
+<tr><td><code>model_path</code></td><td>General</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>63</td></tr>
+<tr><td><code>panel_names</code></td><td>General</td><td><code>PackedStringArray</code></td><td>—</td><td>—</td><td>66</td></tr>
+<tr><td><code>use_placed_rest</code></td><td>General</td><td><code>bool</code></td><td>true</td><td>—</td><td>69</td></tr>
+<tr><td><code>door_handles</code></td><td>General</td><td><code>bool</code></td><td>true</td><td>—</td><td>72</td></tr>
+<tr><td><code>handle_height</code></td><td>General</td><td><code>float</code></td><td>0.0</td><td>—</td><td>76</td></tr>
+<tr><td><code>strip_leaf_handle</code></td><td>General</td><td><code>bool</code></td><td>false</td><td>—</td><td>79</td></tr>
+<tr><td><code>whole_leaf_e</code></td><td>General</td><td><code>bool</code></td><td>false</td><td>—</td><td>84</td></tr>
+<tr><td><code>motion</code></td><td>Motion</td><td><code>Motion</code></td><td>—</td><td>—</td><td>87</td></tr>
+<tr><td><code>anim_seconds</code></td><td>Motion</td><td><code>float</code></td><td>—</td><td>—</td><td>90</td></tr>
+<tr><td><code>open_height</code></td><td>Motion</td><td><code>float</code></td><td>0.0</td><td>—</td><td>92</td></tr>
+<tr><td><code>roll_keep</code></td><td>Motion</td><td><code>float</code></td><td>0.08</td><td>0.02, 1.0</td><td>94</td></tr>
+<tr><td><code>section_cuts</code></td><td>Sectional</td><td><code>PackedFloat32Array</code></td><td>—</td><td>—</td><td>99</td></tr>
+<tr><td><code>section_height</code></td><td>Sectional</td><td><code>float</code></td><td>0.35</td><td>—</td><td>101</td></tr>
+<tr><td><code>track_radius</code></td><td>Sectional</td><td><code>float</code></td><td>0.45</td><td>—</td><td>104</td></tr>
+<tr><td><code>track_length</code></td><td>Sectional</td><td><code>float</code></td><td>0.0</td><td>—</td><td>108</td></tr>
+<tr><td><code>track_rails</code></td><td>Sectional</td><td><code>bool</code></td><td>true</td><td>—</td><td>110</td></tr>
+<tr><td><code>auto_close</code></td><td>Sectional</td><td><code>bool</code></td><td>true</td><td>—</td><td>118</td></tr>
+<tr><td><code>store_door</code></td><td>Sectional</td><td><code>int</code></td><td>0</td><td>&quot;Auto&quot;, &quot;Yes&quot;, &quot;No&quot;</td><td>123</td></tr>
+<tr><td><code>start_open</code></td><td>Sectional</td><td><code>bool</code></td><td>false</td><td>—</td><td>129</td></tr>
+<tr><td><code>interior_area_path</code></td><td>Inside</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>134</td></tr>
+<tr><td><code>pair_path</code></td><td>Pair</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>142</td></tr>
+<tr><td><code>require_contact</code></td><td>Family</td><td><code>StringName</code></td><td>—</td><td>—</td><td>147</td></tr>
+<tr><td><code>locked_rank_message</code></td><td>Family</td><td><code>String</code></td><td>—</td><td>—</td><td>148</td></tr>
+<tr><td><code>property_id</code></td><td>Family</td><td><code>StringName</code></td><td>—</td><td>—</td><td>151</td></tr>
+<tr><td><code>locked_property_message</code></td><td>Family</td><td><code>String</code></td><td>—</td><td>—</td><td>152</td></tr>
+<tr><td><code>latch_path</code></td><td>Latch</td><td><code>NodePath</code></td><td>—</td><td>—</td><td>158</td></tr>
+<tr><td><code>latch_names</code></td><td>Latch</td><td><code>PackedStringArray</code></td><td>—</td><td>—</td><td>159</td></tr>
+<tr><td><code>latch_degrees</code></td><td>Latch</td><td><code>float</code></td><td>180.0</td><td>—</td><td>160</td></tr>
+<tr><td><code>latch_axis</code></td><td>Latch</td><td><code>Vector3</code></td><td>—</td><td>—</td><td>161</td></tr>
+<tr><td><code>latch_seconds</code></td><td>Latch</td><td><code>float</code></td><td>0.55</td><td>—</td><td>163</td></tr>
+<tr><td><code>drill_seconds</code></td><td>Drill</td><td><code>float</code></td><td>90.0</td><td>—</td><td>168</td></tr>
+<tr><td><code>lockpick_only</code></td><td>Lockpick</td><td><code>bool</code></td><td>false</td><td>—</td><td>174</td></tr>
+<tr><td><code>lockpick_stages_override</code></td><td>Lockpick</td><td><code>int</code></td><td>0</td><td>0, 16</td><td>177</td></tr>
+<tr><td><code>heist_site_id</code></td><td>Lockpick</td><td><code>StringName</code></td><td>—</td><td>—</td><td>181</td></tr>
+</tbody></table></div>
+<h3 id="mavs_traffic_path">mavs_traffic_path</h3>
+<p><code>res://scripts/vehicles/mavs_traffic_path.gd</code> · 16 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>vehicle_count</code></td><td>General</td><td><code>int</code></td><td>2</td><td>0, 24, 1</td><td>24</td></tr>
+<tr><td><code>vehicle_scenes</code></td><td>General</td><td><code>Array[PackedScene]</code></td><td>—</td><td>—</td><td>25</td></tr>
+<tr><td><code>activate_range</code></td><td>General</td><td><code>float</code></td><td>70.0</td><td>8.0, 180.0, 1.0</td><td>26</td></tr>
+<tr><td><code>cull_range</code></td><td>General</td><td><code>float</code></td><td>55.0</td><td>12.0, 140.0, 1.0</td><td>27</td></tr>
+<tr><td><code>cruise_speed</code></td><td>General</td><td><code>float</code></td><td>18.0</td><td>8.0, 40.0, 0.5</td><td>28</td></tr>
+<tr><td><code>spawn_stagger</code></td><td>General</td><td><code>float</code></td><td>2.0</td><td>0.4, 8.0, 0.1</td><td>29</td></tr>
+<tr><td><code>police_chance</code></td><td>General</td><td><code>float</code></td><td>0.12</td><td>0.0, 1.0, 0.01</td><td>30</td></tr>
+<tr><td><code>police_cap</code></td><td>General</td><td><code>int</code></td><td>2</td><td>0, 8, 1</td><td>31</td></tr>
+<tr><td><code>two_lane</code></td><td>Lanes</td><td><code>bool</code></td><td>—</td><td>—</td><td>34</td></tr>
+<tr><td><code>lane_width</code></td><td>Lanes</td><td><code>float</code></td><td>3.4</td><td>2.4, 24.0, 0.1</td><td>39</td></tr>
+<tr><td><code>allow_uturn</code></td><td>Lanes</td><td><code>bool</code></td><td>false</td><td>—</td><td>40</td></tr>
+<tr><td><code>auto_link_radius</code></td><td>Junctions</td><td><code>float</code></td><td>10.0</td><td>0.0, 24.0, 0.5</td><td>44</td></tr>
+<tr><td><code>end_action</code></td><td>Junctions</td><td><code>EndAction</code></td><td>—</td><td>—</td><td>47</td></tr>
+<tr><td><code>parking_spots</code></td><td>Parking</td><td><code>Array[NodePath]</code></td><td>—</td><td>—</td><td>50</td></tr>
+<tr><td><code>park_chance</code></td><td>Parking</td><td><code>float</code></td><td>0.22</td><td>0.0, 1.0, 0.05</td><td>51</td></tr>
+<tr><td><code>park_search_radius</code></td><td>Parking</td><td><code>float</code></td><td>14.0</td><td>4.0, 28.0, 0.5</td><td>52</td></tr>
+</tbody></table></div>
 <h3 id="vehicle">vehicle</h3>
 <p><code>res://scripts/vehicles/vehicle.gd</code> · 51 exported fields</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
@@ -185,6 +396,31 @@
 <tr><td><code>mesh_cull_range</code></td><td>Culling</td><td><code>float</code></td><td>58.0</td><td>—</td><td>214</td></tr>
 <tr><td><code>sleep_speed</code></td><td>Culling</td><td><code>float</code></td><td>0.18</td><td>—</td><td>215</td></tr>
 <tr><td><code>start_unlocked</code></td><td>Culling</td><td><code>bool</code></td><td>false</td><td>—</td><td>217</td></tr>
+</tbody></table></div>
+<h3 id="world_runtime">world_runtime</h3>
+<p><code>res://scripts/world/world_runtime.gd</code> · 21 exported fields</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Scalar default</th><th scope="col">Annotation arguments</th><th scope="col">Line</th></tr></thead><tbody>
+<tr><td><code>player_scene</code></td><td>Scenes</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>43</td></tr>
+<tr><td><code>npc_scene</code></td><td>Scenes</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>44</td></tr>
+<tr><td><code>pickup_scene</code></td><td>Scenes</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>45</td></tr>
+<tr><td><code>placed_prop_scene</code></td><td>Scenes</td><td><code>PackedScene</code></td><td>—</td><td>—</td><td>46</td></tr>
+<tr><td><code>day_light_curve</code></td><td>World</td><td><code>Gradient</code></td><td>—</td><td>—</td><td>49</td></tr>
+<tr><td><code>scatter_loot_on_start</code></td><td>World</td><td><code>bool</code></td><td>true</td><td>—</td><td>50</td></tr>
+<tr><td><code>scatter_count</code></td><td>World</td><td><code>int</code></td><td>14</td><td>—</td><td>51</td></tr>
+<tr><td><code>bake_npc_navmesh</code></td><td>World</td><td><code>bool</code></td><td>true</td><td>—</td><td>54</td></tr>
+<tr><td><code>listing_doors_strict</code></td><td>World</td><td><code>bool</code></td><td>false</td><td>—</td><td>60</td></tr>
+<tr><td><code>prewarm_streaming_assets</code></td><td>World</td><td><code>bool</code></td><td>true</td><td>—</td><td>63</td></tr>
+<tr><td><code>sky_brightness</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.0, 8.0, 0.05</td><td>67</td></tr>
+<tr><td><code>cloud_density</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.2, 12.0, 0.1</td><td>72</td></tr>
+<tr><td><code>cloud_depth</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.0, 8.0, 0.1</td><td>77</td></tr>
+<tr><td><code>cloud_heaviness</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.4, 6.0, 0.1</td><td>82</td></tr>
+<tr><td><code>cloud_scale</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.15, 3.0, 0.05</td><td>87</td></tr>
+<tr><td><code>wind_speed</code></td><td>Overcast Sky</td><td><code>Vector2</code></td><td>—</td><td>—</td><td>91</td></tr>
+<tr><td><code>day_cloud_color</code></td><td>Overcast Sky</td><td><code>Color</code></td><td>—</td><td>—</td><td>95</td></tr>
+<tr><td><code>night_cloud_color</code></td><td>Overcast Sky</td><td><code>Color</code></td><td>—</td><td>—</td><td>99</td></tr>
+<tr><td><code>sky_energy</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.2, 6.0, 0.05</td><td>104</td></tr>
+<tr><td><code>fog_over_sky</code></td><td>Overcast Sky</td><td><code>float</code></td><td>—</td><td>0.0, 1.0, 0.01</td><td>109</td></tr>
+<tr><td><code>ground_color</code></td><td>Overcast Sky</td><td><code>Color</code></td><td>—</td><td>—</td><td>113</td></tr>
 </tbody></table></div>
 <!-- schema:end -->
 <h2 id="after-copying">After copying a field name</h2>

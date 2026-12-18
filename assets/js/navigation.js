@@ -86,6 +86,21 @@ window.WIKI_PAGES = [
     "Build a mod"
   ],
   [
+    "godot-scene-setup",
+    "Build a 3D prop in Godot",
+    "Build a mod"
+  ],
+  [
+    "godot-scene-in-hood",
+    "Load and place a prop in HOOD",
+    "Build a mod"
+  ],
+  [
+    "godot-custom-art",
+    "Use your own 3D art in a HOOD scene",
+    "Build a mod"
+  ],
+  [
     "patches",
     "Script patches",
     "Build a mod"
@@ -186,6 +201,11 @@ window.WIKI_PAGES = [
     "Gameplay guides"
   ],
   [
+    "vehicle-variant-walkthrough",
+    "Build and test a dealer vehicle variant",
+    "Gameplay guides"
+  ],
+  [
     "vehicle-upgrades",
     "Vehicle upgrades and fuel",
     "Gameplay guides"
@@ -238,6 +258,11 @@ window.WIKI_PAGES = [
   [
     "pck-reference",
     "PCK file and symbol browser",
+    "Game reference"
+  ],
+  [
+    "pck-resource-tracing",
+    "Trace a resource through the HOOD pack",
     "Game reference"
   ],
   [
@@ -305,6 +330,14 @@ window.WIKI_SUBGROUPS = {
       ]
     ],
     [
+      "Godot scene workshop",
+      [
+        "godot-scene-setup",
+        "godot-scene-in-hood",
+        "godot-custom-art"
+      ]
+    ],
+    [
       "Settings, text, and co-op",
       [
         "settings-and-saves",
@@ -341,6 +374,7 @@ window.WIKI_SUBGROUPS = {
         "npcs-and-navigation",
         "npc-interactions",
         "vehicles-and-traffic",
+        "vehicle-variant-walkthrough",
         "vehicle-upgrades"
       ]
     ],
@@ -360,6 +394,7 @@ window.WIKI_SUBGROUPS = {
         "game-catalogs",
         "source-atlas",
         "pck-reference",
+        "pck-resource-tracing",
         "pck-path-reference"
       ]
     ],

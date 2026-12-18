@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace a resource through the HOOD pack | HOOD Modding Wiki</title>
+  <meta name="description" content="Trace a resource through the HOOD pack. A step-by-step HOOD modding walkthrough.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="pck-resource-tracing" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Trace a resource through the HOOD pack</h1>
+<p class="lead">Start with a scene, icon, or shader and follow where HOOD refers to it. This walkthrough uses the shipped 0.14.38 pack and shows what you can establish from the index before opening the source or running a mod.</p>
+<h2 id="trace-a-vehicle">Exercise 1: Follow the sedan</h2>
+<p>Open the <a href="pck-reference.html?q=sedan.tscn.remap">sedan lookup</a> and expand <code>res://scenes/vehicles/sedan.tscn.remap</code>. Under <strong>References</strong> you will see the exported binary scene file. That link describes storage in this pack. Use <code>res://scenes/vehicles/sedan.tscn</code> as the scene path in your mod, without the sidecar suffix or the hashed export filename. The logical name stays useful across exports even if Godot rebuilds the binary output at a different location.</p>
+<p>Under <strong>Referenced by</strong>, compare <code>scripts/modding/api/vehicles.gd</code>, <code>scripts/vehicles/car_dealer_catalog.gd</code>, and <code>scripts/vehicles/mavs_traffic_path.gd</code>. All three mention the same scene path. Each can use the scene for a different purpose. A dealer row introduces purchasable stock. An API map identifies a base model for derivatives. A traffic script can choose a model from its own pool. Changing a dealer entry's price will not automatically change the traffic pool. If you want one additional car at the dealer, the <a href="vehicle-variant-walkthrough.html">vehicle variant walkthrough</a> shows how to keep that change scoped to a new row and scene.</p>
+<p>When you follow a link to the vehicle API entry, also try searching for <code>derive</code>. The symbol list points to its declaration and the generated <a href="api-overview.html#api-vehicles">API signatures</a> identify the arguments. Open the source locally at that line and look for the behavior you actually need to rely on: what value indicates failure, how the game recognizes a root property, and when the returned path is registered. Checking a path or a signature separately can leave you with an object that loads but never appears in the expected game system.</p>
+<h2 id="trace-an-icon">Exercise 2: Separate an icon from the item</h2>
+<p>Search <code>soda_can</code> with the file-type filter cleared. The <code>assets/UI/Item_Icons/soda_can.png.import</code> entry points to a generated <code>.ctex</code>. The separate <code>resources/items/soda_can.tres.remap</code> entry points to an exported <code>.res</code> file. For an icon overlay follow the logical image path described in the <a href="asset-replacement-walkthrough.html">icon walkthrough</a>. For a new named item with its own hunger value, use the logical <code>soda_can</code> item ID with <code>hood.items.derive</code>. Each workflow uses a different identifier even though both resources share the same basename.</p>
+<p>The icon sidecar may show no incoming text references. This pack's compiled item resources can refer to an icon through data stored in binary files. The browser does not decode those files to build edges. The useful check is to open the existing item in the runtime catalog or inspect the loaded resource locally. Compare the item you can actually hold with the logical texture you plan to override. If an inventory and a phone page show different art, trace both paths before changing either source.</p>
+<p>For a replacement proof, use an easily recognized test texture first, then test the exact UI panel you intended to change. Check the stock item itself and compare a second item that should be unaffected. Record the manifest kind and whether any other overlay was enabled. When a game's art changes upstream, redo the lookup and repeat the same inventory check. That gives you a regression test you can run without reconstructing the whole reasoning from a screenshot months later.</p>
+<h2 id="trace-a-shader">Exercise 3: Find where a shader is mentioned</h2>
+<p>Search <code>shaders/psx_surface.gdshader</code>, expand the result, and follow <strong>Referenced by</strong> to <code>scripts/core/retro_style.gd</code>. Use the source entry to work out where the shader is attached and which values are supplied by the game. A shader resource path tells you which code might use it. It does not tell you how many materials use it in a certain area, how often uniforms change, or how costly the effect is under rain and clear weather. To change one prop's appearance, narrow the experiment to one owned material and compare the frame under consistent conditions before changing a shared shader.</p>
+<p>Shaders are also a good example of why an outgoing reference is evidence about text. A quoted path can be in a comment or a fallback branch, and paths assembled dynamically can go undetected. The reverse lookup should help you make a list of scripts to inspect. Confirm which path actually executed by reading the call site, reproducing the conditions locally, or adding a small log to an isolated test mod. See <a href="weather-profiling.html">weather profiling</a> for a controlled approach to comparing a visual change.</p>
+<h2 id="record-a-trace">Record a trace that another modder can repeat</h2>
+<p>Write down the HOOD build and pack SHA from the browser, your original question, the logical path, any sidecar target, the source file to inspect, and one runtime observation you expect. Store source line numbers alongside the pack version since those lines can move. A sprite observed in the inventory, a working derivative at the dealer, or a scene that's reproducibly placed in the world is a stronger check than a matching filename. If the answer changes after an update, you can rerun the previous query and see which link in the chain actually moved.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

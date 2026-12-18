@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Load and place a prop in HOOD | HOOD Modding Wiki</title>
+  <meta name="description" content="Load and place a prop in HOOD. A step-by-step HOOD modding walkthrough.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="godot-scene-in-hood" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Load and place a prop in HOOD</h1>
+<p class="lead">Install the crate under the native loader, track what happens between parsing the entry and building the city, and use coordinates to move it from a test position to an actual location you inspected.</p>
+<p>This is Part 2 of the scene series. <a href="godot-scene-setup.html">Part 1 builds and tests the source scene in Godot</a>. <a href="godot-custom-art.html">Part 3 adds a custom GLB</a>.</p>
+<h2 id="starter-files">Assemble the three-file starter</h2>
+<p><a href="../assets/downloads/hood-scene-starter.zip" download>Download the HOOD scene starter ZIP</a>. Extract it so <code>mod.json</code> sits immediately under <code>mods/hood_scene_starter/</code>. If you see <code>mods/hood-scene-starter/hood_scene_starter/mod.json</code>, remove the extra outer folder from the installed layout. Keep the ZIP itself outside your active mods directory. The starter uses a gameplay manifest because it changes the walkable world. Give any independent mod you publish its own ID and manifest name before people create saves with it or subscribe to it.</p>
+<pre data-language="text"><code>mods/
+  hood_scene_starter/
+    mod.json
+    main.gd
+    training_crate.tscn</code></pre>
+<h3 id="manifest">mod.json</h3>
+<pre data-language="json" data-template="godot-scene/mod.json"><code>{
+  &quot;id&quot;: &quot;hood_scene_starter&quot;,
+  &quot;name&quot;: &quot;HOOD Scene Starter&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: &quot;HOOD Modding Wiki&quot;,
+  &quot;description&quot;: &quot;Adds one orange training crate to the city as a scene placement example.&quot;,
+  &quot;entry&quot;: &quot;main.gd&quot;,
+  &quot;mod_api&quot;: 1,
+  &quot;game_version&quot;: &quot;0.14.38&quot;,
+  &quot;kind&quot;: &quot;gameplay&quot;
+}</code></pre>
+<h3 id="entry">main.gd</h3>
+<pre data-language="gdscript" data-template="godot-scene/main.gd"><code>extends Node
+
+const CRATE: PackedScene = preload(&quot;training_crate.tscn&quot;)
+const CRATE_POSITION := Vector3(12.0, 0.0, 58.0)
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+	var placement := Transform3D(Basis.IDENTITY, CRATE_POSITION)
+	hood.world.add_scene(CRATE, placement, mod[&quot;id&quot;])
+	hood.log_info(&quot;Training crate registered at %s&quot; % CRATE_POSITION, mod[&quot;id&quot;])</code></pre>
+<h3 id="scene">training_crate.tscn</h3>
+<pre data-language="text" data-template="godot-scene/training_crate.tscn"><code>[gd_scene load_steps=4 format=3]
+
+[sub_resource type=&quot;StandardMaterial3D&quot; id=&quot;StandardMaterial3D_crate&quot;]
+albedo_color = Color(0.82, 0.31, 0.09, 1)
+
+[sub_resource type=&quot;BoxMesh&quot; id=&quot;BoxMesh_crate&quot;]
+material = SubResource(&quot;StandardMaterial3D_crate&quot;)
+size = Vector3(1.2, 0.8, 0.8)
+
+[sub_resource type=&quot;BoxShape3D&quot; id=&quot;BoxShape3D_crate&quot;]
+size = Vector3(1.2, 0.8, 0.8)
+
+[node name=&quot;TrainingCrate&quot; type=&quot;StaticBody3D&quot;]
+collision_mask = 0
+
+[node name=&quot;Mesh&quot; type=&quot;MeshInstance3D&quot; parent=&quot;.&quot;]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource(&quot;BoxMesh_crate&quot;)
+
+[node name=&quot;Collision&quot; type=&quot;CollisionShape3D&quot; parent=&quot;.&quot;]
+position = Vector3(0, 0.4, 0)
+shape = SubResource(&quot;BoxShape3D_crate&quot;)</code></pre>
+<p>Keep the file you made in Part 1 under this exact name if you want to ship your own version instead of the sample scene. Open the text and look for the <code>[node]</code> sections that correspond to your Inspector tree. The material and box shapes are <code>[sub_resource]</code> sections, which are kept inside the file. If you see <code>[ext_resource]</code> entries, find out where each one goes before trying HOOD. An external material, a project-local script, or an imported mesh can turn a three-file mod into a package with several files that need to resolve together.</p>
+<h2 id="registration">Understand what the entry does</h2>
+<p><code>preload("training_crate.tscn")</code> resolves relative to this script. Godot loads the scene resource when it loads the script, before HOOD can call <code>_mod_init</code>. This makes a broken scene path easy to diagnose early. A missing file, a stale dependency, or a scene parser error can stop the entry before any of its log lines run. Look at the first Godot error and the path it quotes. If the missing file is printed immediately before a GDScript error on the preload line, fix the resource path first. The script error may disappear on the next launch.</p>
+<p>The call to <code>hood.world.add_scene</code> passes the packed resource, a <code>Transform3D</code>, and the mod ID. The PCK implementation builds a <code>Node3D</code> from the packed scene and assigns the supplied transform to that instance. A rotation or scale placed on the saved root is therefore a poor place to store a permanent model correction. Put the correction on a visual child in the source scene or put the desired rotation in the transform you pass during registration. Keep the root at identity in the authoring project so a preview makes the same assumption.</p>
+<p><code>Basis.IDENTITY</code> means the crate starts with its normal axes and unit scale. <code>CRATE_POSITION</code> is the origin of the placed crate. The body origin equals the base of the model because the mesh and collision shape are shifted up half their height. If you set a crate on a sketched floor at Y <code>0.0</code> and the base appears at Y <code>-0.4</code>, the model probably uses a center pivot. A deliberate origin convention makes placing several copies much easier than tuning arbitrary offsets for every coordinate.</p>
+<p>Register the crate once from <code>_mod_init</code>. The native implementation keeps the factory and calls it when it builds the world container, or spawns from it immediately if the world is already available. If you add the same retained registration inside a callback that fires each time a save's world opens, you can build up duplicate placements during the process. Use <code>hood.world.on_ready</code> for work that needs the current world node. Keep the fixed list of placements separate from one-off logic that runs when the world appears. This distinction matters once you start testing a second save without a full process restart.</p>
+<h3 id="read-the-scene-text">Read the scene file when a name or path breaks</h3>
+<p>Open the bundled <code>training_crate.tscn</code> next to the Scene tree. A node section with <code>parent="."</code> creates a direct child of the root. The <code>mesh</code> and <code>shape</code> properties point to the named embedded resources. Godot may save a node's transform as a matrix when it writes the editor version. Judge the resulting position and scale in the Inspector, even if the text looks different from the example. The example uses explicit position properties to make the half-height offset easy to spot.</p>
+<p>Suppose you rename the <code>Mesh</code> child to <code>CrateVisual</code>. The base mod can still place the scene because its entry asks only for the root. The GLB variant in Part 3 uses <code>get_node("Mesh")</code> to hide the original visual, so that variant must be updated to match. A path with a slash describes a route through the node tree. If you introduce a wrapper called <code>Visuals</code>, the relative path would then be <code>Visuals/CrateVisual</code>. Fix an incorrect node path by checking both the name and parent in the scene you actually installed, not just the one currently open in Godot.</p>
+<p>When you add an external dependency, inspect the path in its <code>[ext_resource]</code> section and ask where it will resolve inside HOOD. Absolute project paths such as <code>res://art/crate_material.tres</code> may point somewhere different after mounting. Start by adding one resource at a time and test the extracted archive on its own. If the editor can see the resource but the game cannot, move deeper into dependency resolution before retuning the mesh or changing the entry's world transform.</p>
+<h2 id="first-hooding-run">Run the starter in a test save</h2>
+<p>Start HOOD with the starter present, check MODS, and approve and enable the native gameplay entry. Follow any restart prompt and load a disposable save. For the first attempt, use only the crate mod so a map replacement or another mod's prop cannot confuse your result. Note the launcher and installed folder you used. If you have restarted a second Steam install or enabled a Workshop copy with the same ID, the visible result may belong to a different file than the one open in the editor.</p>
+<p>Open <code>mods_log.txt</code> and find <code>Training crate registered at</code>. This line proves the entry was called and reached registration. It is not a screenshot of the world. The position in the starter is a reproducible example of the transform syntax. Walk the target area in your build and pick a checked location before leaving the starter installed in a real playthrough. If the box is absent, confirm that you reached the coordinate, compare street or floor height, and check <code>godot.log</code> after the save finishes loading. If you see the box but can walk through it, look at its collision independently of the registration result.</p>
+<p>To confirm you are testing the latest crate, change the color in your authoring scene, copy the saved file into the mod folder, and do one full restart. Reapprove the edited mod if prompted. The original course of action gives you a baseline for comparison: same save, same coordinates, same camera angle, new crate color. If the starter log changes while the color does not, review the mod's actual scene file and the time it was copied. If both stay the same, check for incorrectly nested files, a disabled mod, or a duplicate install. Save paths and approval are covered in the <a href="isolated-test-workspace.html">isolated test workspace guide</a>.</p>
+<h2 id="survey-a-position">Survey a position in the city</h2>
+<p>Use the coordinate hotkey example in <a href="sirwise-tutorial.html#map-and-hotkeys">SirWise's beginner tutorial</a> to log the local player's position where you want to place the crate. Survey open ground first. Take a screenshot facing a permanent landmark, log the approximate point, and record which save and map mods were enabled. The position of the player node is a starting measurement. Its origin is not a general guarantee of the floor plane at that point. On a slope, floor height can differ between the front and back edges of an object even if the center looks right.</p>
+<p>Change only X and Z on your first move to the new site. Set Y from your best estimate and approach the crate from two sides. If the base visibly floats or intersects the ground, adjust Y in small increments and compare the side view across test runs. Check the footprint where the base meets the ground. On an uneven street, a small crate might sit convincingly at one point but a wide platform might need a different pivot, adjusted terrain fit, or a new location. Stop using a position if you would have to hide a major intersection with surrounding geometry to make it work.</p>
+<p>Try a quarter-turn once the base sits correctly. Put <code>Basis(Vector3.UP, deg_to_rad(90.0))</code> in the placement instead of <code>Basis.IDENTITY</code>. The long dimension of the crate should now line up with the other horizontal axis. When working from a large list of props, store yaw as a readable number alongside the position. When you need a wall or ramp to tilt, test one tilted prop first and verify which direction is local before applying a formula to an entire row.</p>
+<h2 id="runtime-diagnosis">Diagnose the first broken stage</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Observation</th><th scope="col">Next check</th><th scope="col">Proof of recovery</th></tr></thead><tbody>
+<tr><td>Starter absent from MODS</td><td>Check actual folder, nested ZIP layout, file extensions, and the manifest error.</td><td>MODS lists HOOD Scene Starter by name.</td></tr>
+<tr><td>Starter listed but no registration log</td><td>Check enablement, approval, then the earliest parser or resource error.</td><td>The registration log repeats after a fresh launch.</td></tr>
+<tr><td>Registration log exists but prop is missing</td><td>Inspect scene root type, placement, map conflicts, and errors after the world opened.</td><td>The crate appears at a measured unobstructed site.</td></tr>
+<tr><td>Crate is visible but player passes through</td><td>Check shape, body, layer, and whether the visual is at the same local transform.</td><td>Both the editor test cube and player contact produce the expected result.</td></tr>
+<tr><td>Two crates appear after changing saves</td><td>Check repeated registration, multiple placements, and other copies of the world edit.</td><td>Opening a second world still yields one crate per placement.</td></tr>
+</tbody></table></div>
+<p>Before co-op, prove the result in solo and then repeat with the same gameplay mod version on host and client. Compare which side sees the crate, whether both can collide with it, and whether a late joiner gets the expected world. Fixed geometry can be constructed locally on each peer as part of the shared mod setup. If you later let players move, open, own, or destroy the prop, define a host-owned state change and a way to initialize reconnecting clients. Read the <a href="network-design.html">host-owned design guide</a> before turning a fixed obstacle into a shared gameplay object.</p>
+<p>Continue to <a href="godot-custom-art.html">Part 3 to replace the box with original art</a>. Retain the primitive scene as a control: getting the orange crate back is a faster way to isolate an art problem than debugging a GLB, transform, node script, and multiplayer changes at once.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

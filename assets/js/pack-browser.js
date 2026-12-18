@@ -10,7 +10,17 @@
   const previous = document.getElementById('pack-previous');
   const next = document.getElementById('pack-next');
   const size = 40;
+  const referenceLimit = 12;
   const number = new Intl.NumberFormat('en');
+  const incoming = new Map();
+  let linkCount = 0;
+  for (const file of index.files) {
+    for (const target of file.references || []) {
+      if (!incoming.has(target)) incoming.set(target, []);
+      incoming.get(target).push(file.path);
+      linkCount++;
+    }
+  }
   let page = 0;
   let matching = [];
 
@@ -36,13 +46,44 @@
     'HOOD ' + index.gameVersion + ' / Godot ' + index.engine +
     ' / ' + number.format(index.files.length) + ' pack entries';
   document.getElementById('pack-digest').textContent = index.sha256;
+  document.getElementById('pack-references').textContent = number.format(linkCount);
+
+  function renderReferences(label, paths) {
+    const section = element('details');
+    section.append(element('summary', label + ' (' + number.format(paths.length) + ')'));
+    function renderPath(path) {
+      const link = element('a', 'res://' + path);
+      link.href = '?q=' + encodeURIComponent('res://' + path);
+      const item = element('li');
+      item.append(link);
+      return item;
+    }
+    const list = element('ul');
+    list.append(...paths.slice(0, referenceLimit).map(renderPath));
+    section.append(list);
+    if (paths.length > referenceLimit) {
+      const full = element('details');
+      full.append(element('summary', 'Show ' + (paths.length - referenceLimit) + ' more'));
+      full.addEventListener('toggle', () => {
+        if (!full.open || full.children.length > 1) return;
+        const remaining = element('ul');
+        remaining.append(...paths.slice(referenceLimit).map(renderPath));
+        full.append(remaining);
+      });
+      section.append(full);
+    }
+    return section;
+  }
 
   function renderFile({ file, symbols }) {
     const entry = element('details');
+    entry.open = input.value.trim().toLowerCase() === 'res://' + file.path.toLowerCase();
     entry.append(element('summary', 'res://' + file.path));
     entry.append(element('p', number.format(file.bytes) + ' bytes' +
       (file.lines === undefined ? '' : ' / ' + number.format(file.lines) + ' lines')));
     if (file.target) entry.append(element('p', 'Remaps to ' + file.target));
+    if (file.references?.length) entry.append(renderReferences('References', file.references));
+    if (incoming.has(file.path)) entry.append(renderReferences('Referenced by', incoming.get(file.path)));
     if (file.schema) {
       entry.append(element('p', 'JSON ' + file.schema +
         (file.records === undefined ? '' : ' / ' + file.records + ' top-level entries')));
@@ -81,11 +122,16 @@
       history.replaceState(null, '', url);
     }
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const exact = words.length === 1 && words[0].startsWith('res://') ? words[0] : '';
     matching = [];
     for (const file of index.files) {
       if ((group.value && file.group !== group.value) || (type.value && file.type !== type.value)) continue;
       const path = ('res://' + file.path + ' ' + (file.target || '')).toLowerCase();
       const symbols = file.symbols || [];
+      if (exact === 'res://' + file.path.toLowerCase()) {
+        matching.unshift({ file, symbols });
+        continue;
+      }
       if (words.every(word => path.includes(word))) {
         matching.push({ file, symbols });
         continue;

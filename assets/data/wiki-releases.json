@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.5.0",
+    "title": "Build scenes in Godot and trace resources in HOOD",
+    "summary": "Five new walkthroughs cover scene authoring, in-game placement, GLB models, resource tracing, and a dealer vehicle variant. The Godot scene series alone has over 5,000 words. The game reference still targets HOOD 0.14.38 and native Mod API 1.",
+    "sections": [
+      {
+        "title": "Godot scene workshop",
+        "entries": [
+          {"text":"Build a prop and a preview room from scratch","href":"godot-scene-setup.html","detail":"Set up a Godot project, give a crate its own mesh and collider, and light a preview room with a camera and floor. Use a falling test cube to check collision independently of what you can see.","discord":"Build a Godot project, crate, camera and test room from scratch. Use a falling cube to check the collider."},
+          {"text":"Package and place the prop using HOOD's native loader","href":"godot-scene-in-hood.html","detail":"Download or copy the three starter files, follow the scene from resource parsing through world registration, survey coordinates, and troubleshoot duplicate props, failed preloads, and incorrect collision.","discord":"Download the scene starter and follow it from the MODS menu to a crate in the world. Covers logs, placement, and collision."},
+          {"text":"Bring in a custom GLB with a known collision body","href":"godot-custom-art.html","detail":"Export a low-poly prop, compare it against the primitive in Godot, and use the native runtime asset API to attach the new visual. Includes troubleshooting for pivots, material differences, missing assets and co-op setup.","discord":"Import a custom GLB, check pivots and materials, and swap the visible model while keeping a tested collider."}
+        ]
+      },
+      {
+        "title": "Game data and practical guides",
+        "entries": [
+          {"text":"Follow 4,742 resource references inside the PCK browser","href":"pck-reference.html#search-pack","detail":"Browse incoming and outgoing resource links across the 7,898 indexed entries. Logical scene and media paths resolve through sidecars where available. The tracing guide works through a sedan, a soda icon and a shared shader and explains the limits of the text scan.","discord":"Added 4,742 PCK resource links. Follow where a scene or shader is referenced, or where a sidecar points."},
+          {"text":"Look up 344 exported fields across 12 scripts","href":"resource-fields.html#schemas","detail":"Added character visuals, interactables, hostile NPCs, police, player and hand holder, swing doors, traffic paths, and world runtime fields to the existing item, recipe, and vehicle reference. Each table includes GDScript declaration lines.","discord":"Expanded the exported field reference to 344 fields across 12 scripts, including doors, traffic, NPCs and world settings."},
+          {"text":"Build a dealer variant and verify it through save and co-op flows","href":"vehicle-variant-walkthrough.html","detail":"Derive a stock sedan, give it a dealer row, check that its properties were applied and compare it with the original. Covers purchase, save reload, matching mod builds, and an insufficient-funds test.","discord":"Make a dealer sedan variant and test its handling, purchase, save and co-op behavior."},
+          {"text":"Verify the examples and rebuild the wiki","href":"godot-scene-in-hood.html#starter-files","detail":"Checked navigation and links across all 61 wiki pages. In a headless native loader run, the bundled scene and GLB variants produced the expected crate bodies, and the sedan registered with the intended price and tuning. The guide's live purchase and co-op tests remain playtest steps.","discord":"All 61 pages passed the build checks. The native loader verified both crate variants and the sedan's tuning and price in a headless run."}
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.0.0",
     "title": "More ways to build, test, and ship HOOD mods",
     "summary": "The wiki's first 1.0 release has full walkthroughs for testing, patch conflicts, co-op, and shipping mods, plus deeper explanations throughout the existing guides. The game reference targets HOOD 0.14.38 and native Mod API 1.",

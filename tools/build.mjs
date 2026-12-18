@@ -37,10 +37,21 @@ const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"
 const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 runInNewContext(await readFile(path.join(root,'assets/data/pck-index.js'),'utf8'),context);
 const pack=context.window.HOOD_PACK;
-if (!pack?.files?.length || new Set(pack.files.map(row=>row.path)).size!==pack.files.length ||
+const packPaths=new Set(pack?.files?.map(row=>row.path));
+if (!pack?.files?.length || packPaths.size!==pack.files.length ||
     Object.values(pack.counts).reduce((total,count)=>total+count,0)!==pack.files.length) {
  throw Error('Invalid pack directory index');
 }
+let referenceCount=0;
+for (const row of pack.files) {
+ const references=row.references || [];
+ if (new Set(references).size!==references.length ||
+     references.some(target=>target===row.path||!packPaths.has(target))) {
+  throw Error(`Invalid reference targets for ${row.path}`);
+ }
+ referenceCount+=references.length;
+}
+if (!referenceCount) throw Error('Missing PCK resource references');
 runInNewContext(await readFile(path.join(root,'assets/data/game-catalogs.js'),'utf8'),context);
 const catalogs=context.window.HOOD_CATALOGS;
 const catalogKeys=['items','recipes','vehicles','jobs','quests'];
@@ -72,7 +83,10 @@ const schema=exportedSchemas.map(row=>{
 const schemaFile=path.join(root,'docs/resource-fields.html');
 const previousSchema=await readFile(schemaFile,'utf8');
 const schemaMarker=/<!-- schema:start -->[\s\S]*?<!-- schema:end -->/;
-if (!schemaMarker.test(previousSchema)||exportedSchemas.length!==3) throw Error('Missing resource field declarations');
+if (!schemaMarker.test(previousSchema)|| exportedSchemas.length!==12 ||
+    new Set(exportedSchemas.map(row=>path.basename(row.path))).size!==exportedSchemas.length) {
+ throw Error('Missing or ambiguous resource field declarations');
+}
 const renderedSchema=previousSchema.replace(schemaMarker,()=>`<!-- schema:start -->\n${schema}\n<!-- schema:end -->`);
 if (renderedSchema!==previousSchema) await writeFile(schemaFile,renderedSchema);
 for(const name of pages.filter(f=>f.endsWith('.html'))){
@@ -81,7 +95,7 @@ for(const name of pages.filter(f=>f.endsWith('.html'))){
  let html=originalHtml;
  for (const match of originalHtml.matchAll(/<pre\b[^>]*\bdata-template="([^"]+)"[^>]*><code>[\s\S]*?<\/code><\/pre>/g)) {
   const template=match[1];
-  if (!/^(?:[a-z0-9-]+\/)?[a-z0-9.-]+\.(?:gd|json|md)$/.test(template) || template.includes('..')) {
+  if (!/^(?:[a-z0-9-]+\/)?[a-z0-9_.-]+\.(?:gd|json|md|tscn)$/.test(template) || template.includes('..')) {
    throw Error(`Invalid template path in ${name}: ${template}`);
   }
   const source=(await readFile(path.join(root,'assets/templates',template),'utf8')).trimEnd();
@@ -121,6 +135,6 @@ await writeFile(path.join(root,'assets/js/search-index.js'),`// Generated from d
 const dist=path.join(root,'dist');await mkdir(dist,{recursive:true});
 for(const item of ['index.html','.nojekyll','docs','assets'])await cp(path.join(root,item),path.join(dist,item),{recursive:true});
 console.log(`Validated ${entries.length} HTML pages, local links and section anchors. Built dist/.`);
-console.log(`Validated ${pack.files.length} pack entries and rendered API signatures.`);
+console.log(`Validated ${pack.files.length} pack entries and ${referenceCount} resource references. Rendered API signatures.`);
 console.log(`Rendered ${exportedSchemas.reduce((count,row)=>count+row.exports.length,0)} exported resource fields.`);
 console.log(`Validated game catalogs: ${catalogKeys.map(key=>`${catalogs[key].length} ${key}`).join(', ')}.`);

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build and test a dealer vehicle variant | HOOD Modding Wiki</title>
+  <meta name="description" content="Build and test a dealer vehicle variant. A step-by-step HOOD modding walkthrough.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/reference.css">
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/outline.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="vehicle-variant-walkthrough" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="sidebar"></div>
+  <div class="page-layout">
+    <main class="page-main" id="content" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <article>
+<h1>Build and test a dealer vehicle variant</h1>
+<p class="lead">Build a heavier sedan variant at the dealer using HOOD's existing scene and purchase flow. Learn what changes live on the resource, what lives on the dealer row, and what the host must verify before you call a new car ready for co-op.</p>
+<h2 id="pick-a-stock-scene">Pick a stock scene and measure a baseline</h2>
+<p>Find <code>sedan</code> in the <a href="game-catalogs.html">game data catalogs</a> and use <a href="pck-resource-tracing.html#trace-a-vehicle">the scene trace</a> to find its logical scene path. Keep the factory sedan available during testing. The practice car starts from <code>res://scenes/vehicles/sedan.tscn</code>, so the appearance and the underlying vehicle script can stay familiar while you see the influence of your tuning. Pick a flat stretch of clear road in a disposable save and note the conditions you can reproduce. Try the stock car first and record its approximate acceleration over a fixed section, turning response in an open area, and how it stops after releasing or applying input.</p>
+<p>Select a goal before changing values. This sample makes a work sedan that accelerates harder and carries a little more mass, while leaving its top-speed field alone. Engine power or mass may influence multiple aspects of handling. Final observed speed depends on other game rules and conditions. Measure the effect for the route you selected before adding new drivetrain or suspension properties.</p>
+<h2 id="register-the-variant">Derive the scene and register the row</h2>
+<p>Use a fresh <code>kind: "gameplay"</code> manifest and set its ID to <code>example_work_sedan</code>. In a basic entry, check the return from the scene derivation before adding the dealer row. The name that players see belongs on the dealer row and can also be set on the derived root. The dealer row ID identifies the stock entry and the returned scene path points to the resource the game loads when it needs to instantiate the vehicle. Keep both stable if you intend to support saved purchases across your updates.</p>
+<pre data-language="gdscript"><code>extends Node
+
+const VEHICLE_ID := "example_work_sedan"
+const BASE_SCENE := "res://scenes/vehicles/sedan.tscn"
+
+
+func _mod_init(hood, mod: Dictionary) -&gt; void:
+	var scene_path: String = hood.vehicles.derive(VEHICLE_ID, BASE_SCENE, {
+		"display_name": "Work Sedan",
+		"engine_power": "*1.25",
+		"mass": "*1.10",
+	}, mod["id"])
+	if scene_path.is_empty():
+		return
+
+	hood.vehicles.add_to_dealer({
+		"id": StringName(VEHICLE_ID),
+		"scene": scene_path,
+		"name": "Work Sedan",
+		"price": 18000,
+		"glyph": &amp;"car",
+		"blurb": "A heavier sedan with more pull off the line.",
+	}, mod["id"])</code></pre>
+<p>In the indexed API, a missing base scene returns an empty path. A root field that does not exist logs an error and is skipped, so a nonempty result is not proof every setting took effect. Look for both the derived scene log and any unknown-field errors. <code>"*1.25"</code> scales the value already attached to the stock scene. A number replaces the value outright. For a normalized setting that has a narrow expected range, read the <a href="resource-fields.html#vehicle">Vehicle field list</a> and the source that actually consumes it. Fields declared on a child or supplied by another script require a separate check before you can pass them as root properties.</p>
+<h2 id="compare-the-result">Check the exact dealer and save behavior</h2>
+<p>After launching with the mod approved, visit the real dealer. Find the stock sedan and the new Work Sedan. Check the listing name and price, then buy the new variant in a test save. Verify the amount charged and inspect the spawned model before the handling comparison. If the stock row vanished, check whether you reused its ID. If the listing exists but purchase cannot create a vehicle, inspect the path on the dealer row and any instantiate error. If it drives like the stock car, check which car was actually purchased and whether the derivation logged a skipped property.</p>
+<p>Record the same road, time, route length, and test procedure as the baseline. Make two passes of each vehicle to account for traffic or uneven launch conditions. If the tuning is difficult to observe, exaggerate one field in a temporary development copy to prove it is wired correctly, then return to the intended values and rerun. Buying the car, saving, fully restarting, and reopening the slot tests a second code path. Verify that the car that appears is still the Work Sedan. The API recreates derived scene resources in memory at startup, which is why the same ID and registration timing matter for existing saves.</p>
+<h2 id="test-in-coop">Test the same purchase in co-op</h2>
+<p>Enable the same gameplay mod build on host and client. Have the client visit the dealer, confirm the same price and listing, and purchase once through the native interface. Check which money balance changed, that one vehicle appeared, and whether both machines can see it. Use a disposable save and repeat after reconnecting. Then try with insufficient funds and verify that the action fails without a duplicate vehicle or an inconsistent balance. This is a practical test of your variant's use of the native purchase path.</p>
+<p>If someone proposes an upgrade screen for this car, first decide whether it changes a saved individual vehicle or every vehicle based on the derived scene. Tuning the root at registration affects new instances of the derivative. An individual purchase needs a host-validated action, per-vehicle persistence, and correct data for clients arriving later. Build the first derivative and its tests before layering that second state model onto it. See <a href="vehicle-upgrades.html">vehicle upgrades</a> and <a href="coop-testing.html">co-op testing</a> for the corresponding checks.</p>
+</article>
+      <div id="page-end"></div>
+    </main>
+    <aside id="page-toc"></aside>
+  </div>
+  <noscript><p><a href="introduction.html">Wiki home</a> &middot; <a href="installation.html">Install mods</a> &middot; <a href="first-mod.html">First mod</a></p></noscript>
+</body>
+</html>

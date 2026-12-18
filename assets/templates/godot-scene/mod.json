@@ -1,0 +1,11 @@
+{
+  "id": "hood_scene_starter",
+  "name": "HOOD Scene Starter",
+  "version": "1.0.0",
+  "author": "HOOD Modding Wiki",
+  "description": "Adds one orange training crate to the city as a scene placement example.",
+  "entry": "main.gd",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "kind": "gameplay"
+}
